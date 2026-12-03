@@ -1,9 +1,0 @@
-{
-  "raison_sociale": "Société Exemple BTP SARL",
-  "capital_mad": 2000000,
-  "ca_moyen_mad": 18000000,
-  "capacite_caution_mad": 500000,
-  "agrements": ["Qualification A1 classe 3", "Classification C2"],
-  "secteurs": ["travaux", "voirie", "assainissement"],
-  "references_similaires": 4
-}
