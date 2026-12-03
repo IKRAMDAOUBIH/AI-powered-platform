@@ -1,0 +1,16 @@
+# requirements.txt fusionné du dépôt (module A + module B)
+playwright
+beautifulsoup4
+pandas
+scikit-learn
+fastapi>=0.110
+uvicorn>=0.29
+pytest>=8
+pydantic>=2.5
+openai>=1.30
+pymupdf>=1.24
+pytesseract>=0.3.10
+pillow>=10
+pdfplumber>=0.11
+python-docx>=1.1
+python-multipart>=0.0.9
