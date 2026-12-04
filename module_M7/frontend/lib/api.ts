@@ -1,0 +1,250 @@
+import { API_BASE_PATH, AUTH_BASE_PATH } from "./config";
+import type {
+  Company,
+  CompanyPayload,
+  CompanyQuery,
+  DashboardStats,
+  DbCheckResponse,
+  DocumentKind,
+  HealthResponse,
+  LoginPayload,
+  Page,
+  PasswordChangePayload,
+  RegisterPayload,
+  TablesCheckResponse,
+  Tender,
+  TenderDocument,
+  TenderFacets,
+  TenderImportResult,
+  TenderPayload,
+  TenderQuery,
+  UserProfile,
+} from "@/types/api";
+
+/* -------------------------------------------------------------------------- */
+/* Erreurs                                                                    */
+/* -------------------------------------------------------------------------- */
+
+export class ApiError extends Error {
+  readonly status: number;
+  readonly fieldErrors: Record<string, string>;
+
+  constructor(message: string, status: number, fieldErrors: Record<string, string> = {}) {
+    super(message);
+    this.name = "ApiError";
+    this.status = status;
+    this.fieldErrors = fieldErrors;
+  }
+}
+
+/** Événement émis quand le Backend refuse le jeton (401) alors qu’une session était supposée active. */
+export const UNAUTHORIZED_EVENT = "m7:unauthorized";
+
+const FIELD_MESSAGES: Record<string, string> = {
+  email: "Adresse e-mail invalide.",
+  password: "Le mot de passe doit contenir entre 8 caractères et 72 octets.",
+  new_password: "Le mot de passe doit contenir entre 8 caractères et 72 octets.",
+  full_name: "Le nom doit contenir entre 2 et 150 caractères.",
+  name: "Le nom doit contenir entre 2 et 150 caractères.",
+  title: "Le titre doit contenir au moins 3 caractères.",
+  estimated_budget: "Le budget doit être un nombre positif.",
+  relevance_score: "Le score doit être compris entre 0 et 100.",
+  deadline: "Date limite invalide.",
+};
+
+const STATUS_MESSAGES: Record<number, string> = {
+  401: "Votre session a expiré. Reconnectez-vous pour continuer.",
+  403: "Vous n’avez pas les droits nécessaires pour cette action.",
+  404: "L’élément demandé est introuvable.",
+  413: "Le fichier est trop volumineux.",
+  429: "Trop de tentatives. Patientez quelques minutes avant de réessayer.",
+};
+
+/** Convertit une réponse d’erreur FastAPI (`detail` texte ou liste 422) en `ApiError`. */
+function toApiError(status: number, data: unknown): ApiError {
+  const detail =
+    data && typeof data === "object" && "detail" in data ? (data as { detail: unknown }).detail : undefined;
+
+  if (typeof detail === "string") return new ApiError(detail, status);
+
+  if (Array.isArray(detail)) {
+    const fieldErrors: Record<string, string> = {};
+    for (const item of detail) {
+      const loc = (item as { loc?: unknown[] }).loc;
+      const field = Array.isArray(loc) ? String(loc[loc.length - 1]) : "";
+      const msg = (item as { msg?: unknown }).msg;
+      if (field) {
+        fieldErrors[field] =
+          FIELD_MESSAGES[field] ?? (typeof msg === "string" ? msg.replace(/^Value error, /, "") : "Valeur invalide.");
+      }
+    }
+    return new ApiError(
+      "Certaines informations sont invalides. Vérifiez les champs signalés.",
+      status,
+      fieldErrors,
+    );
+  }
+
+  if (status >= 500) {
+    return new ApiError("Le serveur est momentanément indisponible. Réessayez dans un instant.", status);
+  }
+  return new ApiError(STATUS_MESSAGES[status] ?? "La requête a échoué. Réessayez dans un instant.", status);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Transport                                                                  */
+/* -------------------------------------------------------------------------- */
+
+type Method = "GET" | "POST" | "PATCH" | "DELETE";
+
+interface RequestOptions {
+  method?: Method;
+  /** Corps JSON (sérialisé) ou FormData (multipart). */
+  body?: unknown;
+  signal?: AbortSignal;
+  base?: string;
+  /** Si `false`, un 401 n’est pas considéré comme une expiration de session (ex. échec de connexion). */
+  notifyUnauthorized?: boolean;
+}
+
+async function send(path: string, options: RequestOptions): Promise<Response> {
+  const { method = "GET", body, signal, base = API_BASE_PATH } = options;
+
+  const headers: Record<string, string> = { Accept: "application/json" };
+  let payload: BodyInit | undefined;
+  if (body instanceof FormData) {
+    payload = body; // le navigateur définit lui-même le Content-Type (frontière multipart)
+  } else if (body !== undefined) {
+    headers["Content-Type"] = "application/json";
+    payload = JSON.stringify(body);
+  }
+
+  try {
+    return await fetch(`${base}${path}`, {
+      method,
+      headers,
+      body: payload,
+      signal,
+      cache: "no-store",
+      credentials: "same-origin",
+    });
+  } catch (error) {
+    if (error instanceof DOMException && error.name === "AbortError") throw error;
+    throw new ApiError(
+      "Impossible de joindre le serveur. Vérifiez votre connexion et que le Backend est démarré.",
+      0,
+    );
+  }
+}
+
+async function request<T>(path: string, options: RequestOptions = {}): Promise<T> {
+  const response = await send(path, options);
+
+  if (response.status === 204) return undefined as T;
+
+  const text = await response.text();
+  let data: unknown = null;
+  try {
+    data = text ? JSON.parse(text) : null;
+  } catch {
+    data = null;
+  }
+
+  if (!response.ok) {
+    if (response.status === 401 && options.notifyUnauthorized !== false && typeof window !== "undefined") {
+      window.dispatchEvent(new Event(UNAUTHORIZED_EVENT));
+    }
+    throw toApiError(response.status, data);
+  }
+  return data as T;
+}
+
+/** Construit une query string en ignorant les valeurs vides. */
+function qs(params: object | undefined): string {
+  if (!params) return "";
+  const search = new URLSearchParams();
+  for (const [key, value] of Object.entries(params)) {
+    if (value === undefined || value === null || value === "") continue;
+    search.set(key, String(value));
+  }
+  const text = search.toString();
+  return text ? `?${text}` : "";
+}
+
+/* -------------------------------------------------------------------------- */
+/* Endpoints (uniquement ceux exposés par module_M7/backend)                  */
+/* -------------------------------------------------------------------------- */
+
+export const api = {
+  /* Authentification : le jeton est déposé dans un cookie HttpOnly par /api/auth/*. */
+  login: (payload: LoginPayload) =>
+    request<{ ok: true }>("/login", {
+      method: "POST",
+      body: payload,
+      base: AUTH_BASE_PATH,
+      notifyUnauthorized: false,
+    }),
+  register: (payload: RegisterPayload) =>
+    request<{ ok: true }>("/register", { method: "POST", body: payload, base: AUTH_BASE_PATH }),
+  logout: () => request<{ ok: true }>("/logout", { method: "POST", base: AUTH_BASE_PATH }),
+
+  me: (signal?: AbortSignal) =>
+    request<UserProfile>("/auth/me", { signal, notifyUnauthorized: false }),
+  updateMe: (payload: { full_name: string }) =>
+    request<UserProfile>("/auth/me", { method: "PATCH", body: payload }),
+  changePassword: (payload: PasswordChangePayload) =>
+    request<void>("/auth/change-password", { method: "POST", body: payload }),
+
+  /* Tableau de bord */
+  dashboardStats: (signal?: AbortSignal) => request<DashboardStats>("/dashboard/stats", { signal }),
+
+  /* Entreprises */
+  listCompanies: (query?: CompanyQuery, signal?: AbortSignal) =>
+    request<Page<Company>>(`/companies${qs(query)}`, { signal }),
+  createCompany: (payload: CompanyPayload) =>
+    request<Company>("/companies", { method: "POST", body: payload }),
+  updateCompany: (id: number, payload: Partial<CompanyPayload>) =>
+    request<Company>(`/companies/${id}`, { method: "PATCH", body: payload }),
+  deleteCompany: (id: number) => request<void>(`/companies/${id}`, { method: "DELETE" }),
+
+  /* Appels d'offres */
+  listTenders: (query?: TenderQuery, signal?: AbortSignal) =>
+    request<Page<Tender>>(`/tenders${qs(query)}`, { signal }),
+  tenderFacets: (signal?: AbortSignal) => request<TenderFacets>("/tenders/facets", { signal }),
+  getTender: (id: number, signal?: AbortSignal) => request<Tender>(`/tenders/${id}`, { signal }),
+  createTender: (payload: TenderPayload) =>
+    request<Tender>("/tenders", { method: "POST", body: payload }),
+  updateTender: (id: number, payload: TenderPayload) =>
+    request<Tender>(`/tenders/${id}`, { method: "PATCH", body: payload }),
+  deleteTender: (id: number) => request<void>(`/tenders/${id}`, { method: "DELETE" }),
+  importTenders: (items: unknown[], options: { company_id?: number | null; on_conflict?: "update" | "skip" } = {}) =>
+    request<TenderImportResult>("/tenders/import", {
+      method: "POST",
+      body: { items, company_id: options.company_id ?? null, on_conflict: options.on_conflict ?? "update" },
+    }),
+
+  /* Documents DCE */
+  listDocuments: (tenderId: number, signal?: AbortSignal) =>
+    request<TenderDocument[]>(`/tenders/${tenderId}/documents`, { signal }),
+  uploadDocument: (tenderId: number, file: File, kind: DocumentKind) => {
+    const form = new FormData();
+    form.append("file", file);
+    form.append("kind", kind);
+    return request<TenderDocument>(`/tenders/${tenderId}/documents`, { method: "POST", body: form });
+  },
+  deleteDocument: (id: number) => request<void>(`/documents/${id}`, { method: "DELETE" }),
+  /** Télécharge le fichier (erreurs API gérées comme les autres appels). */
+  downloadDocument: async (id: number): Promise<Blob> => {
+    const response = await send(`/documents/${id}/download`, {});
+    if (!response.ok) {
+      if (response.status === 401 && typeof window !== "undefined") window.dispatchEvent(new Event(UNAUTHORIZED_EVENT));
+      throw toApiError(response.status, await response.json().catch(() => null));
+    }
+    return response.blob();
+  },
+
+  /* Supervision */
+  health: (signal?: AbortSignal) => request<HealthResponse>("/health", { signal }),
+  dbCheck: (signal?: AbortSignal) => request<DbCheckResponse>("/db-check", { signal }),
+  tablesCheck: (signal?: AbortSignal) => request<TablesCheckResponse>("/tables-check", { signal }),
+};

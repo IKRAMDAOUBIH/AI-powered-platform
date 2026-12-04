@@ -1,26 +1,133 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+ * Identité visuelle AI-Powered Platform
+ * - Marine : structure (sidebar, titres, pied de page)
+ * - Bleu royal : actions principales
+ * - Blanc / gris clair : surfaces
+ * - Couleurs de statut : discrètes, toujours associées à un libellé
+ */
+@theme {
+  --font-sans: "Public Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Newsreader Variable", Georgia, "Times New Roman", serif;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-marine-950: #061226;
+  --color-marine-900: #0b1f3a;
+  --color-marine-800: #122b4f;
+  --color-marine-700: #1b3b69;
+  --color-marine-600: #2a4e85;
+  --color-marine-400: #7389ad;
+  --color-marine-300: #9fb0cb;
+  --color-marine-200: #c5d0e2;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --color-royal-50: #eef3fe;
+  --color-royal-100: #dce6fd;
+  --color-royal-200: #b9ccfb;
+  --color-royal-500: #3f6be3;
+  --color-royal-600: #2452d6;
+  --color-royal-700: #1c41ad;
+  --color-royal-800: #173585;
+
+  --color-canvas: #f4f6fa;
+  --color-line: #e2e7ef;
+  --color-line-strong: #cdd5e1;
+  --color-ink: #0f1b2d;
+  --color-muted: #5b6b82;
+
+  /* Teal : intelligence artificielle et indicateurs positifs */
+  --color-teal-50: #e6f6f4;
+  --color-teal-100: #c8ebe6;
+  --color-teal-200: #94d6cd;
+  --color-teal-500: #14a39a;
+  --color-teal-600: #0e8f86;
+  --color-teal-700: #0b766f;
+  --color-teal-800: #095b56;
+
+  --color-ok: #0b766f;
+  --color-ok-soft: #e1f3f1;
+  --color-warn: #8f5f00;
+  --color-warn-soft: #fbf0d6;
+  --color-danger: #b3261e;
+  --color-danger-soft: #fbe8e6;
+  --color-slate-soft: #eceff5;
+
+  --radius-control: 0.5rem;
+  --radius-panel: 0.75rem;
+
+  --animate-reveal: reveal 480ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-toast-in: toast-in 220ms ease-out both;
+  --animate-drawer-in: drawer-in 240ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-pop-in: pop-in 180ms ease-out both;
+  --animate-fade-in: fade-in 160ms ease-out both;
+
+  @keyframes reveal {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes toast-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes drawer-in {
+    from { transform: translateX(24px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+  @keyframes pop-in {
+    from { opacity: 0; transform: scale(0.97); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "tnum" 1, "cv11" 1;
+    text-rendering: optimizeLegibility;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-royal-600);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-royal-100);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  dialog {
+    color: inherit;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -1,55 +1,56 @@
-
 from datetime import datetime, timedelta, timezone
 
-from jose import jwt, JWTError
-from passlib.context import CryptContext
+import bcrypt
+import jwt
 
-from app.config import (
-    SECRET_KEY,
-    ALGORITHM,
-    ACCESS_TOKEN_EXPIRE_MINUTES
-)
+from app.config import ACCESS_TOKEN_EXPIRE_MINUTES, ALGORITHM, SECRET_KEY
 
-pwd_context = CryptContext(
-    schemes=["bcrypt"],
-    deprecated="auto"
-)
+# bcrypt ne traite que les 72 premiers octets : on refuse au-delà au lieu de tronquer.
+BCRYPT_MAX_BYTES = 72
+
+# Hash factice : permet de dépenser le même temps de calcul quand l'e-mail est
+# inconnu (réduit l'énumération de comptes par mesure de temps).
+_DUMMY_HASH = bcrypt.hashpw(b"dummy-password", bcrypt.gensalt()).decode()
 
 
 def hash_password(password: str) -> str:
-    return pwd_context.hash(password)
+    raw = password.encode("utf-8")
+    if len(raw) > BCRYPT_MAX_BYTES:
+        raise ValueError("Mot de passe trop long (72 octets maximum).")
+    return bcrypt.hashpw(raw, bcrypt.gensalt()).decode()
 
 
-def verify_password(
-    plain_password: str,
-    hashed_password: str
-) -> bool:
-    return pwd_context.verify(plain_password, hashed_password)
+def verify_password(plain_password: str, hashed_password: str | None) -> bool:
+    raw = plain_password.encode("utf-8")
+    target = (hashed_password or _DUMMY_HASH).encode()
+    if len(raw) > BCRYPT_MAX_BYTES:
+        return False
+    try:
+        result = bcrypt.checkpw(raw, target)
+    except ValueError:
+        return False
+    return result and hashed_password is not None
 
 
 def create_access_token(data: dict) -> str:
-    to_encode = data.copy()
-
-    expire = datetime.now(timezone.utc) + timedelta(
-        minutes=ACCESS_TOKEN_EXPIRE_MINUTES
+    now = datetime.now(timezone.utc)
+    payload = data.copy()
+    payload.update(
+        {
+            "iat": now,
+            "exp": now + timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES),
+        }
     )
-
-    to_encode.update({"exp": expire})
-
-    return jwt.encode(
-        to_encode,
-        SECRET_KEY,
-        algorithm=ALGORITHM
-    )
+    return jwt.encode(payload, SECRET_KEY, algorithm=ALGORITHM)
 
 
-def decode_access_token(token: str):
+def decode_access_token(token: str) -> dict | None:
     try:
-        payload = jwt.decode(
+        return jwt.decode(
             token,
             SECRET_KEY,
-            algorithms=[ALGORITHM]
+            algorithms=[ALGORITHM],
+            options={"require": ["exp", "sub"]},
         )
-        return payload
-    except JWTError:
+    except jwt.PyJWTError:
         return None
