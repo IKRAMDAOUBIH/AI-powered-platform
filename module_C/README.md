@@ -15,6 +15,9 @@ Branche de développement isolée : `feature/module-c-generation`.
   - `evaluation/eval_retrieval.py` : benchmark objectif mesurant Recall@K, Precision@K, MRR, taux de rejet du bruit et latence (sémantique seul vs hybride RRF).
 - **Phase 7 (terminée)** :
   - `generation/` (**C.4 & C.5**) : prompts structurés spécialisés pour les 9 sections du Mémoire Technique (`prompts.py`) avec budget de tokens contrôlé, client LLM compatible Ollama (`/api/chat`, `num_ctx=8192`) et OpenAI (`/v1/chat/completions`) sans clé en dur (`llm.py`), et pipeline RAG complet (`generator.py`) imposant les citations `[Sx]`, générant une trame `[INFORMATION MANQUANTE : ...]` sans appel LLM risqué lorsqu'aucune preuve n'existe, et prenant en charge l'édition manuelle (`apply_user_edit`).
+- **Phase 8 (terminée)** :
+  - `verification/` (**C.6**) : contrôle qualité en deux couches (`verifier.py`) évaluant la couverture des exigences Module B (`covered` / `partial` / `uncovered`), la cohérence des délais avec le DCE, les citations invalides, les certifications/montants/quantités/cellules de tableaux non sourcés, les `[INFORMATION MANQUANTE]`, les alertes Module B et un audit sémantique LLM optionnel.
+  - `evaluation/eval_generation.py` : évaluation globale de couverture, fidélité aux sources, validité des citations, résistance aux hallucinations et latence (`--mode offline` ou `--mode ollama`).
 
 ## Lancer les tests
 

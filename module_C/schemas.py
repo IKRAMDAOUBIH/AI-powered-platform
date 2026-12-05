@@ -392,3 +392,80 @@ class GeneratedSection(BaseModel):
         return [s for s in self.available_sources if s.citation_id in ids]
 
 
+# ---------------------------------------------------------------------------
+# C.6 – Contrôle qualité, couverture des exigences et anti-hallucination
+# ---------------------------------------------------------------------------
+
+
+class RequirementCoverageItem(BaseModel):
+    """Évaluation de la couverture d'une exigence Module B par les sections générées."""
+
+    requirement_id: str
+    category: RequirementCategory
+    text: str
+    mandatory: bool = True
+    status: Literal["covered", "partial", "uncovered"]
+    matched_sections: list[ProposalSectionKey] = Field(default_factory=list)
+    supporting_citations: list[str] = Field(default_factory=list)
+    source_file: Optional[str] = None
+    source_page: Optional[int] = None
+    dce_verified: bool = False
+    reason: str
+
+
+class UnsupportedClaim(BaseModel):
+    """Affirmation sensible ou chiffre non retrouvé dans les sources (hallucination potentielle)."""
+
+    section_key: ProposalSectionKey
+    claim_type: Literal[
+        "invalid_citation",
+        "ungrounded_certification",
+        "ungrounded_number",
+        "ungrounded_table_quantity",
+        "ungrounded_entity",
+        "consistency_conflict",
+        "unverified_statement",
+    ]
+    severity: Literal["high", "medium"]
+    claim_text: str
+    reason: str
+
+
+class SupportingSourceSummary(BaseModel):
+    """Synthèse d'une source entreprise effectivement utilisée comme preuve dans le mémoire."""
+
+    document_name: str
+    doc_type: CompanyDocType
+    pages: list[int] = Field(default_factory=list)
+    citation_ids: list[str] = Field(default_factory=list)
+    sections_used_in: list[ProposalSectionKey] = Field(default_factory=list)
+
+
+class VerificationWarning(BaseModel):
+    """Avertissement explicite nécessitant une validation humaine avant dépôt."""
+
+    code: str
+    severity: Literal["high", "medium", "info"]
+    section_key: Optional[ProposalSectionKey] = None
+    message: str
+
+
+class VerificationReport(BaseModel):
+    """Rapport complet de contrôle qualité et de traçabilité (C.6)."""
+
+    section_key: Optional[ProposalSectionKey] = None
+    coverage_score: float = Field(0.0, ge=0.0, le=100.0)
+    faithfulness_score: float = Field(100.0, ge=0.0, le=100.0)
+    covered_requirements: list[RequirementCoverageItem] = Field(default_factory=list)
+    partial_requirements: list[RequirementCoverageItem] = Field(default_factory=list)
+    uncovered_requirements: list[RequirementCoverageItem] = Field(default_factory=list)
+    supporting_sources: list[SupportingSourceSummary] = Field(default_factory=list)
+    missing_info: list[MissingInfoItem] = Field(default_factory=list)
+    unsupported_claims: list[UnsupportedClaim] = Field(default_factory=list)
+    warnings: list[VerificationWarning] = Field(default_factory=list)
+    llm_check_used: bool = False
+    metrics: dict = Field(default_factory=dict)
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+
+
