@@ -468,4 +468,35 @@ class VerificationReport(BaseModel):
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 
+# ---------------------------------------------------------------------------
+# C.7 – Génération DOCX et gestion des versions
+# ---------------------------------------------------------------------------
+
+
+class DocxExportResult(BaseModel):
+    """Résultat de la génération d'un fichier Word (.docx) de Mémoire Technique."""
+
+    file_path: str
+    filename: str
+    size_bytes: int = Field(..., ge=0)
+    sha256: str
+    version_number: int = Field(..., ge=1)
+    sections_included: int = Field(..., ge=0)
+    missing_info_count: int = Field(0, ge=0)
+    generated_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+
+class ProposalVersionSnapshot(BaseModel):
+    """Instantané versionné complet d'un Mémoire Technique (sections + audit + DOCX)."""
+
+    version_number: int = Field(..., ge=1)
+    label: Optional[str] = None
+    sections: dict[ProposalSectionKey, GeneratedSection] = Field(default_factory=dict)
+    verification: Optional[VerificationReport] = None
+    docx_export: Optional[DocxExportResult] = None
+    created_by: Optional[str] = None
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+
+
 

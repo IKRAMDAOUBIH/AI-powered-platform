@@ -18,6 +18,8 @@ Branche de développement isolée : `feature/module-c-generation`.
 - **Phase 8 (terminée)** :
   - `verification/` (**C.6**) : contrôle qualité en deux couches (`verifier.py`) évaluant la couverture des exigences Module B (`covered` / `partial` / `uncovered`), la cohérence des délais avec le DCE, les citations invalides, les certifications/montants/quantités/cellules de tableaux non sourcés, les `[INFORMATION MANQUANTE]`, les alertes Module B et un audit sémantique LLM optionnel.
   - `evaluation/eval_generation.py` : évaluation globale de couverture, fidélité aux sources, validité des citations, résistance aux hallucinations et latence (`--mode offline` ou `--mode ollama`).
+- **Phase 9 (terminée)** :
+  - `export/` (**C.7**) : génération Word (`.docx`) professionnelle via `python-docx` (`docx_builder.py`) incluant page de garde, sommaire automatique Word (champ XML TOC + `updateFields`), synthèse de conformité C.6, 9 sections formatées (titres, tableaux stylés, listes, encadrés ambre pour `[INFORMATION MANQUANTE]`), annexe de traçabilité des sources et pagination en pied de page ; plus gestionnaire de versions (`versioning.py`) avec instantanés JSON/DOCX, empreinte SHA-256 et restauration.
 
 ## Lancer les tests
 
