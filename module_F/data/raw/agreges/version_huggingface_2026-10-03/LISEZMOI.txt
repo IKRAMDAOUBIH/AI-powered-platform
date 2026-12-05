@@ -1,0 +1,75 @@
+﻿Données ouvertes sur les marchés publics marocains, Tenderly (tenderly.ma)
+
+Date de mise à jour : 2026-10-03
+Données arrêtées au dernier mois complet : 2026-09
+Page de présentation : https://tenderly.ma/donnees
+
+SOURCE
+Publications officielles du portail marocain des marchés publics, marchespublics.gov.ma (Trésorerie Générale du Royaume) : résultats de bons de commande et avis d'appels d'offres, collectés et structurés par Tenderly.
+
+MÉTHODE
+- Fichiers agrégés uniquement : aucune donnée personnelle, aucune coordonnée, aucun nom d'attributaire.
+- Mois complets seulement ; le mois en cours est exclu.
+- Dates des résultats de bons de commande à l'heure du Maroc.
+- Montants en dirhams TTC tels que publiés, arrondis à l'unité. Les médianes portent sur les seules attributions (hors infructueux).
+- Statut des appels d'offres : statut actuel de l'avis au jour de l'export.
+- Acheteurs : rapprochement bons de commande / appels d'offres par nom normalisé (accents, ponctuation et préfixe ministériel retirés). Un acheteur publiant sous deux libellés peut apparaître deux fois.
+
+FORMAT
+CSV encodé en UTF-8 avec BOM, séparateur point-virgule (;), une ligne d'en-tête, nombres entiers sans séparateur de milliers. S'ouvre directement dans Excel.
+
+LIMITES
+- Les résultats de bons de commande ne portent pas de champ de localisation : pas de ventilation par région.
+- Une publication tardive sur le portail peut modifier un mois déjà publié.
+- Couverture des appels d'offres antérieurs à septembre 2023 partielle : exclus.
+
+FICHIERS
+
+bc_mensuel.csv : Bons de commande publics au Maroc : résultats mensuels (37 lignes, période 2023-08/2026-09)
+  - mois : Mois de publication du résultat, au format AAAA-MM (heure du Maroc)
+  - nb_resultats : Résultats publiés dans le mois (attributions et infructueux)
+  - nb_attributions : Résultats avec un devis retenu
+  - nb_infructueux : Résultats déclarés infructueux, sans devis retenu
+  - montant_ttc_mad : Somme des montants attribués, en dirhams TTC, arrondie à l'unité
+  - montant_median_mad : Montant médian d'une attribution, en dirhams TTC
+  - devis_median : Nombre médian de devis reçus par attribution
+  - nb_acheteurs : Acheteurs publics distincts ayant publié un résultat
+  - nb_attributaires : Entreprises attributaires distinctes (nombre seulement)
+
+bc_par_nature_12m.csv : Bons de commande publics au Maroc par nature de prestation, 12 mois (173 lignes, période 2025-10/2026-09)
+  - nature : Nature de la prestation publiée par l'acheteur ; « Non renseignée » si absente
+  - nb_attributions : Résultats avec un devis retenu sur 12 mois
+  - nb_infructueux : Résultats déclarés infructueux sur 12 mois
+  - montant_ttc_mad : Somme des montants attribués, en dirhams TTC
+  - montant_median_mad : Montant médian d'une attribution, en dirhams TTC
+  - devis_median : Nombre médian de devis reçus par attribution
+  - nb_acheteurs : Acheteurs publics distincts
+
+ao_mensuel.csv : Appels d'offres publics au Maroc : publications mensuelles (38 lignes, période 2023-08/2026-09)
+  - mois : Mois de publication de l'avis, au format AAAA-MM
+  - nb_ao_publies : Appels d'offres publiés dans le mois
+  - nb_travaux : Dont catégorie Travaux
+  - nb_fournitures : Dont catégorie Fournitures
+  - nb_services : Dont catégorie Services
+  - nb_categorie_non_renseignee : Dont catégorie absente de l'avis
+  - nb_ouverts : Statut actuel : ouvert, date limite non passée
+  - nb_en_attente_resultat : Statut actuel : date limite passée, résultat non publié
+  - nb_attribues : Statut actuel : attribué, résultat publié
+  - nb_infructueux : Statut actuel : infructueux, résultat publié
+  - nb_annules : Statut actuel : annulé
+  - nb_clotures : Statut actuel : statut inconnu (dont avis ouvert sans date limite)
+
+acheteurs_top.csv : Principaux acheteurs publics marocains sur 12 mois (877 lignes, période 2025-10/2026-09)
+  - acheteur : Nom de l'acheteur public tel que publié sur le portail
+  - nb_attributions_bc_12m : Bons de commande attribués sur 12 mois
+  - montant_bc_ttc_mad_12m : Somme des montants attribués, en dirhams TTC
+  - nb_ao_publies_12m : Appels d'offres publiés sur 12 mois (rapprochement par nom)
+
+CONDITIONS DE RÉUTILISATION
+Données dérivées de publications officielles (marchespublics.gov.ma). Réutilisation libre avec mention « Source : Tenderly (tenderly.ma) ».
+
+COMMENT CITER
+Source : Tenderly (tenderly.ma), données ouvertes sur les marchés publics marocains, mise à jour du 2026-10-03, https://tenderly.ma/donnees
+
+CONTACT
+https://tenderly.ma/contact

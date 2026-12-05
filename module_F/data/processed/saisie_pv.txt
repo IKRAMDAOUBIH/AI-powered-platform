@@ -1,0 +1,951 @@
+# Saisie des extraits de PV, lue sur les pages des PDF (voir data/sources.md).
+# Une fiche commence par "@ nom_du_fichier". Puis des lignes "cle = valeur".
+# Offre : lot | entreprise | statut | avant | apres | min_avant | min_apres | annexe | motif
+#   statut : R retenu, N admis non retenu, A ecarte admin, T ecarte technique, F ecarte financier, ? non precise
+#   "=" dans "apres" ou "min_apres" : montant inchange apres verification ; vide : absent du PV
+#   lot "?" : lots non indiques dans le PV ; "4,7" : meme ligne pour plusieurs lots (sans prix)
+# Marche-cadre : avant/apres = montant maximum, min_avant/min_apres = montant minimum.
+# doute = lot | entreprise | explication   (a relire en priorite)
+
+@ 11_AOO_DPP_DG_ANP_2026
+reference = 11/AOO/DPP/DG/ANP/2026
+acheteur = Agence Nationale des Ports
+objet = Fourniture et maintenance d'une ambulance (4*2) catégorie B au Nouveau Port de Safi
+procedure = AOOI
+categorie = fournitures
+lieu = Safi
+ouverture = 2026-11-12
+achevement = 2026-12-02
+base = TTC
+type_montant = fourniture (annexe = maintenance annuelle)
+critere = offre économiquement la plus avantageuse
+1 | SMART FACTORY | A
+1 | EURO FIRECO | R | 1524000.00 | | | | 93600.00
+1 | ITURRI MAROC | N | 1758000.00 | | | | 93600.00
+
+@ 128_2026_CL
+reference = 128/2026/CL
+acheteur = Société Régionale Multiservices Tanger-Tétouan-Al Hoceima
+objet = Fourniture des compteurs d'eau potable pour la SRM TTA en 8 lots
+procedure = AOO
+categorie = fournitures
+lieu = Tanger-Tétouan-Al Hoceima
+publication = 2026-09-14
+ouverture = 2026-10-06
+achevement = 2026-11-17
+base = TTC
+nb_lots = 8
+type_montant = maximum marché-cadre
+critere = moins-disant conforme, 3 lots au maximum par attributaire
+infructueux = 7,8
+motif_infructueux = plafond de 3 lots déjà atteint par les deux concurrents (déduit de la règle d'attribution)
+1 | SMCV | N | 6053400.00 | = | 2017800.00 | =
+1 | ZINCO | R | 5983560.00 | = | 1994520.00 | =
+2 | SMCV | R | 5123880.00 | = | 1707960.00 | =
+2 | ZINCO | N | 5410620.00 | = | 1803540.00 | =
+3 | SMCV | N | 6053400.00 | = | 2017800.00 | =
+3 | ZINCO | R | 5983560.00 | = | 1994520.00 | =
+4 | SMCV | R | 5123880.00 | = | 1707960.00 | =
+4 | ZINCO | N | 5410620.00 | = | 1803540.00 | =
+5 | SMCV | R | 5165280.00 | = | 1721760.00 | =
+5 | ZINCO | N | 5462460.00 | = | 1820820.00 | =
+6 | SMCV | N | 5165280.00 | = | 1721760.00 | = | | plafond de 3 lots atteint (déduit)
+6 | ZINCO | R | 5462460.00 | = | 1820820.00 | =
+7 | SMCV | N | 5165280.00 | = | 1721760.00 | = | | plafond de 3 lots atteint (déduit)
+7 | ZINCO | N | 5462460.00 | = | 1820820.00 | = | | plafond de 3 lots atteint (déduit)
+8 | SMCV | N | 5165280.00 | = | 1721760.00 | = | | plafond de 3 lots atteint (déduit)
+8 | ZINCO | N | 5462460.00 | = | 1820820.00 | = | | plafond de 3 lots atteint (déduit)
+
+@ PX3128911
+reference = PX3128911
+acheteur = ONEE - Branche Electricité
+objet = Fourniture de robinetteries industrielles pour les usines hydroélectriques Idriss 1er, Allal al Fassi et Oued el Makhazine (3 lots)
+procedure = AOO
+categorie = fournitures
+ouverture = 2026-06-09
+achevement = 2026-11-17
+base = HT
+nb_lots = 3
+critere = deuxième moins-disant conforme (lot 3)
+doute = | | date d'achèvement absente : date manuscrite de signature (17/11/2026) utilisée
+doute = 1 | | aucun attributaire indiqué : lot probablement infructueux, mais le PV ne le dit pas
+doute = 2 | | aucun attributaire indiqué : lot probablement infructueux, mais le PV ne le dit pas
+1,2,3 | MAROC SEALING FLUID CONTROL | A
+1,2,3 | NIS INOX | A
+1,2,3 | ENERGYPT | A
+3 | IZAK | A
+1 | CARROT | F | 160100.00 | 152100.00
+1 | VOLTANCE ENERGY | T | 161828.00 | =
+3 | ECOFIT ENERGY | T | 234880.00 | =
+3 | ME PREFA | R | 250453.33 | 250453.36
+3 | TPE | N | 256000.00 | =
+3 | VOLTANCE ENERGY | N | 273940.00 | =
+3 | CARROT | T | 400000.00 | =
+
+@ 07_AOO_DAL_DG_ANP_2026
+reference = 07/AOO/DAL/DG/ANP/2026
+acheteur = Agence Nationale des Ports
+objet = Entretien préventif et curatif des installations de climatisation, chauffage, ventilation et des équipements de traitement d'air du siège de l'ANP
+procedure = AOO
+categorie = services
+lieu = Casablanca
+ouverture = 2026-10-28
+achevement = 2026-11-19
+base = TTC
+type_montant = annuel
+critere = offre économiquement la plus avantageuse
+1 | AIR UP | R | 263001.12 | =
+1 | AMZIR TRAVAUX | N | 264576.53 | =
+
+@ 85_2026_DGAPR
+reference = 85/2026
+acheteur = Délégation Générale à l'Administration Pénitentiaire et à la Réinsertion
+objet = Matériel informatique et solutions pour la mise à niveau de l'infrastructure hyperconvergée et réseau du datacenter de la DGAPR
+procedure = AOOI
+categorie = fournitures
+lieu = Rabat
+publication = 2026-10-02
+ouverture = 2026-11-16
+achevement = 2026-11-17
+infructueux = 1
+motif_infructueux = tous les concurrents écartés
+1 | MUNISYS SA | A | | | | | | discordance de dates entre le PV de l'AGO et le PV de délégation de pouvoirs
+1 | MTDS SA | T | | | | | | pli non déposé sous format électronique
+doute = 1 | MTDS SA | absent de la liste des déposants de plis, présent pour les documents techniques seulement
+
+@ 06_2026_ORH_SEQ_CD
+reference = 06/2026/ORH/SEQ/CD
+acheteur = Office Régional de Mise en Valeur Agricole du Haouz
+objet = Travaux d'équipement de point d'eau pour l'abreuvement du cheptel
+procedure = AOOS
+categorie = travaux
+lieu = Marrakech
+publication = 2026-10-13
+ouverture = 2026-10-29
+achevement = 2026-11-19
+base = TTC
+critere = offre la plus avantageuse
+doute = | | le PV porte « 39/10/2026 » ; date prise dans le résultat définitif (29/10/2026)
+1 | DAKKOR | A
+1 | ABRAJ LMASAR | A
+1 | NBR ACHGHAL SARL AU | N | 281040.00 | =
+1 | ICJM TECHNOLOGY | R | 280726.43 | 280726.42
+
+@ 09_INDH_2026
+reference = 09/INDH/2026
+acheteur = Province d'Ouarzazate
+objet = Travaux d'alimentation en eau potable au niveau des communes d'Ait Zineb, Amerzgane, Siroua et Khouzama à la province d'Ouarzazate
+procedure = AOO
+categorie = travaux
+lieu = Ouarzazate
+publication = 2026-10-02
+ouverture = 2026-10-30
+achevement = 2026-11-19
+base = TTC
+critere = offre économiquement la plus avantageuse
+1 | STE BENMOUJAN SAGHRO SARL | N | 1542712.80 | =
+1 | STE OUED BOUGAFER SARL | N | 1540598.40 | =
+1 | STE TIFTRAVELEC SARL | N | 1542996.00 | =
+1 | GROUPEMENT STE 3LD SARL / SOUTH EAST HIGHWAYS BRIDGE AND CONSTRUCTION SARL | N | 1543932.00 | =
+1 | STE SAL TRAVAUX SARL AU | A
+1 | STE JAN TRAVAUX SARL | A
+1 | STE DUMERSA SARL | A
+1 | STE ECO AGRI SARL | N | 1571784.00 | =
+1 | STE GITIS INVESTISSEMENT SARL | N | 1542510.00 | =
+1 | STE SOGERCOS SARL | N | 1549026.00 | =
+1 | STE 2M L D H SARL | N | 1557672.00 | =
+1 | STE TIDIGHST SARL | N | 1549932.00 | =
+1 | STE TEKNA TECHNOLOGIE SARL | N | 1555140.00 | =
+1 | STE MOUVITRAV SARL AU | R | 1552212.00 | =
+1 | STE SONAFAIRE SARL | N | 1547058.00 | =
+1 | STE SMYBAM SARL | N | 1832454.00 | =
+1 | STE TAJRI TAJ SARL | N | 1544292.00 | =
+1 | STE FAMB GROUP SARL | A
+1 | STE EL WAHID DE CONSTRUCTION SARL | A
+
+@ 38_2026_DDA
+reference = 38/2026/DDA
+acheteur = Office Régional de Mise en Valeur Agricole des Doukkala
+objet = Acquisition du matériel agricole au niveau de la commune territoriale de Tamda à la province de Sidi Bennour
+procedure = AOO
+categorie = fournitures
+lieu = Sidi Bennour
+publication = 2026-09-21
+ouverture = 2026-10-13
+achevement = 2026-11-19
+base = TTC
+critere = offre la plus avantageuse (la mieux disante)
+doute = 1 | ATLAS TASKS | le PV écrit « ATRAK'S » dans la liste des admis sans réserve : erreur probable du PV
+1 | ATLAS TASKS | R | 502266.00 | = | | | | classé deuxième, retenu après éviction de BRAINSTORM SYSTEMS
+1 | KELMO | N | 525567.00 | =
+1 | AGRI MOBIRA | N | 516456.00 | =
+1 | BRAINSTORM SYSTEMS | A | 515211.00 | = | | | | classé premier, puis écarté au complément du dossier administratif
+
+@ 07_2026_ANRUR
+reference = 07/2026
+acheteur = Agence Nationale pour la Rénovation Urbaine et la Réhabilitation des Bâtiments Menaçant Ruine
+objet = Expertise technique des bâtiments menaçant ruine dans la région de l'Oriental (en 2 lots)
+procedure = AOO
+categorie = services
+lieu = Oujda-Angad / Berkane
+publication = 2026-10-21
+ouverture = 2026-11-12
+achevement = 2026-11-17
+base = TTC
+nb_lots = 2
+critere = offre économiquement la plus avantageuse
+1 | LCBTP | R | 1045800.00
+1 | LABORATOIRE GEOTECHNIQUE ET TRAVAUX PUBLICS (LGTP) | N | 1037400.00
+2 | LCBTP | N | 298800.00
+2 | LABORATOIRE GEOTECHNIQUE ET TRAVAUX PUBLICS (LGTP) | R | 295200.00
+
+@ TI_07_2026_CFR
+reference = TI/07/2026/CFR
+acheteur = Caisse pour le Financement Routier
+objet = PPCI - Travaux de construction de corps de chaussée de la RNC reliant Douar IdHammou Taourirt et Douar Tagadirt Igualifn, province de Tiznit
+procedure = AOO
+categorie = travaux
+lieu = Tiznit
+publication = 2026-10-14
+ouverture = 2026-11-10
+achevement = 2026-11-17
+base = TTC
+prix_reference = 8232792.00
+critere = conforme aux critères du règlement de la consultation
+1 | MSA ROUTIER | R | 8661055.20 | =
+
+@ 10012038
+reference = 10012038
+acheteur = Société Régionale Multiservices L'Oriental
+objet = Etude (APD, DCE), assistance technique et suivi des travaux de réhabilitation de réseau d'assainissement liquide de la province de Figuig
+procedure = AOO
+categorie = services
+lieu = Figuig
+publication = 2026-09-27
+ouverture = 2026-10-20
+achevement = 2026-11-19
+base = TTC
+critere = moins-disant conforme
+1 | HYDRAUMET | N | 828000.00 | =
+1 | ASSISTANCE TECHNIQUE ET ETUDE ENGINEERING (ATEE) | N | 900000.00 | =
+1 | GCIM | R | 729000.00 | =
+
+@ 193-26
+reference = DCT/TRAV-CONSTRUCTION-OA-TYAMA-BRIKCHA/INDH/OZ/193-26
+acheteur = Agence pour la Promotion et le Développement du Nord (APDN)
+objet = Travaux de construction d'un ouvrage d'art au Douar Tyama, commune de Brikcha, province d'Ouezzane
+procedure = AOO
+categorie = travaux
+lieu = Ouezzane
+ouverture = 2026-10-09
+achevement = 2026-11-12
+base = TTC
+estimation = 662091.60
+1 | IMF3T SARL | R | 678355.20 | =
+
+@ 51_2026_CMR
+reference = 51/2026/CMR
+acheteur = Caisse Marocaine des Retraites
+objet = Acquisition et mise en oeuvre d'une solution de gestion de parc et déploiement des applications à distance
+procedure = AOO
+categorie = fournitures
+lieu = Rabat
+publication = 2026-10-06
+ouverture = 2026-10-29
+achevement = 2026-11-19
+base = TTC
+critere = offre économiquement la plus avantageuse au regard du prix de référence
+1 | 3N SYSTEMES | R | 836122.80 | =
+
+@ 54_2026_JUSTICE_AGADIR
+reference = 54/2026
+acheteur = Direction Provinciale de la Justice d'Agadir
+objet = Entretien des systèmes de détection incendie et de désenfumage pour les tribunaux de la circonscription judiciaire d'Agadir
+procedure = AOOS
+categorie = services
+lieu = Agadir
+publication = 2026-10-27
+ouverture = 2026-11-13
+achevement = 2026-11-17
+base = non_precise
+critere = offre économiquement la plus avantageuse
+1 | MANSDAR ENERGIE | R | 246180.00 | =
+1 | IDEA EQUIPEMENTS | N | 297204.00 | =
+1 | INOVA SERVICES GROUP | A
+1 | ATLAS FS | N | 244548.00 | =
+1 | PROTECTION SALI | N | 249048.00 | =
+1 | UPST | A
+1 | CORNI PRO | A
+1 | MULSERV | N | 187716.00 | =
+1 | TOP ELECTRICITE | N | 247896.00 | =
+
+@ 52_DRC_CI_2026
+reference = 52/DRC/CI/2026
+acheteur = ONEE - Branche Eau
+objet = Achat des produits chimiques pour les laboratoires de la Direction Régionale de Production Casablanca-Settat
+procedure = AOO
+categorie = fournitures
+lieu = Casablanca-Settat
+publication = 2026-09-17
+ouverture = 2026-10-15
+achevement = 2026-11-19
+base = non_precise
+critere = moins-disant
+1 | TRADITION UND TECHNIK | R | 326328.00 | =
+1 | BIOPROCESSING | N | 344802.00 | =
+1 | SOLVACHIM | N | 431155.88 | 431161.28
+
+@ 29_AOO_DPJR_ANP_2026
+reference = 29/AOO/DPJR/ANP/2026
+acheteur = Agence Nationale des Ports
+objet = Externalisation des services standard, accueil et coursier de la Direction du Port de Jorf Lasfar et Région
+procedure = AOO
+categorie = services
+lieu = Jorf Lasfar
+ouverture = 2026-10-29
+achevement = 2026-11-17
+base = TTC
+critere = meilleure offre conforme (offres en pourcentage de majoration : 0,01 % et 19,99 %)
+montant_retenu = 1867712.09
+base_retenu = HT
+doute = 1 | JORI HIRING AGENCY | montant de l'offre 424 122,41 TTC mais montant retenu 1 867 712,09 HT : incohérence présente dans le PV
+1 | JORI HIRING AGENCY | R | 424122.41 | =
+1 | KANBAN | N | 508853.59 | =
+
+@ O15_OP_2026
+reference = O15/OP/2026
+acheteur = Agence de l'Oriental
+objet = Etude technique et suivi des travaux de réhabilitation et d'aménagement de l'internat des étudiantes et des terrains de sport du lycée Zineb Nafzaouia
+procedure = AOO
+categorie = services
+lieu = Oujda-Angad
+publication = 2026-10-02
+ouverture = 2026-10-27
+achevement = 2026-12-01
+base = TTC
+critere = note globale pondérée (technique et financière)
+1 | CABINET DEBBAGH | N | 136800.00 | =
+1 | BRAMOS CONSULTING | R | 120000.00 | =
+1 | SBEST | N | 135000.00 | =
+
+@ A147_RRA_2026
+reference = A147/RRA/2026
+acheteur = Rabat Région Aménagement
+objet = Travaux de construction du collège Zouhour à la commune de Sidi Allal Bahraoui
+procedure = AOO
+categorie = travaux
+lieu = Sidi Allal Bahraoui
+publication = 2026-10-01
+ouverture = 2026-10-30
+achevement = 2026-12-02
+base = non_precise
+critere = offre conforme la plus avantageuse
+1 | FADEC | R | 13176319.20 | =
+1 | KIGHLAN CONSTRUCTION | N | 13422354.00 | =
+1 | AHIMAS DES TRAVAUX DE CONSTRUCTION | T
+
+@ 132_2026_OFPPT
+reference = 132/2026
+acheteur = Office de la Formation Professionnelle et de la Promotion du Travail
+objet = Travaux d'aménagement de l'Institut Spécialisé en Hôtellerie et Tourisme à Dakhla
+procedure = AOO
+categorie = travaux
+lieu = Dakhla
+ouverture = 2026-10-20
+achevement = 2026-12-02
+base = TTC
+critere = offre financière la plus avantageuse
+doute = | | publication au portail notée 08/09/2026 mais presse le 28/09/2026 : date laissée vide
+1 | ANBDOU | N | 2269164.00 | =
+1 | MBK SERVICE | F | 2313367.20 | =
+1 | BOUFRISSIGUE | N | 2286925.20 | =
+1 | ELHENYNY SUD | R | 2300000.00 | =
+1 | SOLACOS | N | 2345316.00 | =
+1 | HITRACOS | N | 2640016.80 | =
+1 | ASSAMR DE CONSTRUCTION | N | 2684880.00 | =
+1 | NEW REFLEX | N | 2282934.00 | =
+1 | RUCHE CONST | N | 2552064.00 | =
+
+@ A146_RRA_2026
+reference = A146/RRA/2026
+acheteur = Rabat Région Aménagement
+objet = Assistance technique, contrôle et suivi des travaux au lotissement Ryad, communes d'Ameur et Bouknadel, préfecture de Salé, phase 3
+procedure = AOOI
+categorie = services
+lieu = Salé
+publication = 2026-09-29
+ouverture = 2026-11-10
+achevement = 2026-12-02
+infructueux = 1
+motif_infructueux = tous les concurrents écartés
+1 | ECP INGENIERIE | A
+1 | GROUPEMENT OMAIT ENGINEERING / OBTEL | A
+1 | INDEP | A
+
+@ 41_DGPC_2026
+reference = 41/DGPC/2026
+acheteur = Direction Générale de la Protection Civile
+objet = Acquisition des appareils respiratoires destinés à la Direction Générale de la Protection Civile à Rabat (2 lots)
+procedure = AOOI
+categorie = fournitures
+lieu = Rabat
+ouverture = 2026-10-30
+achevement = 2026-12-02
+base = TTC
+nb_lots = 2
+critere = offre économiquement la plus avantageuse
+doute = | | publication au portail notée 12/08/2026 mais presse le 11/09/2026 : date laissée vide
+1,2 | NORD CONFECTION | T | | | | | | prospectus
+2 | MARCOTEC | R | 2999760.00 | =
+1 | DEIA MEDICAL | T | | | | | | prospectus
+1 | AFRI SECURITE | A
+2 | AFRI SECURITE | T | | | | | | prospectus
+1 | EURO FIRECO | R | 1413074.40 | =
+2 | EURO FIRECO | T | | | | | | non admis (étape non précisée)
+doute = 2 | EURO FIRECO | listé « non admis » sans étape : classé écarté technique par défaut
+
+@ 102_2026
+reference = 102/2026
+acheteur = Délégation Générale à l'Administration Pénitentiaire et à la Réinsertion
+objet = Acquisition de bureaux au profit de divers établissements pénitentiaires livrable au magasin Ali Moumen Settat
+procedure = AOOS
+categorie = fournitures
+lieu = Settat
+publication = 2026-09-16
+ouverture = 2026-09-30
+achevement = 2026-12-02
+base = TTC
+critere = offre économiquement la plus avantageuse
+1 | DELTA BUREAU SARL AU | N | 1191528.00 | =
+1 | NORA BUREAUX SARL AU | N | 1166460.00 | =
+1 | RADIOMED SARL | N | 1067640.00 | =
+1 | KIZLAFH BUSINESS SARL | A
+1 | REGAL INFO SARL | N | 1145400.00 | =
+1 | LADISAM SARL | N | 1395600.00 | =
+1 | EXPERT PTN SARL | N | 1172400.00 | =
+1 | MT ALU SARL | N | 1185000.00 | =
+1 | DAWSAM BUSINESS SARL AU | N | 1182000.00 | =
+1 | BLEU LINE BUSINESS SARL AU | N | 1153296.00 | =
+1 | SIELF SARL AU | N | 1183200.00 | =
+1 | BOCH EQUIPEMENT SARL AU | N | 1181280.00 | =
+1 | YOURI BUSINESS SARL | N | 1164120.00 | =
+1 | 3MS SARL AU | N | 1186560.00 | =
+1 | RENOVI SARL AU | N | 1168560.00 | =
+1 | HAPPY POT MED SARL AU | N | 1187400.00 | =
+1 | HASSAN HOUSE NEGOCE SARL AU | T
+1 | AFRICA MANUFACTURING SARL AU | N | 1186800.00 | =
+1 | FERAHI FRERES SARL AU | T
+1 | OFFICE LINK SARL AU | T
+1 | ATLANTIC BUREAU SARL | T
+1 | BESOHA BUSINESS SARL AU | N | 1398480.00 | =
+1 | MAROC EQUIPEMENT GENERAL SARL | T
+1 | GENIAL BUREAU DESIGN SARL AU | ?
+1 | KIOMA SARL AU | A
+1 | MOBIPROJ SARL | N | 1165500.00 | =
+1 | BO BUREAU SARL AU | ?
+1 | INVESTINO SARL | ?
+1 | PLAINE DU SOUSS BUREAU SARL | ?
+1 | SUNNY OFFICE CENTER SARL | T
+1 | SOBIM SARL | R | 1174500.00 | =
+1 | MODULA SARL | N | 1203748.00 | 1203750.00
+1 | ATLAS LINE SUPPLY SARL AU | N | 1087560.00 | =
+doute = 1 | GENIAL BUREAU DESIGN SARL AU | admis au dossier administratif puis absent de toutes les listes suivantes
+doute = 1 | BO BUREAU SARL AU | admis au dossier administratif puis absent de toutes les listes suivantes
+doute = 1 | INVESTINO SARL | admis au dossier administratif puis absent de toutes les listes suivantes
+doute = 1 | PLAINE DU SOUSS BUREAU SARL | admis au dossier administratif puis absent de toutes les listes suivantes
+
+@ 10007499
+reference = 10007499
+acheteur = Société Régionale Multiservices L'Oriental
+objet = Travaux d'extension et de branchements d'assainissement liquide dans la province de Driouch
+procedure = AOO
+categorie = travaux
+lieu = Driouch
+publication = 2026-09-26
+ouverture = 2026-10-28
+achevement = 2026-12-03
+base = TTC
+critere = moins-disant conforme
+doute = | | date d'achèvement manuscrite peu lisible : date du tampon de signature (03/12/2026) utilisée
+1 | STE EXTRAS SARL | N | 2201880.00 | =
+1 | STE HAMZA TRAVAUX JAADAR SARL AU | A
+1 | STE SAT HYDRAUBAT SARL AU | R | 2082000.00 | =
+
+@ 05_2026
+reference = 05/2026
+acheteur = Entraide Nationale
+objet = Achat et livraison de denrées alimentaires destinées aux personnes aveugles et handicapées physiques - marché cadre
+procedure = AOO
+categorie = fournitures
+publication = 2026-10-13
+ouverture = 2026-11-23
+achevement = 2026-12-02
+base = TTC
+type_montant = maximum marché-cadre
+critere = offre économiquement la plus avantageuse
+1 | YALLA TRAVAUX ET SERVICE SARL | N | 20280993.84 | = | 13520662.56 | =
+1 | EROSUD | N | 20205137.34 | = | 13470091.56 | =
+1 | ELAJE CONSULT SARL | N | 20032184.52 | = | 13354789.68 | =
+1 | TOUS VOS BIENS & SERVICES | A
+1 | LEMRHARI TRANS | R | 19256020.81 | = | 12837347.21 | =
+1 | DAILY DRIVE CO | T | 18008737.67 | = | 12005825.11 | = | | classé premier, puis écarté : échantillons non conformes
+
+@ 49_DGPC_2026
+reference = 49/DGPC/2026
+acheteur = Direction Générale de la Protection Civile
+objet = Acquisition des écrans TV LED destinés à la Direction Générale de la Protection Civile à Rabat
+procedure = AOOS
+categorie = fournitures
+lieu = Rabat
+publication = 2026-09-11
+ouverture = 2026-09-25
+achevement = 2026-12-02
+base = TTC
+critere = offre économiquement la plus avantageuse
+1 | STE GALAXY DIGITAL | T | | | | | | prospectus
+1 | STE GLOBALE AGADIR SERVICES | T | | | | | | prospectus
+1 | STE NEXT GENERATION SERVICES | N | 317520.00 | =
+1 | STE LOSE KAN SARLAU | T | | | | | | prospectus
+1 | STE CLIC.SPORT ET TRAVAUX DIVERS | T | | | | | | prospectus
+1 | STE GENERAL TECH INVEST | N | 225720.00 | =
+1 | STE TOP GRAD | N | 348300.00 | =
+1 | STE SONESED EQUIPEMENT | N | 354240.00 | =
+1 | STE SONORISATION BENHIMA SERVICES | T | | | | | | prospectus
+1 | STE SYSTEME PERFECT SERVICE | N | 300000.24 | =
+1 | STE MYLA CORPORATION | N | 355320.00 | =
+1 | STE SCIENTIK | R | 294840.00 | =
+1 | STE NYA AUDIO VIDEO | N | 336312.00 | =
+1 | STE SERES TECHNOLOGY | N | 291492.00 | =
+1 | STE ATTIJARA CARREFOUR | F | 297000.00 | =
+1 | STE NTE MAROC | T | | | | | | prospectus
+1 | STE WEXLAR | N | 291951.00 | =
+1 | STE SOREMA | T | | | | | | prospectus
+
+@ 14_2026_ENSMR
+reference = 14/2026/ENSMR
+acheteur = Ecole Nationale Supérieure des Mines de Rabat
+objet = Achat de fournitures de bureau pour le compte de l'Ecole Nationale Supérieure des Mines de Rabat
+procedure = AOOS
+categorie = fournitures
+lieu = Rabat
+publication = 2026-10-26
+achevement = 2026-12-03
+base = TTC
+critere = offre économiquement la plus avantageuse
+1 | 2A-METISOFT SARL AU | N | 304212.00 | =
+1 | LIBRAIRIE PAPETERIE SOLIDARITE SARL AU | N | 307794.00 | =
+1 | OFFICE HUB SARL | N | 308556.00 | =
+1 | EDUOFFICE SARL AU | N | 310356.00 | =
+1 | EQUIPEMENT RAMI SARL AU | N | 301488.00 | =
+1 | 2H BUSINESS SARL | N | 300584.18 | =
+1 | AFRA SERVICES SARL AU | N | 303318.00 | =
+1 | ECH4 BUSINES SARL AU | N | 294825.16 | =
+1 | IN TEX ONE SARL AU | N | 298946.68 | =
+1 | LB GLOBAL SARL AU | N | 299733.29 | =
+1 | JSHGENERAL SARL AU | N | 296635.94 | =
+1 | GENERALE OD BUSINESS SARL AU | N | 293952.71 | =
+1 | GENERALE MAIT SARL AU | N | 290595.40 | =
+1 | HK GROUP SARL AU | N | 297274.99 | =
+1 | SOULAY NEGOCE SARL AU | R | 306043.20 | =
+1 | BURIM SARL | N | 305064.00 | =
+1 | SMARTPAP SARL | N | 364956.00 | =
+1 | MAGHREB PAPETERIE PRO SARL AU | N | 364866.00 | =
+1 | RINADCOM SARL AU | N | 305100.25 | 305103.50
+1 | MY BUREAU SARL AU | A
+
+@ 18_FRMA_2026_ANEPMS
+reference = 18/FRMA/2026/ANEPMS
+acheteur = ANEP - Direction Régionale Marrakech-Safi
+objet = Etudes techniques et suivi des travaux de remise en état de la piste d'athlétisme de Safi
+procedure = AOO
+categorie = services
+lieu = Safi
+publication = 2026-09-16
+ouverture = 2026-10-08
+achevement = 2026-12-02
+base = TTC
+critere = note globale la plus élevée, après tirage au sort
+1 | VOIRIES ET RESEAUX DIVERS D'ASFI (V.R.D.AS) | T
+1 | NEW CIVIL | T
+1 | ASSISTANCE TECHNIQUE ET ETUDE ENGINEERING (ATEE) | N | 324000.00 | =
+1 | BET2A | R | 270000.00 | = | | | | tirage au sort
+1 | KE3C | N | 270000.00 | = | | | | tirage au sort
+1 | GROUPEMENT STANFORD ENGINEERING / SADETRAD SARL | T
+1 | DOUDOUH D'ETUDES DE CONSTRUCTION | T
+
+@ 33_2026_AOOS_CHM6M
+reference = 33/2026/AOOS/CHM6M
+acheteur = Centre Hospitalo-Universitaire Mohammed VI Marrakech
+objet = Achat de fournitures informatiques au profit des hôpitaux relevant du CHU Mohammed VI Marrakech
+procedure = AOOS
+categorie = fournitures
+lieu = Marrakech
+publication = 2026-10-30
+ouverture = 2026-11-13
+achevement = 2026-12-03
+base = TTC
+nb_lots = 5
+critere = conformité technique et mieux-disant par rapport au prix de référence
+1 | HABIBI ANOUAR (KARIM BUREAUTIQUE) | R | 110520.00 | =
+2 | HABIBI ANOUAR (KARIM BUREAUTIQUE) | R | 480780.00 | =
+3 | HABIBI ANOUAR (KARIM BUREAUTIQUE) | R | 203220.00 | =
+4 | HABIBI ANOUAR (KARIM BUREAUTIQUE) | R | 36702.00 | =
+5 | HABIBI ANOUAR (KARIM BUREAUTIQUE) | R | 39600.00 | =
+? | CRIMSON INK SARL | T | | | | | | documentation technique
+? | SOULAY NEGOCE SARL AU | T | | | | | | documentation technique
+
+@ 07_2026_DAGI
+reference = 07/2026/DAGI
+acheteur = Groupement Sanitaire Territorial Fès-Meknès
+objet = Fourniture et installation des équipements biomédicaux III
+procedure = AOO
+categorie = fournitures
+lieu = Fès-Meknès
+publication = 2026-10-27
+limite = 2026-11-19
+achevement = 2026-12-01
+base = TTC
+nb_lots = 4
+critere = offre la plus avantageuse / mieux-disante
+doute = | | PV signé le 26/11/2026 mais travaux achevés le 01/12/2026 : dates incohérentes dans le PV
+1 | TECHNIQUES SCIENCE SANTE | R | 1617000.00 | =
+1 | SCRIM | A
+1 | SONO NED MEDICAL | A
+2 | MAROC MEDICAL SERVICES | R | 297350.00 | =
+3 | SCRIM | R | 9060000.00 | =
+3 | SIEMENS HEALTHCARE | N | 9421800.00 | =
+3 | 3G COM | A
+3 | AGENTIS | A
+3 | TECHNIQUES SCIENCE SANTE | A
+4 | BRONCAMED SARL | R | 60000.00 | =
+4 | MED MEUBLE SARL | A
+
+@ 05_2026_DAGI
+reference = 05/2026/DAGI
+acheteur = Groupement Sanitaire Territorial Fès-Meknès
+objet = Fourniture et installation des équipements biomédicaux I
+procedure = AOO
+categorie = fournitures
+lieu = Fès-Meknès
+publication = 2026-10-27
+limite = 2026-11-19
+achevement = 2026-12-01
+base = TTC
+nb_lots = 10
+infructueux = 4,5,9
+critere = mieux-disant
+1 | METEC DIAGNOSTIC | R | 3750000.00 | =
+2 | NUMELEC MAROC | R | 2744272.80 | =
+2 | METEC DIAGNOSTIC | N | 3120048.00 | =
+2 | NS DENTAL | A
+2 | NS MEDICAL | A
+2 | PROMAMEC | A
+2 | SAYTECK | A
+3 | SAYTECK | R | 392400.00 | =
+3 | RELAIS MEDICAL | N | 385200.00 | =
+3 | METEC DIAGNOSTIC | N | 385020.00 | =
+3 | NS DENTAL | N | 389124.00 | =
+3 | NS MEDICAL | N | 461880.00 | =
+6 | VIGI LAB | R | 1836000.00 | =
+7 | TOP MEDICAL | R | 248928.00 | =
+7 | MEDATHLEX | N | 241320.00 | =
+7 | MED MEUBLE SARL | A
+7 | MEDICAL EXPERT | A
+8 | TOP MEDICAL | R | 159552.00 | =
+8 | MEDATHLEX | N | 154680.00 | =
+8 | MEDICAL EXPERT | N | 158880.00 | =
+8 | MED MEUBLE SARL | A
+9 | MABIOTECH | A
+9 | MED MEUBLE SARL | A
+9 | PROFFESSIONAL LABO | A
+9 | MEDPRO SYSTEMS | ?
+10 | NUMELEC MAROC | R | 1456128.00 | =
+doute = 9 | MEDPRO SYSTEMS | admis sans réserve, mais aucun prix et lot infructueux : étape d'élimination non indiquée
+
+@ 06_2026_DAGI
+reference = 06/2026/DAGI
+acheteur = Groupement Sanitaire Territorial Fès-Meknès
+objet = Fourniture et installation des équipements biomédicaux II
+procedure = AOO
+categorie = fournitures
+lieu = Fès-Meknès
+publication = 2026-10-27
+limite = 2026-11-19
+achevement = 2026-12-01
+base = TTC
+nb_lots = 22
+infructueux = 3,6,8,9,11,12,13,17,18
+critere = offre la plus avantageuse / mieux-disante
+1 | NEODERMA | R | 1800000.00 | =
+2 | NEODERMA | R | 619000.00 | =
+2 | OMNIUM PHARMA | N | 732000.00 | =
+3 | CBK MEDICAL | ? | 540000.00 | =
+4 | NUMELEC MAROC | R | 199080.00 | =
+4 | METEC DIAGNOSTIC | N | 229992.00 | =
+4 | SCRIM | N | 198960.00 | =
+4 | TOP MEDICAL | N | 196038.00 | =
+4 | MEDICAL EXPERT | N | 168000.00 | =
+4 | BRONCAMED SARL | A
+4,7 | DIAGNOLAB | A
+4 | MAROC MEDICAL SERVICES | A
+4,7,17 | MED MEUBLE SARL | A
+4,5 | NS DENTAL | A
+4,5 | NS MEDICAL | A
+4 | PROMAMEC | A
+4 | RELAIS MEDICAL | A
+4,5 | SAYTECK | A
+5 | NUMELEC MAROC | R | 2085480.00 | =
+5 | BRONCAMED SARL | N | 2100000.00 | =
+5 | SCRIM | N | 2100000.00 | =
+6,7 | STE D'EQUIPEMENT DES HOPITAUX | ?
+7 | BRONCAMED SARL | R | 417600.00 | =
+10 | RINAMED | R | 59400.00 | =
+14 | STE KIT MED SLAOUI ET CIE | R | 750000.00 | =
+15 | MEDICAL EXPERT | R | 172500.00 | =
+15 | STE KIT MED SLAOUI ET CIE | A
+16 | BOLD TECHNOLOGIES LIMITED MAROC | R | 259560.00 | =
+16,19,20 | TOP MEDICAL | A
+19 | MEDATHLEX | R | 575004.60 | =
+20 | BOLD TECHNOLOGIES LIMITED MAROC | R | 34800.00 | =
+21 | BOLD TECHNOLOGIES LIMITED MAROC | R | 924000.00 | =
+21 | MEDATHLEX | A
+22 | TOP MEDICAL | R | 1195998.00 | =
+doute = 3 | CBK MEDICAL | prix publié mais lot infructueux : motif non indiqué
+doute = 6 | STE D'EQUIPEMENT DES HOPITAUX | admis avec réserve, mais aucun prix publié
+doute = 7 | STE D'EQUIPEMENT DES HOPITAUX | admis avec réserve, mais aucun prix publié
+
+@ 07_2026_SAPP_GSTSM
+reference = 07/2026/SAPP/GSTSM
+acheteur = Groupement Sanitaire Territorial Souss-Massa
+objet = Achat de réactifs au profit du laboratoire de génétique médicale de l'hôpital universitaire Mohammed VI d'Agadir (6 lots)
+procedure = AOOS
+categorie = fournitures
+lieu = Agadir
+publication = 2026-10-29
+limite = 2026-11-13
+achevement = 2026-12-01
+base = non_precise
+nb_lots = 6
+infructueux = 3
+critere = offre la plus avantageuse
+1 | MEDIMED | R | 23520.00 | =
+2 | GLOBAL DIAGNOSTIC DISTRIBUTION | R | 9765.00 | =
+4 | GEN DIAGNOSTICS | R | 144840.00 | =
+5 | REACTING | R | 50379.60 | =
+6 | MABIOTECH | R | 64800.00 | =
+
+@ 01_2026_SAPP_GSTSM
+reference = 01/2026/SAPP/GSTSM
+acheteur = Groupement Sanitaire Territorial Souss-Massa
+objet = Achat de médicaments pour l'hôpital universitaire Mohammed VI d'Agadir (34 lots)
+procedure = AOO
+categorie = fournitures
+lieu = Agadir
+publication = 2026-10-26
+limite = 2026-11-17
+achevement = 2026-12-01
+base = non_precise
+nb_lots = 34
+infructueux = 3,5,7,8,10,11,12,13,14,21,22,23,25,30,32,33
+critere = offre la plus avantageuse
+doute = | | bord droit du PDF coupé : certains numéros de lots et les centimes après rectification sont tronqués
+1 | PHARMAPROM | R | 915000.00 | =
+2 | PHARMAPROM | R | 618800.00 | =
+3,5 | ZENITH PHARMA | A
+4 | MAPHAR | N | 420000.00 | =
+4 | SOTHEMA | N | 528000.00 | =
+4 | BOTTU | R | 439200.00 | =
+4 | STE DE PROMOTION PHARMACEUTIQU | N | 419960.00 | =
+4 | AMANYS PHARMA | ?
+6 | AMANYS PHARMA | R | 819000.00 | =
+9 | AMANYS PHARMA | R | 175800.00 | =
+15 | GENERATION SANTE | R | 129160.00 | =
+16 | AMANYS PHARMA | R | 209900.00 | =
+17 | LABORATOIRE PHARMACEUTIQUE NOV | R | 80000.00 | =
+18 | LABORATOIRE PHARMACEUTIQUE NOV | R | 48000.00 | =
+19 | LABORATOIRE PHARMACEUTIQUE NOV | R | 58500.00 | =
+20 | HEMOLAB PHARMA | R | 203900.00 | =
+21 | LABORATOIRE PHARMACEUTIQUE NOV | A
+24 | LABORATOIRES PFIZER | R | 98000.00 | =
+24 | AMANYS PHARMA | N | 118000.00 | =
+26 | LABORATOIRES PFIZER | R | 170000.00 | =
+26 | LABORATOIRES AFRIC PHAR | N | 182500.00 | =
+27 | HEMOLAB PHARMA | R | 67200.00 | =
+28 | HEMOLAB PHARMA | N | 34120.00 | =
+28 | LABORATOIRES PHARMIS | R | 34390.00 | =
+29 | BAYER | R | 1320000.00 | =
+31 | LABORATOIRES PFIZER | R | 99665.00 | =
+34 | SANOFI-AVENTIS MAROC | R | 249920.00 | =
+doute = 4 | AMANYS PHARMA | admis pour le lot 4 mais aucun prix publié ; suite de la liste de lots tronquée
+doute = 3 | ZENITH PHARMA | liste de lots tronquée après « 3, 5 » : d'autres lots sont possibles
+doute = 21 | LABORATOIRE PHARMACEUTIQUE NOV | liste de lots tronquée après « 21, 2 » : d'autres lots sont possibles
+
+@ 52_2026_AOOI_CHM6M
+reference = 52/2026/AOOI/CHM6M
+acheteur = Centre Hospitalo-Universitaire Mohammed VI Marrakech
+objet = Achat des médicaments pour les besoins des hôpitaux relevant du CHU Mohammed VI Marrakech
+procedure = AOOI
+categorie = fournitures
+lieu = Marrakech
+publication = 2026-10-26
+ouverture = 2026-11-17
+achevement = 2026-12-03
+base = TTC
+nb_lots = 28
+infructueux = 2,5,10,13,14,16,17,18,21,22,23
+type_montant = maximum marché-cadre
+critere = conformité technique et prix mieux-disant
+1 | LAPROPHAN | R | 301080.00 | = | 150540.00 | =
+3 | BOTTU | R | 234580.00 | = | 117290.00 | =
+3 | SANOFI-AVENTIS MAROC | N | 213120.00 | 246420.00 | 106560.00 | 123210.00
+3 | SYNTHEMEDIC | N | 228290.00 | = | 114145.00 | =
+4 | LAPROPHAN | R | 604890.00 | = | 302445.00 | =
+6 | BAYER | R | 770000.00 | = | 385000.00 | =
+7 | BAYER | R | 1650000.00 | = | 825000.00 | =
+8 | BAYER | R | 472500.00 | = | 236250.00 | =
+9 | BAYER | R | 1431000.00 | = | 715500.00 | =
+11 | BOTTU | R | 33283.00 | = | 16641.50 | =
+12 | COOPERPHARMA | R | 1026000.00 | = | 513000.00 | =
+12 | AFRIC PHAR | N | 1008990.00 | = | 504495.00 | =
+15 | PFIZER | R | 518000.00 | = | 259000.00 | =
+16 | MAPHAR | F | 37950.00 | = | 18975.00 | = | | offre excessive
+16 | BOTTU | F | 43500.00 | = | 21750.00 | = | | offre excessive
+17 | MAPHAR | F | 37950.00 | = | 18975.00 | = | | offre excessive
+17 | BOTTU | F | 43500.00 | = | 21750.00 | = | | offre excessive
+19 | LAPROPHAN | R | 25000.00 | = | 12500.00 | =
+20 | LAPROPHAN | R | 40000.00 | = | 20000.00 | =
+21 | MAPHAR | F | 48000.00 | = | 24000.00 | = | | offre excessive
+21 | POLYMEDIC | F | 57000.00 | = | 28500.00 | = | | offre excessive
+22 | MAPHAR | F | 336000.00 | = | 168000.00 | = | | offre excessive
+22 | POLYMEDIC | F | 400000.00 | = | 200000.00 | = | | offre excessive
+24 | LAPROPHAN | R | 44660.00 | = | 22330.00 | =
+25 | LAPROPHAN | R | 9400.00 | = | 4700.00 | =
+26 | LAPROPHAN | R | 53360.00 | = | 26680.00 | =
+27 | LAPROPHAN | R | 187200.00 | = | 93600.00 | =
+28 | LAPROPHAN | R | 10220.00 | = | 5110.00 | =
+
+@ 51_2026_AOOI_CHM6M
+reference = 51/2026/AOOI/CHM6M
+acheteur = Centre Hospitalo-Universitaire Mohammed VI Marrakech
+objet = Achat des médicaments pour les besoins des hôpitaux relevant du CHU Mohammed VI Marrakech
+procedure = AOOI
+categorie = fournitures
+lieu = Marrakech
+publication = 2026-10-26
+ouverture = 2026-11-17
+achevement = 2026-12-03
+base = TTC
+nb_lots = 29
+infructueux = 1,6,7,10,15,17,18,19,20,21,23,24,26,27,28
+type_montant = maximum marché-cadre
+critere = conformité technique et prix mieux-disant
+2 | MAPHAR | R | 204000.00 | = | 102000.00 | =
+3 | SYNTHEMEDIC | R | 109200.00 | = | 54600.00 | =
+4 | SYNTHEMEDIC | R | 396000.00 | = | 198000.00 | =
+5 | PFIZER | R | 397800.00 | = | 198900.00 | =
+8 | PHARMA 5 | R | 62580.00 | = | 31290.00 | =
+9 | LAPROPHAN | R | 101260.00 | = | 50630.00 | =
+11 | LAPROPHAN | R | 5670.00 | = | 2835.00 | =
+11 | SANOFI-AVENTIS MAROC | N | 6750.00 | = | 3375.00 | =
+12 | BAYER | R | 310500.00 | = | 155250.00 | =
+13 | BAYER | R | 1104000.00 | = | 552000.00 | =
+14 | LAPROPHAN | R | 103200.00 | = | 51600.00 | =
+16 | LAPROPHAN | R | 45900.00 | = | 22950.00 | =
+18 | HEMOLAB PHARMA | F | 265500.00 | = | 132750.00 | = | | bordereau du lot 22 fourni à la place du lot 18
+22 | SOLUDIA MAGHREB | R | 462816.00 | = | 231408.00 | =
+22 | HEMOLAB PHARMA | F | 474720.00 | = | 237360.00 | = | | bordereau du lot 18 fourni à la place du lot 22
+25 | SUNPHARMACEUTICALS NORTH AFRICA | R | 3024000.00 | = | 1512000.00 | =
+29 | SANOFI-AVENTIS MAROC | R | 69600.00 | = | 34800.00 | =
+doute = 25 | SUNPHARMACEUTICALS NORTH AFRICA | le PV écrit « 1 512 00,00 » pour le minimum ; 1 512 000,00 déduit (moitié du maximum, comme les autres lots)
+
+@ 50_2026_AOOI_CHM6M
+reference = 50/2026/AOOI/CHM6M
+acheteur = Centre Hospitalo-Universitaire Mohammed VI Marrakech
+objet = Achat des médicaments pour les besoins des hôpitaux relevant du CHU Mohammed VI Marrakech
+procedure = AOOI
+categorie = fournitures
+lieu = Marrakech
+publication = 2026-10-26
+ouverture = 2026-11-17
+achevement = 2026-12-03
+base = TTC
+nb_lots = 32
+infructueux = 3,4,8,9,10,11,12,16,23,30,31,32
+type_montant = maximum marché-cadre
+critere = conformité technique et prix mieux-disant
+? | HEMOLAB PHARMA | A
+1 | NOVOPHARMA | R | 715000.00 | = | 357500.00 | =
+1 | SOTHEMA | N | 682500.00 | = | 341250.00 | =
+1 | SYNTHEMEDIC | N | 767000.00 | = | 383500.00 | =
+2 | SYNTHEMEDIC | R | 384000.00 | = | 192000.00 | =
+2 | COOPERPHARMA | N | 504000.00 | = | 252000.00 | =
+5 | SOTHEMA | R | 251520.00 | = | 125760.00 | =
+5 | PROMOPHARM | N | 251520.00 | = | 125760.00 | =
+6 | PROMOPHARM | R | 304444.00 | = | 152222.00 | =
+6 | SOTHEMA | N | 304444.00 | = | 152222.00 | =
+7 | IBERMA | R | 157850.00 | = | 78925.00 | =
+13 | LAPROPHAN | R | 1920.00 | = | 960.00 | =
+14 | LAPROPHAN | R | 18315.00 | = | 9157.50 | =
+15 | LAPROPHAN | R | 784000.00 | = | 392000.00 | =
+17 | MAPHAR | R | 35000.00 | = | 17500.00 | =
+18 | IBERMA | R | 122850.00 | = | 61425.00 | =
+19 | SYNTHEMEDIC | R | 170000.00 | = | 85000.00 | =
+20 | SYNTHEMEDIC | R | 86640.00 | = | 43320.00 | =
+21 | PHARMA 5 | R | 89552.00 | = | 44776.00 | =
+22 | NOVOPHARMA | R | 48000.00 | = | 24000.00 | =
+22 | PHARMA 5 | N | 48840.00 | = | 24420.00 | =
+24 | SYNTHEMEDIC | R | 76800.00 | = | 38400.00 | =
+24 | PHARMAPROM | N | 89440.00 | = | 44720.00 | =
+25 | IBERMA | R | 19020.00 | = | 9510.00 | =
+25 | MAPHAR | N | 19380.00 | = | 9690.00 | =
+26 | SOTHEMA | R | 289000.00 | = | 144500.00 | =
+27 | SOTHEMA | R | 1863000.00 | = | 931500.00 | =
+28 | SOTHEMA | R | 736000.00 | = | 368000.00 | =
+29 | SOTHEMA | R | 70200.00 | = | 35100.00 | =
+31 | MAPHAR | F | 15030.00 | = | 7515.00 | = | | offre excessive
+doute = ? | HEMOLAB PHARMA | écarté au dossier administratif : lots visés non indiqués
+
+# Résultats définitifs sans PV : attributaire connu, concurrents inconnus (aucune ligne d'offre).
+
+@ A138_RRA_2026
+source = resultats_definitifs
+reference = A138/RRA/2026
+acheteur = Rabat Région Aménagement
+objet = Travaux d'aménagement de la voirie de différentes avenues dans les préfectures de Rabat, Salé et Témara, tranche 24 (2 lots non cumulatifs)
+procedure = AOOI
+categorie = travaux
+lieu = Rabat / Salé / Témara
+ouverture = 2026-10-28
+achevement = 2026-11-19
+nb_lots = 2
+annule = 1,2
+
+@ 31_NARSA_2026
+source = resultats_definitifs
+reference = 31/NARSA/2026
+acheteur = Agence Nationale de la Sécurité Routière
+objet = Audit comptable et financier de la NARSA au titre des exercices 2026, 2027 et 2028
+procedure = AOOS
+categorie = services
+lieu = Rabat
+ouverture = 2026-10-12
+achevement = 2026-11-16
+base = TTC
+critere = offre financière économiquement la plus avantageuse
+attributaire = HEDGE CONSULTING
+montant_retenu = 287700.00
+
+@ 26_NARSA_2026
+source = resultats_definitifs
+reference = 26/NARSA/2026
+acheteur = Agence Nationale de la Sécurité Routière
+objet = Mise en place, accompagnement et préparation à la certification d'un système de management de la qualité ISO 9001 version 2015
+procedure = AOO
+categorie = services
+lieu = Rabat / Casablanca
+ouverture = 2026-10-12
+achevement = 2026-11-16
+base = TTC
+critere = offre financière économiquement la plus avantageuse
+attributaire = AFRIQUALEOS
+montant_retenu = 850802.40
