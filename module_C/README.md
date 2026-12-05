@@ -13,6 +13,8 @@ Branche de développement isolée : `feature/module-c-generation`.
 - **Phase 6 (terminée)** :
   - `retrieval/` (**C.3**) : `HybridRetriever` combinant recherche sémantique et plein texte français par **Reciprocal Rank Fusion (RRF)**, construction automatique de requêtes contextualisées depuis Module B (`section_mapping.py`), filtrage strict par `owner_id`, `company_id`, `doc_type`, `min_year`, certifications et langue, porte anti-bruit (rejet des résultats hors sujet), diversité par document et numérotation des citations `[S1..Sn]`.
   - `evaluation/eval_retrieval.py` : benchmark objectif mesurant Recall@K, Precision@K, MRR, taux de rejet du bruit et latence (sémantique seul vs hybride RRF).
+- **Phase 7 (terminée)** :
+  - `generation/` (**C.4 & C.5**) : prompts structurés spécialisés pour les 9 sections du Mémoire Technique (`prompts.py`) avec budget de tokens contrôlé, client LLM compatible Ollama (`/api/chat`, `num_ctx=8192`) et OpenAI (`/v1/chat/completions`) sans clé en dur (`llm.py`), et pipeline RAG complet (`generator.py`) imposant les citations `[Sx]`, générant une trame `[INFORMATION MANQUANTE : ...]` sans appel LLM risqué lorsqu'aucune preuve n'existe, et prenant en charge l'édition manuelle (`apply_user_edit`).
 
 ## Lancer les tests
 

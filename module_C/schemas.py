@@ -315,3 +315,80 @@ class RetrievalResult(BaseModel):
     warnings: list[str] = Field(default_factory=list)
 
 
+# ---------------------------------------------------------------------------
+# C.4 / C.5 – Prompts et génération RAG
+# ---------------------------------------------------------------------------
+
+
+class PromptBundle(BaseModel):
+    """Prompt complet envoyé au LLM pour une section, avec ce qu'il contient réellement."""
+
+    section_key: ProposalSectionKey
+    system: str
+    user: str
+    citation_ids: list[str] = Field(default_factory=list, description="Sources [Sx] effectivement injectées")
+    requirement_ids: list[str] = Field(default_factory=list, description="Exigences REQ-xxx injectées")
+    truncated_evidence_ids: list[str] = Field(default_factory=list)
+    omitted_requirement_ids: list[str] = Field(default_factory=list)
+
+    @property
+    def total_chars(self) -> int:
+        return len(self.system) + len(self.user)
+
+
+class SourceCitation(BaseModel):
+    """Source d'entreprise mise à disposition d'une section (citable par `[Sx]`)."""
+
+    citation_id: str
+    chunk_uid: str
+    document_id: Optional[int] = None
+    document_name: str
+    doc_type: CompanyDocType
+    section_title: Optional[str] = None
+    page_start: int = Field(..., ge=1)
+    page_end: int = Field(..., ge=1)
+    excerpt: str
+    text: str = Field("", description="Texte complet de l'extrait (sert au contrôle qualité C.6)")
+    score_final: float = 0.0
+
+
+class MissingInfoItem(BaseModel):
+    """Information explicitement signalée comme absente des documents de l'entreprise."""
+
+    text: str
+    requirement_ids: list[str] = Field(default_factory=list)
+
+
+class LLMUsage(BaseModel):
+    model: str
+    prompt_tokens: Optional[int] = None
+    completion_tokens: Optional[int] = None
+    duration_ms: float = 0.0
+
+
+SectionStatus = Literal["generated", "generated_without_evidence", "skeleton_no_evidence", "edited", "error"]
+
+
+class GeneratedSection(BaseModel):
+    """Section du Mémoire Technique générée (ou éditée) avec toute sa traçabilité."""
+
+    section_key: ProposalSectionKey
+    title: str
+    content_markdown: str
+    status: SectionStatus
+    is_edited: bool = False
+    available_sources: list[SourceCitation] = Field(default_factory=list)
+    cited_source_ids: list[str] = Field(default_factory=list)
+    invalid_citations: list[str] = Field(default_factory=list)
+    requirements_targeted: list[str] = Field(default_factory=list)
+    requirements_addressed: list[str] = Field(default_factory=list)
+    missing_info: list[MissingInfoItem] = Field(default_factory=list)
+    warnings: list[str] = Field(default_factory=list)
+    generation_meta: dict = Field(default_factory=dict)
+
+    @property
+    def cited_sources(self) -> list[SourceCitation]:
+        ids = set(self.cited_source_ids)
+        return [s for s in self.available_sources if s.citation_id in ids]
+
+

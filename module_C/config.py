@@ -64,11 +64,16 @@ class ModuleCSettings:
     retrieval_max_per_doc: int = 3
 
     # LLM (C.5 / C.6)
-    llm_model: str = "qwen2.5:7b"
-    llm_base_url: str = "http://localhost:11434/v1"
+    # base_url se terminant par /v1 -> API compatible OpenAI (/chat/completions) ;
+    # sinon -> API native Ollama (/api/chat), qui permet de fixer la taille de contexte (num_ctx).
+    llm_model: str = "qwen2.5:3b"
+    llm_base_url: str = "http://localhost:11434"
     llm_api_key: str = "ollama"
-    llm_timeout_s: float = 300.0
+    llm_timeout_s: float = 600.0
     llm_temperature: float = 0.1
+    llm_num_ctx: int = 8192
+    llm_max_tokens: int = 1400
+    prompt_max_chars: int = 16000
 
     # Intégration Module B
     module_b_api_url: str | None = None
@@ -95,10 +100,13 @@ def load_settings() -> ModuleCSettings:
         retrieval_top_k=_env_int("MODULE_C_RETRIEVAL_TOP_K", 8, minimum=1),
         retrieval_min_cosine=_env_float("MODULE_C_RETRIEVAL_MIN_COSINE", 0.35),
         retrieval_max_per_doc=_env_int("MODULE_C_RETRIEVAL_MAX_PER_DOC", 3, minimum=1),
-        llm_model=os.getenv("MODULE_C_LLM_MODEL", "qwen2.5:7b").strip(),
-        llm_base_url=os.getenv("MODULE_C_LLM_BASE_URL", "http://localhost:11434/v1").strip(),
+        llm_model=os.getenv("MODULE_C_LLM_MODEL", "qwen2.5:3b").strip(),
+        llm_base_url=os.getenv("MODULE_C_LLM_BASE_URL", "http://localhost:11434").strip(),
         llm_api_key=os.getenv("MODULE_C_LLM_API_KEY", "ollama").strip(),
-        llm_timeout_s=_env_float("MODULE_C_LLM_TIMEOUT_S", 300.0),
+        llm_timeout_s=_env_float("MODULE_C_LLM_TIMEOUT_S", 600.0),
         llm_temperature=_env_float("MODULE_C_LLM_TEMPERATURE", 0.1),
+        llm_num_ctx=_env_int("MODULE_C_LLM_NUM_CTX", 8192, minimum=2048),
+        llm_max_tokens=_env_int("MODULE_C_LLM_MAX_TOKENS", 1400, minimum=128),
+        prompt_max_chars=_env_int("MODULE_C_PROMPT_MAX_CHARS", 16000, minimum=2000),
         module_b_api_url=(os.getenv("MODULE_B_API_URL") or "").strip() or None,
     )

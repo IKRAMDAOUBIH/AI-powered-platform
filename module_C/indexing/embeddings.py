@@ -19,23 +19,12 @@ import math
 import re
 import unicodedata
 import urllib.error
-import urllib.parse
 import urllib.request
 from abc import ABC, abstractmethod
 from typing import Sequence
 
 from module_C.config import ModuleCSettings, load_settings
-
-_LOOPBACK_HOSTS = frozenset({"localhost", "127.0.0.1", "::1"})
-
-
-def _open_http_request(req: urllib.request.Request, timeout: float):
-    """Exécute la requête HTTP en contournant le proxy système pour localhost/127.0.0.1."""
-    host = (urllib.parse.urlparse(req.full_url).hostname or "").lower()
-    if host in _LOOPBACK_HOSTS:
-        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
-        return opener.open(req, timeout=timeout)
-    return urllib.request.urlopen(req, timeout=timeout)
+from module_C.http_utils import open_http_request as _open_http_request
 
 
 class EmbeddingError(RuntimeError):
