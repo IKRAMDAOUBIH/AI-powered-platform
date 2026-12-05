@@ -216,3 +216,50 @@ class PreprocessedDocument(BaseModel):
     @property
     def full_text(self) -> str:
         return "\n\n".join(p.text for p in self.pages if p.text.strip())
+
+
+# ---------------------------------------------------------------------------
+# C.2 – Chunking, embeddings et indexation vectorielle
+# ---------------------------------------------------------------------------
+
+
+class DocumentChunk(BaseModel):
+    """Un morceau de texte issu d'un document d'entreprise avec toute sa traçabilité."""
+
+    chunk_uid: str
+    document_uid: str
+    document_id: Optional[int] = Field(None, description="ID PostgreSQL dans company_documents (si persisté)")
+    company_id: Optional[int] = None
+    owner_id: Optional[int] = None
+    document_name: str
+    doc_type: CompanyDocType
+    chunk_index: int = Field(..., ge=0)
+    section_title: Optional[str] = None
+    page_start: int = Field(..., ge=1)
+    page_end: int = Field(..., ge=1)
+    text: str
+    token_count: int = Field(..., ge=1)
+    metadata: dict = Field(default_factory=dict)
+
+
+class IndexedDocumentResult(BaseModel):
+    """Résumé retourné après indexation complète d'un document (C.2)."""
+
+    document_uid: str
+    document_id: Optional[int] = None
+    document_name: str
+    doc_type: CompanyDocType
+    chunk_count: int = Field(..., ge=0)
+    embedding_model: str
+    embedding_dim: int = Field(..., ge=1)
+    duration_ms: float = Field(..., ge=0.0)
+
+
+class SearchHit(BaseModel):
+    """Résultat de recherche retourné par le VectorStore / Retriever (C.2 / C.3)."""
+
+    chunk: DocumentChunk
+    score_semantic: float = 0.0
+    score_lexical: float = 0.0
+    score_final: float = 0.0
+

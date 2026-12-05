@@ -6,7 +6,10 @@ Branche de développement isolée : `feature/module-c-generation`.
 
 - **Phase 4 (terminée)** :
   - `integration_b.py` : lecture et validation du contrat réel `DCEExtraction` (`module_B/schemas.py`) sans modifier `module_B/`, normalisation en `TenderContext` + `NormalizedRequirement[]` routés vers les 9 sections du Mémoire Technique avec traçabilité complète (`file`, `page`, `excerpt`, `verified`).
-  - `ingestion/` (**C.1**) : validation sécurisée PDF/DOCX (extension, taille, signature magique, SHA-256), extraction texte + tableaux page par page, classification métier en 8 catégories, extraction de métadonnées (titre, années, certifications ISO/normes, langue, mots-clés) et anonymisation PII marocaines configurable (email, téléphone `+212`/05-06-07, CIN, RIB/IBAN, CNSS, date de naissance, adresse) tout en préservant les noms et qualifications des intervenants par défaut.
+  - `ingestion/` (**C.1**) : validation sécurisée PDF/DOCX (extension, taille, signature magique, SHA-256), extraction texte + tableaux page par page (PyMuPDF + pdfplumber + OCR Tesseract optionnel), classification métier en 8 catégories, extraction de métadonnées et anonymisation PII marocaines configurable.
+- **Phase 5 (terminée)** :
+  - `indexing/` (**C.2**) : chunking structuré préservant titres, pagination et tableaux (avec répétition automatique de l'en-tête sur les grands tableaux), fournisseurs d'embeddings multilingues (`OllamaEmbeddingProvider` pour `bge-m3` / OpenAI-compatible et `SentenceTransformerEmbeddingProvider` pour `multilingual-e5-base`), stockage persistant `PgVectorStore` (PostgreSQL + `pgvector` + FTS français) et `LocalPersistentVectorStore` (JSON + NumPy).
+  - Intégration base M7 : 7 nouvelles tables ajoutées dans `module_M7/backend/app/models.py` (sans toucher aux 4 tables existantes) et migration réversible `module_M7/backend/alembic/versions/0003_module_c.py` (`CREATE EXTENSION IF NOT EXISTS vector`, index HNSW cosinus + GIN `tsvector`).
 
 ## Lancer les tests
 
