@@ -20,6 +20,9 @@ Branche de développement isolée : `feature/module-c-generation`.
   - `evaluation/eval_generation.py` : évaluation globale de couverture, fidélité aux sources, validité des citations, résistance aux hallucinations et latence (`--mode offline` ou `--mode ollama`).
 - **Phase 9 (terminée)** :
   - `export/` (**C.7**) : génération Word (`.docx`) professionnelle via `python-docx` (`docx_builder.py`) incluant page de garde, sommaire automatique Word (champ XML TOC + `updateFields`), synthèse de conformité C.6, 9 sections formatées (titres, tableaux stylés, listes, encadrés ambre pour `[INFORMATION MANQUANTE]`), annexe de traçabilité des sources et pagination en pied de page ; plus gestionnaire de versions (`versioning.py`) avec instantanés JSON/DOCX, empreinte SHA-256 et restauration.
+- **Phase 10 (terminée)** :
+  - Intégration API REST complète dans `module_M7/backend/` (**C.8**) : routeurs `/company-documents` et `/proposals` + `/tenders/{id}/dce-analysis*` protégés par JWT + isolation `owner_id` (404 sinon), pont lecture seule vers Module B (`module_b_bridge.py` : import `result.json`, API HTTP ou pipeline local), orchestration `module_c_service.py` avec `BackgroundTasks` et PostgreSQL/`pgvector`.
+  - Tests d'intégration HTTP réels (`module_M7/tests/test_module_c_documents.py` et `test_module_c_proposals.py`) + documentation OpenAPI (`/docs`).
 
 ## Lancer les tests
 

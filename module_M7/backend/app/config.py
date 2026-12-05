@@ -5,12 +5,18 @@ Toutes les valeurs sensibles viennent de l'environnement ou du fichier `.env`
 """
 
 import os
+import sys
 import warnings
 from pathlib import Path
 
 from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+PROJECT_ROOT = BASE_DIR.parent.parent
+
+# Permet d'importer `module_C` (situé à la racine du dépôt) depuis `module_M7/backend`.
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 
 # Les variables déjà présentes dans l'environnement restent prioritaires.
 load_dotenv(BASE_DIR / ".env")
