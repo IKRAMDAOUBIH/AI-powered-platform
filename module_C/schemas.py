@@ -1,0 +1,218 @@
+"""Contrats de données Pydantic du Module C.
+
+Ces schémas assurent une traçabilité stricte de bout en bout :
+- Exigences issues du Module B (fichier DCE, numéro de page, extrait, vérification).
+- Documents d'entreprise (SOURCE 2) extraits, classifiés, enrichis et anonymisés (C.1).
+"""
+
+from __future__ import annotations
+
+from datetime import datetime, timezone
+from typing import Literal, Optional
+
+from pydantic import BaseModel, Field
+
+# ---------------------------------------------------------------------------
+# Constantes métier partagées
+# ---------------------------------------------------------------------------
+
+CompanyDocType = Literal[
+    "memoire_technique",
+    "cv",
+    "reference_projet",
+    "rh",
+    "materiel",
+    "methodologie",
+    "certification",
+    "autre",
+]
+
+ProposalSectionKey = Literal[
+    "presentation_entreprise",
+    "comprehension_besoin",
+    "methodologie",
+    "organisation_projet",
+    "moyens_humains",
+    "moyens_materiels",
+    "planning",
+    "assurance_qualite",
+    "securite_risques",
+]
+
+PROPOSAL_SECTIONS: tuple[tuple[ProposalSectionKey, str], ...] = (
+    ("presentation_entreprise", "Présentation de l'entreprise et références"),
+    ("comprehension_besoin", "Compréhension du besoin et contexte du marché"),
+    ("methodologie", "Méthodologie d'exécution et solution technique"),
+    ("organisation_projet", "Organisation du projet et gouvernance"),
+    ("moyens_humains", "Moyens humains et équipe dédiée"),
+    ("moyens_materiels", "Moyens matériels et équipements"),
+    ("planning", "Planning prévisionnel et délais d'exécution"),
+    ("assurance_qualite", "Démarche d'assurance qualité"),
+    ("securite_risques", "Sécurité, HSE et gestion des risques"),
+)
+
+RequirementCategory = Literal[
+    "piece_offre_technique",
+    "piece_technique",
+    "piece_administrative",
+    "piece_financiere",
+    "qualification",
+    "references",
+    "capacite_financiere",
+    "clause_eliminatoire",
+    "delai",
+    "penalite",
+    "jugement",
+    "obligation_cps",
+]
+
+
+# ---------------------------------------------------------------------------
+# Intégration Module B -> Module C
+# ---------------------------------------------------------------------------
+
+
+class SourceRef(BaseModel):
+    """Référence de traçabilité vers une page précise d'un document."""
+
+    file: Optional[str] = None
+    page: Optional[int] = Field(None, ge=1)
+    excerpt: Optional[str] = None
+    confidence: float = Field(0.0, ge=0.0, le=1.0)
+    verified: bool = False
+
+
+class NormalizedRequirement(BaseModel):
+    """Exigence normalisée issue d'une `DCEExtraction` du Module B."""
+
+    id: str = Field(..., description="Identifiant stable dans le snapshot, ex. REQ-001")
+    category: RequirementCategory
+    text: str
+    mandatory: bool = True
+    when: Optional[Literal["depot", "attributaire"]] = None
+    target_sections: list[ProposalSectionKey] = Field(default_factory=list)
+    source: SourceRef = Field(default_factory=SourceRef)
+    technical_scope: bool = Field(
+        True,
+        description="True si l'exigence doit être adressée dans le mémoire technique",
+    )
+
+
+class BpuChapterSummary(BaseModel):
+    """Synthèse d'un chapitre du BPU / Détail Estimatif (évite de saturer les prompts)."""
+
+    prefix: str
+    item_count: int = Field(..., ge=1)
+    sample_designations: list[str] = Field(default_factory=list)
+    pages: list[int] = Field(default_factory=list)
+
+
+class TenderContext(BaseModel):
+    """Contexte consolidé d'un appel d'offres (Modules A/M7 + Module B)."""
+
+    reference: Optional[str] = None
+    ref_consultation: Optional[str] = None
+    buyer: Optional[str] = None
+    title: Optional[str] = None
+    domain: Optional[str] = None
+    tender_type: Optional[str] = None
+    region: Optional[str] = None
+    execution_location: Optional[str] = None
+    estimated_budget_mad: Optional[float] = None
+    provisional_deposit_mad: Optional[float] = None
+    execution_delay_days: Optional[int] = None
+    submission_deadline: Optional[str] = None
+    judgment_mode: Optional[str] = None
+    judgment_formula: Optional[str] = None
+    gonogo_decision: Optional[str] = None
+    gonogo_score: Optional[int] = None
+    dce_files: list[str] = Field(default_factory=list)
+    bpu_item_count: int = 0
+    bpu_chapters: list[BpuChapterSummary] = Field(default_factory=list)
+    alerts: list[str] = Field(default_factory=list)
+    attention_points: list[str] = Field(default_factory=list)
+
+
+class NormalizedDCEAnalysis(BaseModel):
+    """Sortie normalisée de `integration_b.py` prête pour les prompts et C.6."""
+
+    context: TenderContext
+    requirements: list[NormalizedRequirement] = Field(default_factory=list)
+    administrative_checklist: list[NormalizedRequirement] = Field(default_factory=list)
+    unverified_requirement_ids: list[str] = Field(default_factory=list)
+
+    def requirements_for_section(self, section_key: ProposalSectionKey) -> list[NormalizedRequirement]:
+        """Retourne les exigences techniques routées vers une section donnée."""
+        return [r for r in self.requirements if section_key in r.target_sections]
+
+
+# ---------------------------------------------------------------------------
+# C.1 – Collecte et prétraitement des documents d'entreprise (SOURCE 2)
+# ---------------------------------------------------------------------------
+
+
+class ExtractedPage(BaseModel):
+    """Une page (réelle PDF ou logique DOCX) extraite avec traçabilité."""
+
+    file: str
+    page: int = Field(..., ge=1)
+    text: str
+    method: Literal["native", "ocr", "docx"]
+    tables: list[list[list[str]]] = Field(default_factory=list)
+
+
+class ClassificationResult(BaseModel):
+    """Résultat de la classification automatique d'un document d'entreprise."""
+
+    doc_type: CompanyDocType
+    confidence: float = Field(..., ge=0.0, le=1.0)
+    matched_signals: list[str] = Field(default_factory=list)
+    overridden: bool = False
+
+
+class DocumentMetadata(BaseModel):
+    """Métadonnées extraites d'un document de référence entreprise."""
+
+    title: Optional[str] = None
+    original_name: str
+    file_extension: Literal[".pdf", ".docx"]
+    size_bytes: int = Field(..., ge=0)
+    sha256: str
+    page_count: int = Field(..., ge=0)
+    word_count: int = Field(..., ge=0)
+    table_count: int = Field(..., ge=0)
+    language: Literal["fr", "ar", "en", "mixed", "unknown"] = "fr"
+    years_mentioned: list[int] = Field(default_factory=list)
+    certifications_mentioned: list[str] = Field(default_factory=list)
+    keywords: list[str] = Field(default_factory=list)
+    extracted_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+
+class AnonymizationStats(BaseModel):
+    """Compteurs d'éléments personnels masqués (sans jamais journaliser les valeurs brutes)."""
+
+    enabled: bool = False
+    mask_names: bool = False
+    counts: dict[str, int] = Field(default_factory=dict)
+
+    @property
+    def total_masked(self) -> int:
+        return sum(self.counts.values())
+
+
+class PreprocessedDocument(BaseModel):
+    """Document d'entreprise prêt pour le chunking et l'indexation (C.2)."""
+
+    document_uid: str
+    company_id: Optional[int] = None
+    original_name: str
+    source_path: Optional[str] = None
+    classification: ClassificationResult
+    metadata: DocumentMetadata
+    anonymization: AnonymizationStats
+    pages: list[ExtractedPage] = Field(default_factory=list)
+    warnings: list[str] = Field(default_factory=list)
+
+    @property
+    def full_text(self) -> str:
+        return "\n\n".join(p.text for p in self.pages if p.text.strip())
