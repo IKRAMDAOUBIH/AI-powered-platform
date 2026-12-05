@@ -228,3 +228,179 @@ export interface TablesCheckResponse {
   migration: string | null;
   up_to_date: boolean;
 }
+
+/* ---------- Module C : Documents entreprise, RAG, Mémoires Techniques ---------- */
+
+export type CompanyDocType =
+  | "memoire_technique"
+  | "cv"
+  | "reference_projet"
+  | "rh"
+  | "materiel"
+  | "methodologie"
+  | "certification"
+  | "autre";
+
+export type ProposalSectionKey =
+  | "presentation_entreprise"
+  | "comprehension_besoin"
+  | "methodologie"
+  | "organisation_projet"
+  | "moyens_humains"
+  | "moyens_materiels"
+  | "planning"
+  | "assurance_qualite"
+  | "securite_risques";
+
+export interface CompanyDocument {
+  id: number;
+  company_id: number;
+  original_name: string;
+  doc_type: CompanyDocType;
+  content_type: string | null;
+  size_bytes: number;
+  sha256: string;
+  page_count: number;
+  language: string;
+  anonymized: boolean;
+  anonymization_stats: { enabled?: boolean; total_masked?: number; counts?: Record<string, number> } | null;
+  metadata_json: Record<string, unknown> | null;
+  index_status: "pending" | "indexing" | "indexed" | "error";
+  index_error: string | null;
+  chunk_count: number;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface IndexTriggerResponse {
+  status: "queued" | "completed";
+  documents_targeted: number;
+  indexed_count: number;
+  error_count: number;
+}
+
+export interface RetrieveHit {
+  citation_id: string;
+  chunk_uid: string;
+  document_id: number | null;
+  document_name: string;
+  doc_type: CompanyDocType;
+  section_title: string | null;
+  page_start: number;
+  page_end: number;
+  excerpt: string;
+  text: string;
+  score_semantic: number;
+  score_lexical: number;
+  score_final: number;
+}
+
+export interface RetrieveResponse {
+  query: string;
+  hybrid_used: boolean;
+  evidences: RetrieveHit[];
+  total_candidates: number;
+  filtered_out_low_score: number;
+  duration_ms: number;
+  warnings: string[];
+}
+
+export interface NormalizedRequirementItem {
+  id: string;
+  category: string;
+  text: string;
+  mandatory: boolean;
+  target_sections: ProposalSectionKey[];
+  source: {
+    file?: string | null;
+    page?: number | null;
+    excerpt?: string | null;
+    confidence?: number;
+    verified?: boolean;
+  };
+}
+
+export interface DCEAnalysisSnapshot {
+  id: number;
+  tender_id: number;
+  source: string;
+  ref_consultation: string | null;
+  context: Record<string, unknown>;
+  requirements: NormalizedRequirementItem[];
+  administrative_checklist: NormalizedRequirementItem[];
+  unverified_requirement_ids: string[];
+  alerts: string[];
+  created_at: string;
+}
+
+export interface ProposalSection {
+  id: number;
+  proposal_id: number;
+  section_key: ProposalSectionKey;
+  title: string;
+  order_index: number;
+  content_markdown: string;
+  status: string;
+  sources_json: Array<{
+    citation_id: string;
+    document_name: string;
+    doc_type: string;
+    page_start: number;
+    page_end: number;
+    excerpt: string;
+  }> | null;
+  requirements_addressed: string[] | null;
+  missing_info: Array<{ text: string; requirement_ids?: string[] }> | null;
+  generation_meta: Record<string, unknown> | null;
+  is_edited: boolean;
+  updated_at: string;
+}
+
+export interface VerificationReport {
+  id: number;
+  proposal_id: number;
+  section_key: string | null;
+  coverage_score: number;
+  faithfulness_score: number;
+  covered_requirements: Array<{ requirement_id: string; text: string; status: string; reason: string }> | null;
+  partial_requirements: Array<{ requirement_id: string; text: string; status: string; reason: string }> | null;
+  uncovered_requirements: Array<{ requirement_id: string; text: string; status: string; reason: string }> | null;
+  unsupported_claims: Array<{
+    section_key: string;
+    claim_type: string;
+    severity: "high" | "medium";
+    claim_text: string;
+    reason: string;
+  }> | null;
+  warnings: Array<{ code: string; severity: "high" | "medium" | "info"; section_key?: string | null; message: string }> | null;
+  sources_summary: Array<{ document_name: string; doc_type: string; pages: number[]; citation_ids: string[] }> | null;
+  created_at: string;
+}
+
+export interface ProposalSummary {
+  id: number;
+  tender_id: number;
+  company_id: number;
+  snapshot_id: number | null;
+  title: string;
+  status: string;
+  current_version: number;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface ProposalDetail extends ProposalSummary {
+  sections: ProposalSection[];
+  latest_verification: VerificationReport | null;
+}
+
+export interface ProposalVersion {
+  id: number;
+  proposal_id: number;
+  version_number: number;
+  label: string | null;
+  docx_stored_name: string | null;
+  docx_size_bytes: number | null;
+  docx_sha256: string | null;
+  created_at: string;
+}

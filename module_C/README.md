@@ -23,6 +23,9 @@ Branche de développement isolée : `feature/module-c-generation`.
 - **Phase 10 (terminée)** :
   - Intégration API REST complète dans `module_M7/backend/` (**C.8**) : routeurs `/company-documents` et `/proposals` + `/tenders/{id}/dce-analysis*` protégés par JWT + isolation `owner_id` (404 sinon), pont lecture seule vers Module B (`module_b_bridge.py` : import `result.json`, API HTTP ou pipeline local), orchestration `module_c_service.py` avec `BackgroundTasks` et PostgreSQL/`pgvector`.
   - Tests d'intégration HTTP réels (`module_M7/tests/test_module_c_documents.py` et `test_module_c_proposals.py`) + documentation OpenAPI (`/docs`).
+- **Phase 11 (terminée)** :
+  - Intégration Frontend Next.js dans `module_M7/frontend/` : proxy serveur `/api/backend/[...path]` étendu aux routes `company-documents` et `proposals`, types TypeScript (`types/api.ts`) et client API typé (`lib/api.ts`), vue complète `RedactionView` + 5 onglets (`redaction-view.tsx`, `redaction-tabs.tsx`, `app/dashboard/redaction/page.tsx`) couvrant les exigences DCE Module B, le corpus entreprise & recherche hybride, l'édition/génération des 9 sections, le contrôle qualité C.6 et l'export/versioning DOCX C.7.
+  - Tests UI Vitest (`tests/redaction-view.test.tsx`), `typecheck`, `lint` et build de production Next.js validés.
 
 ## Lancer les tests
 

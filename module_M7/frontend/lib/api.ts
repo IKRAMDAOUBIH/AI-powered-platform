@@ -1,16 +1,26 @@
 import { API_BASE_PATH, AUTH_BASE_PATH } from "./config";
 import type {
   Company,
+  CompanyDocType,
+  CompanyDocument,
   CompanyPayload,
   CompanyQuery,
+  DCEAnalysisSnapshot,
   DashboardStats,
   DbCheckResponse,
   DocumentKind,
   HealthResponse,
+  IndexTriggerResponse,
   LoginPayload,
   Page,
   PasswordChangePayload,
+  ProposalDetail,
+  ProposalSection,
+  ProposalSectionKey,
+  ProposalSummary,
+  ProposalVersion,
   RegisterPayload,
+  RetrieveResponse,
   TablesCheckResponse,
   Tender,
   TenderDocument,
@@ -19,6 +29,7 @@ import type {
   TenderPayload,
   TenderQuery,
   UserProfile,
+  VerificationReport,
 } from "@/types/api";
 
 /* -------------------------------------------------------------------------- */
@@ -247,4 +258,93 @@ export const api = {
   health: (signal?: AbortSignal) => request<HealthResponse>("/health", { signal }),
   dbCheck: (signal?: AbortSignal) => request<DbCheckResponse>("/db-check", { signal }),
   tablesCheck: (signal?: AbortSignal) => request<TablesCheckResponse>("/tables-check", { signal }),
+
+  /* Module C : Documents entreprise (C.1 / C.2 / C.3) */
+  listCompanyDocuments: (
+    query?: { company_id?: number; doc_type?: CompanyDocType; page?: number; page_size?: number },
+    signal?: AbortSignal,
+  ) => request<Page<CompanyDocument>>(`/company-documents${qs(query)}`, { signal }),
+  uploadCompanyDocument: (
+    companyId: number,
+    file: File,
+    options?: { doc_type?: CompanyDocType; anonymize?: boolean },
+  ) => {
+    const form = new FormData();
+    form.append("company_id", String(companyId));
+    form.append("file", file);
+    if (options?.doc_type) form.append("doc_type", options.doc_type);
+    if (options?.anonymize !== undefined) form.append("anonymize", String(options.anonymize));
+    return request<CompanyDocument>("/company-documents", { method: "POST", body: form });
+  },
+  deleteCompanyDocument: (id: number) => request<void>(`/company-documents/${id}`, { method: "DELETE" }),
+  indexCompanyDocuments: (payload: {
+    company_id: number;
+    document_ids?: number[];
+    reindex?: boolean;
+    async_mode?: boolean;
+  }) => request<IndexTriggerResponse>("/company-documents/index", { method: "POST", body: payload }),
+  retrieveCompanyDocuments: (payload: {
+    company_id: number;
+    query: string;
+    doc_types?: CompanyDocType[];
+    top_k?: number;
+    min_score?: number;
+    hybrid?: boolean;
+  }) => request<RetrieveResponse>("/company-documents/retrieve", { method: "POST", body: payload }),
+
+  /* Module C : Exigences Module B (snapshots DCE) */
+  getTenderDceAnalysis: (tenderId: number, signal?: AbortSignal) =>
+    request<DCEAnalysisSnapshot>(`/tenders/${tenderId}/dce-analysis`, { signal }),
+  importTenderDceAnalysis: (tenderId: number, rawResultJson: Record<string, unknown>) =>
+    request<DCEAnalysisSnapshot>(`/tenders/${tenderId}/dce-analysis/import`, {
+      method: "POST",
+      body: rawResultJson,
+    }),
+  syncTenderDceAnalysis: (tenderId: number, payload: { mode?: "auto" | "api" | "pipeline"; no_llm?: boolean } = {}) =>
+    request<DCEAnalysisSnapshot>(`/tenders/${tenderId}/dce-analysis/sync`, { method: "POST", body: payload }),
+
+  /* Module C : Propositions Techniques (C.4 / C.5 / C.6 / C.7) */
+  listProposals: (query?: { tender_id?: number; company_id?: number; page_size?: number }, signal?: AbortSignal) =>
+    request<Page<ProposalSummary>>(`/proposals${qs(query)}`, { signal }),
+  createProposal: (payload: { tender_id: number; company_id: number; title?: string }) =>
+    request<ProposalDetail>("/proposals", { method: "POST", body: payload }),
+  getProposal: (id: number, signal?: AbortSignal) => request<ProposalDetail>(`/proposals/${id}`, { signal }),
+  generateProposalSection: (
+    proposalId: number,
+    sectionKey: ProposalSectionKey,
+    payload: { force_overwrite?: boolean; top_k?: number; user_instructions?: string } = {},
+  ) =>
+    request<ProposalSection>(`/proposals/${proposalId}/sections/${sectionKey}/generate`, {
+      method: "POST",
+      body: payload,
+    }),
+  generateAllProposalSections: (
+    proposalId: number,
+    payload: { force_overwrite?: boolean; async_mode?: boolean } = {},
+  ) =>
+    request<{ status: string; proposal_id: number }>(`/proposals/${proposalId}/generate-all`, {
+      method: "POST",
+      body: payload,
+    }),
+  editProposalSection: (proposalId: number, sectionKey: ProposalSectionKey, contentMarkdown: string) =>
+    request<ProposalSection>(`/proposals/${proposalId}/sections/${sectionKey}`, {
+      method: "PATCH",
+      body: { content_markdown: contentMarkdown },
+    }),
+  verifyProposal: (proposalId: number, payload: { section_key?: ProposalSectionKey; use_llm?: boolean } = {}) =>
+    request<VerificationReport>(`/proposals/${proposalId}/verify`, { method: "POST", body: payload }),
+  exportProposalDocx: (proposalId: number, payload: { label?: string; include_verification_summary?: boolean } = {}) =>
+    request<ProposalVersion>(`/proposals/${proposalId}/export/docx`, { method: "POST", body: payload }),
+  listProposalVersions: (proposalId: number, signal?: AbortSignal) =>
+    request<ProposalVersion[]>(`/proposals/${proposalId}/versions`, { signal }),
+  downloadProposalVersion: async (proposalId: number, versionNumber: number): Promise<Blob> => {
+    const response = await send(`/proposals/${proposalId}/versions/${versionNumber}/download`, {});
+    if (!response.ok) {
+      if (response.status === 401 && typeof window !== "undefined") window.dispatchEvent(new Event(UNAUTHORIZED_EVENT));
+      throw toApiError(response.status, await response.json().catch(() => null));
+    }
+    return response.blob();
+  },
+  restoreProposalVersion: (proposalId: number, versionNumber: number) =>
+    request<ProposalDetail>(`/proposals/${proposalId}/versions/${versionNumber}/restore`, { method: "POST" }),
 };

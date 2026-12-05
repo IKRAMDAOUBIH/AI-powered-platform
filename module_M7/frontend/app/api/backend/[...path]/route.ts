@@ -22,8 +22,10 @@ import {
 const ALLOWED_ROOTS = new Set([
   "auth",
   "companies",
+  "company-documents",
   "tenders",
   "documents",
+  "proposals",
   "dashboard",
   "health",
   "db-check",
