@@ -1,0 +1,5 @@
+﻿methode;erreur_moyenne;erreur_mediane;gain;gain_bas;gain_haut;dans_fourchette
+Estimation (écart 0);0.0416;0.0167;0.0;0.0;0.0;
+Médiane de tous les lots;0.0418;0.0172;-0.0002;-0.0005;0.0001;
+Médiane, même catégorie;0.0414;0.015;0.0002;-0.0006;0.0013;0.4708
+Médiane, même nombre d'offres;0.0418;0.0159;-0.0002;-0.0006;0.0002;0.4686

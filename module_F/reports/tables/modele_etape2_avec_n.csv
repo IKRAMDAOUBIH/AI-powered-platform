@@ -1,0 +1,7 @@
+﻿methode;auc;auc_bas;auc_haut;log_loss;brier;gain_log_loss;gain_bas;gain_haut
+1 chance sur n;0.792;0.7625;0.8132;0.3284;0.0985;-0.0;-0.0;-0.0
+Règle et prix, n juste;0.8169;0.7909;0.8367;0.3173;0.0951;0.0111;0.0052;0.0182
+Règle et prix, n deux fois trop grand;0.8167;0.7884;0.8377;0.3516;0.1051;-0.0232;-0.0353;-0.0143
+Règle et prix, n deux fois trop petit;0.7975;0.7666;0.8202;0.3655;0.1132;-0.0371;-0.0541;-0.0244
+Gradient boosting, n juste;0.817;0.7889;0.8379;0.3155;0.0949;0.0129;0.0022;0.026
+Le moins-disant gagne *;0.7729;0.7431;0.7968;0.3157;0.0916;0.0127;-0.0037;0.0304

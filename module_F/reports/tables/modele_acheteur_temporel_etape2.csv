@@ -1,0 +1,5 @@
+﻿methode;auc;auc_bas;auc_haut;log_loss;brier;gain_log_loss;gain_bas;gain_haut
+Taux global;0.5;;;0.5505;0.1739;-0.0;-0.0;-0.0
+Règle et prix;0.6177;0.5309;0.6973;0.5265;0.1681;0.024;0.0022;0.0479
+Règle et prix, n habituel de l'acheteur;0.5889;0.4965;0.6783;0.5385;0.1724;0.012;-0.0223;0.0432
+Logistique + acheteur;0.5933;0.5018;0.6645;0.5236;0.1674;0.0269;-0.01;0.0658

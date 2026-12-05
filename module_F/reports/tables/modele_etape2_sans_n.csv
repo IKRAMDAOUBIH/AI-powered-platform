@@ -1,0 +1,6 @@
+﻿methode;auc;auc_bas;auc_haut;log_loss;brier;gain_log_loss;gain_bas;gain_haut
+Taux global;0.5;;;0.4031;0.1193;-0.0;-0.0;-0.0
+Taux par catégorie;0.5514;0.4817;0.6112;0.3986;0.1184;0.0044;-0.0069;0.0143
+Logistique sans estimation;0.5574;0.4658;0.6317;0.3977;0.1177;0.0054;-0.0067;0.0177
+Règle et prix;0.5819;0.52;0.6385;0.3957;0.1178;0.0074;-0.0047;0.019
+Gradient boosting;0.5954;0.5004;0.6751;0.4082;0.1232;-0.0051;-0.0345;0.0258
