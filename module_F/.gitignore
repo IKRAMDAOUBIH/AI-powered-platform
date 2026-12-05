@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+# Fichiers sources non publiés (volumineux ou avec des coordonnées et des noms de personnes) : voir README
+data/raw/pv/
+data/raw/pv_html/
+data/raw/resultats_definitifs/
+data/raw/bons_commande/
+data/processed/texte_pv/
+data/processed/texte_resultats/
+data/processed/bons_commande_propres.csv
+data/processed/correspondance_entreprises.csv
+tessdata/
