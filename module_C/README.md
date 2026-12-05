@@ -10,6 +10,9 @@ Branche de développement isolée : `feature/module-c-generation`.
 - **Phase 5 (terminée)** :
   - `indexing/` (**C.2**) : chunking structuré préservant titres, pagination et tableaux (avec répétition automatique de l'en-tête sur les grands tableaux), fournisseurs d'embeddings multilingues (`OllamaEmbeddingProvider` pour `bge-m3` / OpenAI-compatible et `SentenceTransformerEmbeddingProvider` pour `multilingual-e5-base`), stockage persistant `PgVectorStore` (PostgreSQL + `pgvector` + FTS français) et `LocalPersistentVectorStore` (JSON + NumPy).
   - Intégration base M7 : 7 nouvelles tables ajoutées dans `module_M7/backend/app/models.py` (sans toucher aux 4 tables existantes) et migration réversible `module_M7/backend/alembic/versions/0003_module_c.py` (`CREATE EXTENSION IF NOT EXISTS vector`, index HNSW cosinus + GIN `tsvector`).
+- **Phase 6 (terminée)** :
+  - `retrieval/` (**C.3**) : `HybridRetriever` combinant recherche sémantique et plein texte français par **Reciprocal Rank Fusion (RRF)**, construction automatique de requêtes contextualisées depuis Module B (`section_mapping.py`), filtrage strict par `owner_id`, `company_id`, `doc_type`, `min_year`, certifications et langue, porte anti-bruit (rejet des résultats hors sujet), diversité par document et numérotation des citations `[S1..Sn]`.
+  - `evaluation/eval_retrieval.py` : benchmark objectif mesurant Recall@K, Precision@K, MRR, taux de rejet du bruit et latence (sémantique seul vs hybride RRF).
 
 ## Lancer les tests
 

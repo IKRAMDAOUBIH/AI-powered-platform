@@ -263,3 +263,55 @@ class SearchHit(BaseModel):
     score_lexical: float = 0.0
     score_final: float = 0.0
 
+
+# ---------------------------------------------------------------------------
+# C.3 – Système de recherche intelligent (Retrieval hybride + citations)
+# ---------------------------------------------------------------------------
+
+
+class RetrievalFilters(BaseModel):
+    """Filtres applicables à la recherche dans le corpus entreprise."""
+
+    owner_id: Optional[int] = None
+    company_id: Optional[int] = None
+    doc_types: Optional[list[CompanyDocType]] = None
+    document_ids: Optional[list[int]] = None
+    min_year: Optional[int] = Field(None, ge=1990, le=2050)
+    required_certifications: Optional[list[str]] = None
+    language: Optional[Literal["fr", "ar", "en", "mixed"]] = None
+
+
+class RetrievedEvidence(BaseModel):
+    """Extrait sourcé et numéroté (`[S1]`, `[S2]`…) prêt à être injecté dans un prompt C.4/C.5."""
+
+    citation_id: str = Field(..., description="Étiquette de citation, ex. S1, S2")
+    chunk_uid: str
+    document_uid: str
+    document_id: Optional[int] = None
+    document_name: str
+    doc_type: CompanyDocType
+    section_title: Optional[str] = None
+    page_start: int = Field(..., ge=1)
+    page_end: int = Field(..., ge=1)
+    text: str
+    excerpt: str = Field(..., description="Court extrait lisible pour affichage UI / audit")
+    score_semantic: float = 0.0
+    score_lexical: float = 0.0
+    score_final: float = 0.0
+    metadata: dict = Field(default_factory=dict)
+
+
+class RetrievalResult(BaseModel):
+    """Sortie complète d'une recherche C.3 avec métriques, traçabilité et avertissements."""
+
+    query: str
+    section_key: Optional[ProposalSectionKey] = None
+    hybrid_used: bool = True
+    fallback_used: bool = False
+    evidences: list[RetrievedEvidence] = Field(default_factory=list)
+    total_candidates: int = 0
+    filtered_out_low_score: int = 0
+    duration_ms: float = 0.0
+    warnings: list[str] = Field(default_factory=list)
+
+

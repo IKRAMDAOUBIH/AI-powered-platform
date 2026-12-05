@@ -132,6 +132,55 @@ def test_chunking_rejects_invalid_overlap(sample_cv_docx: Path):
         chunk_document(doc, target_chars=300, overlap_chars=300)
 
 
+def test_chunking_splits_long_unpunctuated_paragraph_and_merges_tail():
+    long_line = " ".join(f"mot{i}" for i in range(120))
+    doc = _make_doc(
+        [
+            ExtractedPage(file="PAQ.docx", page=1, method="docx", text=f"# Section unique\n\n{long_line}\n\nNote finale."),
+        ]
+    )
+    chunks = chunk_document(doc, target_chars=260, overlap_chars=50, min_chars=80)
+    assert len(chunks) >= 2
+    assert "Note finale." in chunks[-1].text
+
+
+def test_sentence_transformer_provider_e5_prefixes():
+    """Vérifie que `SentenceTransformerEmbeddingProvider` applique bien `passage:` et `query:` pour E5."""
+    import numpy as np
+    from module_C.indexing.embeddings import SentenceTransformerEmbeddingProvider
+
+    seen: list[list[str] | str] = []
+
+    class _FakeST:
+        def encode(self, texts, **kwargs):
+            seen.append(texts)
+            if isinstance(texts, str):
+                return np.asarray([0.6, 0.8], dtype=np.float32)
+            return np.asarray([[0.6, 0.8] for _ in texts], dtype=np.float32)
+
+    prov = SentenceTransformerEmbeddingProvider(model_name="intfloat/multilingual-e5-base", dimension=2)
+    prov._model = _FakeST()
+
+    d_vecs = prov.embed_documents(["Premier passage"])
+    q_vec = prov.embed_query("Ma requête")
+    assert seen[0] == ["passage: Premier passage"]
+    assert seen[1] == "query: Ma requête"
+    assert len(d_vecs) == 1 and len(q_vec) == 2
+
+
+def test_local_store_dimension_mismatch_raises():
+    store = LocalPersistentVectorStore()
+    c1 = _make_doc([ExtractedPage(file="a.docx", page=1, method="docx", text="Contenu un")])
+    chunks1 = chunk_document(c1)
+    store.upsert_document(chunks1, [[1.0, 0.0, 0.0, 0.0]])
+
+    c2 = _make_doc([ExtractedPage(file="b.docx", page=1, method="docx", text="Contenu deux")], name="b.docx")
+    c2.document_uid = "doc-test-002"
+    chunks2 = chunk_document(c2)
+    with pytest.raises(ValueError, match="Dimension d'embedding incompatible"):
+        store.upsert_document(chunks2, [[1.0, 0.0]])
+
+
 def test_estimate_token_count():
     assert estimate_token_count("Un texte simple en français") >= 5
 
@@ -184,7 +233,9 @@ def test_ollama_embedding_provider_openai_and_native_endpoints(monkeypatch: pyte
             return _FakeResp({"embeddings": [[float(i + 2)] * dim for i in range(len(inputs))]})
         raise urllib.error.URLError("connection refused")
 
-    monkeypatch.setattr(urllib.request, "urlopen", _fake_urlopen)
+    import module_C.indexing.embeddings as emb_mod
+
+    monkeypatch.setattr(emb_mod, "_open_http_request", _fake_urlopen)
 
     # 1. Mode OpenAI-compatible (`/v1/embeddings`) avec batching (3 textes, batch_size=2 -> 2 appels)
     p_v1 = OllamaEmbeddingProvider(
@@ -222,7 +273,7 @@ def test_ollama_embedding_provider_openai_and_native_endpoints(monkeypatch: pyte
     def _fail_urlopen(req, timeout=None):
         raise urllib.error.URLError("refused")
 
-    monkeypatch.setattr(urllib.request, "urlopen", _fail_urlopen)
+    monkeypatch.setattr(emb_mod, "_open_http_request", _fail_urlopen)
     with pytest.raises(EmbeddingError, match="Impossible de joindre le serveur d'embeddings"):
         p_v1.embed_query("test")
 
@@ -230,7 +281,7 @@ def test_ollama_embedding_provider_openai_and_native_endpoints(monkeypatch: pyte
     def _http_err(req, timeout=None):
         raise urllib.error.HTTPError(req.full_url, 404, "Not Found", {}, io.BytesIO(b"model not found"))
 
-    monkeypatch.setattr(urllib.request, "urlopen", _http_err)
+    monkeypatch.setattr(emb_mod, "_open_http_request", _http_err)
     with pytest.raises(EmbeddingError, match="Erreur HTTP 404"):
         p_v1.embed_query("test")
 
@@ -379,6 +430,12 @@ def test_pgvector_store_sql_and_params_contract(sample_materiel_pdf: Path):
     assert len(lex_hits) == 1
     assert "plainto_tsquery('french', :qtext)" in executed[3][0]
 
+    assert store.count_chunks(owner_id=1, company_id=7, document_id=12) == 1
+    assert "SELECT count(*) FROM document_chunks" in executed[4][0]
+
+    assert store.delete_document(document_id=12) == 1
+    assert "DELETE FROM document_chunks WHERE document_id = :doc_id" in executed[5][0]
+
 
 def test_m7_models_and_alembic_0003_migration_integrity():
     """Vérifie que les 4 tables M7 sont intactes et que la migration 0003 déclare bien les 7 tables C."""
@@ -409,12 +466,124 @@ def test_m7_models_and_alembic_0003_migration_integrity():
 
 
 @pytest.mark.skipif(not os.getenv("TEST_DATABASE_URL"), reason="TEST_DATABASE_URL (PostgreSQL + pgvector) non configurée")
-def test_live_postgresql_pgvector_roundtrip(sample_materiel_pdf: Path):
-    """Test d'intégration réel sur PostgreSQL + pgvector dès que TEST_DATABASE_URL est définie."""
+def test_live_postgresql_pgvector_roundtrip(
+    sample_cv_docx: Path,
+    sample_materiel_pdf: Path,
+    sample_reference_docx: Path,
+):
+    """Test d'intégration réel de bout en bout sur PostgreSQL + pgvector + Alembic 0003 + HybridRetriever."""
+    from alembic import command
+    from alembic.config import Config
     from sqlalchemy import create_engine, text
     from sqlalchemy.orm import Session
 
-    engine = create_engine(os.environ["TEST_DATABASE_URL"])
+    from module_C.retrieval import HybridRetriever
+    from module_C.schemas import RetrievalFilters
+
+    db_url = os.environ["TEST_DATABASE_URL"]
+    assert "test" in db_url.rsplit("/", 1)[-1].lower(), "Sécurité : base de test requise"
+
+    os.environ["DATABASE_URL"] = db_url
+    os.environ.setdefault("SECRET_KEY", "test-secret-key-for-pytest-only-0123456789abcdef")
+
+    engine = create_engine(db_url)
+    with engine.begin() as conn:
+        conn.execute(text("DROP SCHEMA public CASCADE"))
+        conn.execute(text("CREATE SCHEMA public"))
+
+    backend_dir = REPO_ROOT / "module_M7" / "backend"
+    import sys
+
+    if str(backend_dir) not in sys.path:
+        sys.path.insert(0, str(backend_dir))
+
+    cfg = Config(str(backend_dir / "alembic.ini"))
+    cfg.set_main_option("script_location", str(backend_dir / "alembic"))
+
+    # Vérifie aller-retour complet Alembic : upgrade -> downgrade -> upgrade
+    command.upgrade(cfg, "head")
+    command.downgrade(cfg, "0002_m7_domain")
+    command.upgrade(cfg, "head")
+
     with Session(engine) as session:
         ext = session.execute(text("SELECT extname FROM pg_extension WHERE extname = 'vector'")).scalar()
         assert ext == "vector"
+
+        # Crée un utilisateur, une entreprise et 3 documents en base réelle
+        user_id = session.execute(
+            text(
+                "INSERT INTO users (full_name, email, password_hash) "
+                "VALUES ('Test User', 'test@example.com', 'hash') RETURNING id"
+            )
+        ).scalar_one()
+        company_id = session.execute(
+            text(
+                "INSERT INTO companies (owner_id, name) "
+                "VALUES (:uid, 'Atlas Fluides FICTIF') RETURNING id"
+            ),
+            {"uid": user_id},
+        ).scalar_one()
+
+        pg_store = PgVectorStore(session)
+        embedder = HashEmbeddingProvider(dimension=1024)
+
+        doc_ids: list[int] = []
+        for idx, file_path in enumerate((sample_cv_docx, sample_materiel_pdf, sample_reference_docx), start=1):
+            pre = preprocess_document(file_path, company_id=company_id)
+            doc_id = session.execute(
+                text(
+                    "INSERT INTO company_documents "
+                    "(owner_id, company_id, original_name, stored_name, doc_type, size_bytes, sha256, page_count, language, anonymized, index_status) "
+                    "VALUES (:uid, :cid, :oname, :sname, :dtype, :sz, :sha, :pages, :lang, :anon, 'indexed') RETURNING id"
+                ),
+                {
+                    "uid": user_id,
+                    "cid": company_id,
+                    "oname": pre.original_name,
+                    "sname": f"stored_{idx}_{pre.original_name}",
+                    "dtype": pre.classification.doc_type,
+                    "sz": pre.metadata.size_bytes,
+                    "sha": pre.metadata.sha256,
+                    "pages": pre.metadata.page_count,
+                    "lang": pre.metadata.language,
+                    "anon": pre.anonymization.enabled,
+                },
+            ).scalar_one()
+            doc_ids.append(doc_id)
+            res = index_document(pre, embedder, pg_store, document_id=doc_id, owner_id=user_id)
+            assert res.chunk_count >= 1
+        session.commit()
+
+        # Vérifie comptage, recherche hybride PostgreSQL (pgvector + tsvector français) et isolation owner_id
+        total = pg_store.count_chunks(owner_id=user_id, company_id=company_id)
+        assert total >= 3
+        assert pg_store.count_chunks(owner_id=user_id + 999, company_id=company_id) == 0
+
+        retriever = HybridRetriever(pg_store, embedder)
+        mat_res = retriever.retrieve(
+            "postes de soudure PEHD pompes epreuve hydraulique",
+            filters=RetrievalFilters(owner_id=user_id, company_id=company_id),
+            top_k=3,
+            hybrid=True,
+            min_semantic_score=0.10,
+        )
+        assert mat_res.evidences
+        assert mat_res.evidences[0].doc_type == "materiel"
+        assert mat_res.evidences[0].score_lexical > 0.0
+
+        # Vérifie le rejet hors sujet sur PostgreSQL réel
+        ood_res = retriever.retrieve(
+            "tracteurs agricoles irrigation semences ble elevage",
+            filters=RetrievalFilters(owner_id=user_id, company_id=company_id),
+            top_k=3,
+            hybrid=True,
+            min_semantic_score=0.35,
+        )
+        assert ood_res.evidences == []
+
+        # Suppression propre
+        removed = pg_store.delete_document(document_id=doc_ids[0])
+        session.commit()
+        assert removed >= 1
+        assert pg_store.count_chunks(owner_id=user_id, company_id=company_id) == total - removed
+    engine.dispose()

@@ -19,11 +19,23 @@ import math
 import re
 import unicodedata
 import urllib.error
+import urllib.parse
 import urllib.request
 from abc import ABC, abstractmethod
 from typing import Sequence
 
 from module_C.config import ModuleCSettings, load_settings
+
+_LOOPBACK_HOSTS = frozenset({"localhost", "127.0.0.1", "::1"})
+
+
+def _open_http_request(req: urllib.request.Request, timeout: float):
+    """Exécute la requête HTTP en contournant le proxy système pour localhost/127.0.0.1."""
+    host = (urllib.parse.urlparse(req.full_url).hostname or "").lower()
+    if host in _LOOPBACK_HOSTS:
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        return opener.open(req, timeout=timeout)
+    return urllib.request.urlopen(req, timeout=timeout)
 
 
 class EmbeddingError(RuntimeError):
@@ -102,7 +114,7 @@ class OllamaEmbeddingProvider(EmbeddingProvider):
             method="POST",
         )
         try:
-            with urllib.request.urlopen(req, timeout=self.timeout_s) as resp:
+            with _open_http_request(req, timeout=self.timeout_s) as resp:
                 body = json.loads(resp.read().decode("utf-8"))
         except urllib.error.HTTPError as exc:
             detail = exc.read().decode("utf-8", errors="replace")[:300]
