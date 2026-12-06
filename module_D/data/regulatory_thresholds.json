@@ -1,0 +1,56 @@
+[
+  {
+    "id": "SEUIL-BC-MAX",
+    "nom": "Plafond Bon de Commande",
+    "description": "Montant HT maximal généralement admis pour un marché sur bon de commande sans appel d'offres formel.",
+    "type_seuil": "PLAFOND_MONTANT_HT",
+    "montant_max_ht": 500000.0,
+    "niveau": "INFO",
+    "actif": true
+  },
+  {
+    "id": "SEUIL-AO-SIMPLIFIE",
+    "nom": "Seuil Appel d'Offres Ouvert Simplifié",
+    "description": "Au-delà de 1 000 000 HT, procédure d'appel d'offres ouvert normal requise.",
+    "type_seuil": "PLAFOND_MONTANT_HT",
+    "montant_max_ht": 1000000.0,
+    "niveau": "WARNING",
+    "actif": true
+  },
+  {
+    "id": "SEUIL-PLANCHER-MIN",
+    "nom": "Montant minimal cohérent",
+    "description": "Un devis public ne doit pas être inférieur ou égal à 0 HT.",
+    "type_seuil": "PLANCHER_MONTANT_HT",
+    "montant_min_ht": 1.0,
+    "niveau": "ERROR",
+    "actif": true
+  },
+  {
+    "id": "SEUIL-OFFRE-BASSE",
+    "nom": "Seuil d'offre anormalement basse",
+    "description": "Un écart inférieur à -20% par rapport au référentiel ou à l'estimation peut entraîner le rejet pour offre anormalement basse.",
+    "type_seuil": "ECART_REFERENCE_PCT",
+    "ecart_min_pct": -20.0,
+    "niveau": "ERROR",
+    "actif": true
+  },
+  {
+    "id": "SEUIL-OFFRE-EXCESSIVE",
+    "nom": "Seuil d'offre excessive",
+    "description": "Un écart supérieur à +20% par rapport au référentiel ou à l'estimation expose l'offre à un rejet pour prix excessif.",
+    "type_seuil": "ECART_REFERENCE_PCT",
+    "ecart_max_pct": 20.0,
+    "niveau": "ERROR",
+    "actif": true
+  },
+  {
+    "id": "SEUIL-REMISE-MAX",
+    "nom": "Plafond de remise commerciale globale",
+    "description": "Une remise globale supérieure à 30% nécessite une justification économique détaillée.",
+    "type_seuil": "PLAFOND_REMISE_PCT",
+    "remise_max_pct": 30.0,
+    "niveau": "WARNING",
+    "actif": true
+  }
+]

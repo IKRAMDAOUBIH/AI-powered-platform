@@ -1,0 +1,8 @@
+N° Prix;Lot;Catégorie;Désignation;Unité;Quantité;Prix Unitaire HT
+1.1;Lot 1 - Gros Oeuvre;Génie civil;Terrassement en déblais terrain ordinaire;m3;120.0;82.0
+1.2;Lot 1 - Gros Oeuvre;Génie civil;Béton armé B25 pour fondations et semelles;m3;45.0;1280.0
+1.3;Lot 1 - Gros Oeuvre;Génie civil;Acier haute adhérence FeE500 pour ferraillage;kg;3500.0;14.0
+1.4;Lot 1 - Gros Oeuvre;Génie civil;Maçonnerie en agglos creux épaisseur 20 cm;m2;210.0;140.0
+2.1;Lot 2 - Équipement IT;Informatique;Poste de travail complet i7 16Go RAM SSD 512Go;U;15.0;8400.0
+2.2;Lot 2 - Équipement IT;Informatique;Câblage réseau Catégorie 6A fourni et posé;ml;400.0;34.0
+3.1;Lot 3 - Services;Services;Formation et accompagnement des utilisateurs;jour;8.0;2750.0

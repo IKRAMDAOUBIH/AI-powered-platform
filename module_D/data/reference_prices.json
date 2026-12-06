@@ -1,0 +1,112 @@
+[
+  {
+    "code": "REF-GC-001",
+    "designation": "Terrassement en déblais terrain ordinaire",
+    "unite": "m3",
+    "prix_reference_ht": 85.0,
+    "prix_min_ht": 65.0,
+    "prix_max_ht": 110.0,
+    "categorie": "Génie civil",
+    "source": "Référentiel BTP 2026"
+  },
+  {
+    "code": "REF-GC-002",
+    "designation": "Béton armé B25 pour fondations et semelles",
+    "unite": "m3",
+    "prix_reference_ht": 1250.0,
+    "prix_min_ht": 1050.0,
+    "prix_max_ht": 1500.0,
+    "categorie": "Génie civil",
+    "source": "Référentiel BTP 2026"
+  },
+  {
+    "code": "REF-GC-003",
+    "designation": "Acier haute adhérence FeE500 pour ferraillage",
+    "unite": "kg",
+    "prix_reference_ht": 14.5,
+    "prix_min_ht": 12.0,
+    "prix_max_ht": 18.0,
+    "categorie": "Génie civil",
+    "source": "Référentiel BTP 2026"
+  },
+  {
+    "code": "REF-GC-004",
+    "designation": "Maçonnerie en agglos creux épaisseur 20 cm",
+    "unite": "m2",
+    "prix_reference_ht": 145.0,
+    "prix_min_ht": 115.0,
+    "prix_max_ht": 180.0,
+    "categorie": "Génie civil",
+    "source": "Référentiel BTP 2026"
+  },
+  {
+    "code": "REF-GC-005",
+    "designation": "Enduit ciment lissé sur murs extérieurs",
+    "unite": "m2",
+    "prix_reference_ht": 75.0,
+    "prix_min_ht": 55.0,
+    "prix_max_ht": 95.0,
+    "categorie": "Génie civil",
+    "source": "Référentiel BTP 2026"
+  },
+  {
+    "code": "REF-IT-001",
+    "designation": "Poste de travail complet i7 16Go RAM SSD 512Go",
+    "unite": "U",
+    "prix_reference_ht": 8500.0,
+    "prix_min_ht": 7200.0,
+    "prix_max_ht": 10500.0,
+    "categorie": "Informatique",
+    "source": "Mercuriale IT 2026"
+  },
+  {
+    "code": "REF-IT-002",
+    "designation": "Serveur rack 2U bi-processeur 64Go RAM",
+    "unite": "U",
+    "prix_reference_ht": 45000.0,
+    "prix_min_ht": 38000.0,
+    "prix_max_ht": 54000.0,
+    "categorie": "Informatique",
+    "source": "Mercuriale IT 2026"
+  },
+  {
+    "code": "REF-IT-003",
+    "designation": "Câblage réseau Catégorie 6A fourni et posé",
+    "unite": "ml",
+    "prix_reference_ht": 35.0,
+    "prix_min_ht": 25.0,
+    "prix_max_ht": 48.0,
+    "categorie": "Informatique",
+    "source": "Mercuriale IT 2026"
+  },
+  {
+    "code": "REF-IT-004",
+    "designation": "Développement et intégration applicative senior",
+    "unite": "jour",
+    "prix_reference_ht": 3200.0,
+    "prix_min_ht": 2500.0,
+    "prix_max_ht": 4200.0,
+    "categorie": "Services",
+    "source": "Barème Prestations Intellectuelles"
+  },
+  {
+    "code": "REF-SRV-001",
+    "designation": "Formation et accompagnement des utilisateurs",
+    "unite": "jour",
+    "prix_reference_ht": 2800.0,
+    "prix_min_ht": 2200.0,
+    "prix_max_ht": 3600.0,
+    "categorie": "Services",
+    "source": "Barème Prestations Intellectuelles"
+  },
+  {
+    "code": "REF-SRV-002",
+    "designation": "Maintenance corrective et évolutive annuelle",
+    "unite": "forfait",
+    "prix_reference_ht": 48000.0,
+    "prix_min_ht": 36000.0,
+    "prix_max_ht": 62000.0,
+    "categorie": "Services",
+    "source": "Barème Prestations Intellectuelles"
+  }
+]
