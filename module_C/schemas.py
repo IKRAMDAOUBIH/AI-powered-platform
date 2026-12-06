@@ -364,6 +364,10 @@ class LLMUsage(BaseModel):
     prompt_tokens: Optional[int] = None
     completion_tokens: Optional[int] = None
     duration_ms: float = 0.0
+    load_duration_ms: Optional[float] = None
+    prompt_eval_duration_ms: Optional[float] = None
+    eval_duration_ms: Optional[float] = None
+    tokens_per_sec: Optional[float] = None
 
 
 SectionStatus = Literal["generated", "generated_without_evidence", "skeleton_no_evidence", "edited", "error"]

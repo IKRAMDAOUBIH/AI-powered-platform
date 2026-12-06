@@ -78,7 +78,13 @@ async function handle(
   let upstream: Response;
   try {
     upstream = await fetch(`${BACKEND_URL}/${joined}${request.nextUrl.search}`, init);
-  } catch {
+  } catch (err) {
+    if (err instanceof Error && (err.name === "TimeoutError" || err.name === "AbortError")) {
+      return jsonError(
+        504,
+        "Le délai de réponse du serveur IA a été dépassé. Patientez quelques instants puis actualisez la page.",
+      );
+    }
     return jsonError(502, BACKEND_UNREACHABLE);
   }
 

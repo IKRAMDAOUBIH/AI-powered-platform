@@ -12,6 +12,8 @@ from __future__ import annotations
 
 import logging
 import os
+import threading
+import time
 import uuid
 from pathlib import Path
 from typing import Any
@@ -83,8 +85,21 @@ _CHUNK = 1024 * 1024
 # ---------------------------------------------------------------------------
 
 
+_EMBEDDER_CACHE: dict[tuple[str, str, str, int], EmbeddingProvider] = {}
+_EMBEDDER_CACHE_LOCK = threading.Lock()
+_LLM_GENERATION_LOCK = threading.Lock()
+
+
 def get_embedding_provider(settings: ModuleCSettings | None = None) -> EmbeddingProvider:
-    return create_embedding_provider(settings or load_settings())
+    cfg = settings or load_settings()
+    cache_key = (cfg.embed_provider, cfg.embed_model, cfg.embed_base_url, cfg.embed_dim)
+    with _EMBEDDER_CACHE_LOCK:
+        cached = _EMBEDDER_CACHE.get(cache_key)
+        if cached is not None:
+            return cached
+        provider = create_embedding_provider(cfg)
+        _EMBEDDER_CACHE[cache_key] = provider
+        return provider
 
 
 def get_llm_client(settings: ModuleCSettings | None = None) -> LLMClient:
@@ -668,34 +683,59 @@ def generate_proposal_section(
     if tender is None or company is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Appel d'offres ou entreprise associé introuvable.")
 
+    t_dce_0 = time.perf_counter()
     snap = (
         db.get(DCERequirementsSnapshot, proposal.snapshot_id)
         if proposal.snapshot_id
         else get_latest_snapshot(db, tender.id, user.id)
     )
     analysis = snapshot_to_normalized_analysis(snap, tender)
+    dce_load_ms = round((time.perf_counter() - t_dce_0) * 1000.0, 2)
 
     emb = embedder or get_embedding_provider()
     llm_client = llm or get_llm_client()
     retriever = HybridRetriever(PgVectorStore(db), emb)
     generator = ProposalGenerator(retriever, llm_client)
 
-    generated = generator.generate_section(
-        section_key,
-        analysis,
-        owner_id=user.id,
-        company_id=company.id,
-        company_name=company.name,
-        company_description=company.description,
-        top_k=top_k,
-        doc_types_override=doc_types,
-        allow_broad_fallback=allow_broad_fallback,
-        user_instructions=user_instructions,
-    )
+    # Sérialise l'inférence LLM locale pour éviter la saturation CPU lors d'appels concurrents.
+    with _LLM_GENERATION_LOCK:
+        generated = generator.generate_section(
+            section_key,
+            analysis,
+            owner_id=user.id,
+            company_id=company.id,
+            company_name=company.name,
+            company_description=company.description,
+            top_k=top_k,
+            doc_types_override=doc_types,
+            allow_broad_fallback=allow_broad_fallback,
+            user_instructions=user_instructions,
+        )
+
+    t_save_0 = time.perf_counter()
+    generated.generation_meta["dce_load_ms"] = dce_load_ms
     _persist_generated_section(row, generated)
     proposal.status = "ready"
     db.commit()
     db.refresh(row)
+    db_save_ms = round((time.perf_counter() - t_save_0) * 1000.0, 2)
+    meta = row.generation_meta or {}
+    logger.info(
+        "Module C perf [proposal=%s section=%s]: dce=%.1fms rag=%.1fms prompt=%.1fms "
+        "ollama_load=%sms prompt_eval=%sms eval=%sms (%s tok/s) llm_wall=%.1fms db_save=%.1fms total=%.1fms",
+        proposal.id,
+        section_key,
+        dce_load_ms,
+        meta.get("retrieval_ms", 0.0),
+        meta.get("prompt_build_ms", 0.0),
+        meta.get("ollama_load_ms"),
+        meta.get("ollama_prompt_eval_ms"),
+        meta.get("ollama_eval_ms"),
+        meta.get("tokens_per_sec"),
+        meta.get("llm_duration_ms", 0.0),
+        db_save_ms,
+        meta.get("total_ms", 0.0),
+    )
     return row
 
 

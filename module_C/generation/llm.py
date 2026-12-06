@@ -60,8 +60,9 @@ class OpenAICompatibleLLMClient(LLMClient):
         *,
         timeout_s: float = 600.0,
         default_temperature: float = 0.1,
-        num_ctx: int = 8192,
-        default_max_tokens: int = 1400,
+        num_ctx: int = 4096,
+        default_max_tokens: int = 750,
+        keep_alive: str = "15m",
     ) -> None:
         self.model_name = model_name
         self.base_url = base_url.rstrip("/")
@@ -70,6 +71,7 @@ class OpenAICompatibleLLMClient(LLMClient):
         self.default_temperature = default_temperature
         self.num_ctx = num_ctx
         self.default_max_tokens = default_max_tokens
+        self.keep_alive = keep_alive
 
     def _build_request_payload(
         self,
@@ -95,11 +97,12 @@ class OpenAICompatibleLLMClient(LLMClient):
                 payload["response_format"] = {"type": "json_object"}
             return f"{self.base_url}/chat/completions", payload, True
 
-        # Endpoint natif Ollama (/api/chat) : permet de passer `num_ctx` (indispensable pour RAG)
+        # Endpoint natif Ollama (/api/chat) : permet de passer `num_ctx` et `keep_alive`
         payload = {
             "model": self.model_name,
             "messages": messages,
             "stream": False,
+            "keep_alive": self.keep_alive,
             "options": {
                 "temperature": temperature,
                 "num_ctx": self.num_ctx,
@@ -167,11 +170,24 @@ class OpenAICompatibleLLMClient(LLMClient):
             )
         else:
             content = (body.get("message") or {}).get("content") or ""
+            load_ms = round((body.get("load_duration") or 0) / 1e6, 2) if body.get("load_duration") is not None else None
+            pe_ms = (
+                round((body.get("prompt_eval_duration") or 0) / 1e6, 2)
+                if body.get("prompt_eval_duration") is not None
+                else None
+            )
+            ev_ms = round((body.get("eval_duration") or 0) / 1e6, 2) if body.get("eval_duration") is not None else None
+            ev_cnt = body.get("eval_count")
+            tps = round(ev_cnt / (ev_ms / 1000.0), 2) if (ev_cnt and ev_ms and ev_ms > 0) else None
             usage = LLMUsage(
                 model=body.get("model") or self.model_name,
                 prompt_tokens=body.get("prompt_eval_count"),
-                completion_tokens=body.get("eval_count"),
+                completion_tokens=ev_cnt,
                 duration_ms=elapsed_ms,
+                load_duration_ms=load_ms,
+                prompt_eval_duration_ms=pe_ms,
+                eval_duration_ms=ev_ms,
+                tokens_per_sec=tps,
             )
 
         if not content.strip():
@@ -233,4 +249,5 @@ def create_llm_client(settings: ModuleCSettings | None = None) -> LLMClient:
         default_temperature=cfg.llm_temperature,
         num_ctx=cfg.llm_num_ctx,
         default_max_tokens=cfg.llm_max_tokens,
+        keep_alive=cfg.llm_keep_alive,
     )

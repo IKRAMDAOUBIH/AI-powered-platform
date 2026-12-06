@@ -81,7 +81,7 @@ def extract_missing_info(markdown_text: str) -> list[MissingInfoItem]:
     seen: set[str] = set()
     for m in _MISSING_BLOCK_RE.finditer(markdown_text or ""):
         raw = re.sub(r"\s+", " ", m.group(1)).strip()
-        if not raw or raw in seen:
+        if not raw or raw in ("...", "…") or raw in seen:
             continue
         seen.add(raw)
         req_ids = sorted(set(_REQ_ID_RE.findall(raw)))
@@ -258,6 +258,7 @@ class ProposalGenerator:
             )
 
         # 3. Construction du prompt structuré C.4
+        t_prompt_0 = time.perf_counter()
         bundle = build_section_prompt(
             section_key,
             analysis,
@@ -267,6 +268,7 @@ class ProposalGenerator:
             user_instructions=user_instructions,
             settings=self.settings,
         )
+        prompt_build_ms = round((time.perf_counter() - t_prompt_0) * 1000.0, 2)
         if bundle.truncated_evidence_ids:
             warnings.append(
                 f"Certaines sources ({', '.join(bundle.truncated_evidence_ids)}) ont été tronquées "
@@ -278,6 +280,7 @@ class ProposalGenerator:
         content = resp.content
 
         # 5. Audit immédiat des citations et des manques dans le texte produit
+        t_post_0 = time.perf_counter()
         cited_ids, invalid_citations = extract_citations(content, available_ids)
         if invalid_citations:
             warnings.append(
@@ -287,6 +290,7 @@ class ProposalGenerator:
 
         missing = extract_missing_info(content)
         addressed = infer_addressed_requirements(content, section_reqs, cited_ids)
+        postprocess_ms = round((time.perf_counter() - t_post_0) * 1000.0, 2)
 
         if available_sources and not cited_ids:
             warnings.append(
@@ -294,6 +298,7 @@ class ProposalGenerator:
                 "vérifier la traçabilité avant export."
             )
 
+        total_ms = round((time.perf_counter() - t0) * 1000.0, 2)
         status = "generated" if available_sources else "generated_without_evidence"
         return GeneratedSection(
             section_key=section_key,
@@ -313,8 +318,14 @@ class ProposalGenerator:
                 "prompt_tokens": resp.usage.prompt_tokens,
                 "completion_tokens": resp.usage.completion_tokens,
                 "llm_duration_ms": resp.usage.duration_ms,
+                "ollama_load_ms": resp.usage.load_duration_ms,
+                "ollama_prompt_eval_ms": resp.usage.prompt_eval_duration_ms,
+                "ollama_eval_ms": resp.usage.eval_duration_ms,
+                "tokens_per_sec": resp.usage.tokens_per_sec,
                 "retrieval_ms": retrieval.duration_ms,
-                "total_ms": round((time.perf_counter() - t0) * 1000.0, 2),
+                "prompt_build_ms": prompt_build_ms,
+                "postprocess_ms": postprocess_ms,
+                "total_ms": total_ms,
                 "prompt_chars": bundle.total_chars,
                 "llm_called": True,
                 "hybrid_retrieval": retrieval.hybrid_used,

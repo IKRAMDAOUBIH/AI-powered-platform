@@ -89,8 +89,8 @@ def _norm_tokens(text: str) -> set[str]:
 
 
 def _compact_digits(text: str) -> str:
-    """Extrait tous les nombres normalisés présents dans un texte pour comparaison tolérante."""
-    return re.sub(r"[\s\u00a0]", "", text or "").replace(",", ".")
+    """Compacte uniquement les séparateurs de milliers entre chiffres, sans fusionner les lignes."""
+    return re.sub(r"(?<=\d)[ \t\u00a0]+(?=\d)", "", text or "").replace(",", ".")
 
 
 def _build_grounding_corpus(
@@ -112,15 +112,20 @@ def _build_grounding_corpus(
         ctx.region or "",
         ctx.execution_location or "",
         str(ctx.estimated_budget_mad or ""),
+        f"{ctx.estimated_budget_mad:.2f}" if ctx.estimated_budget_mad is not None else "",
         str(ctx.provisional_deposit_mad or ""),
+        f"{ctx.provisional_deposit_mad:.2f}" if ctx.provisional_deposit_mad is not None else "",
         str(ctx.execution_delay_days or ""),
         ctx.submission_deadline or "",
+        f"{ctx.bpu_item_count} postes" if ctx.bpu_item_count else "",
+        *[f"{ch.item_count} postes" for ch in ctx.bpu_chapters],
         *[r.text for r in analysis.requirements],
         *[r.source.excerpt or "" for r in analysis.requirements],
         *[d for ch in ctx.bpu_chapters for d in ch.sample_designations],
     ]
-    full_pool = company_pool + "\n" + "\n".join(dce_parts)
-    return _strip_accents_lower(company_pool), _strip_accents_lower(full_pool)
+    dce_pool = "\n".join(p for p in dce_parts if p)
+    full_pool = company_pool + "\n" + dce_pool
+    return _strip_accents_lower(company_pool), _strip_accents_lower(full_pool), _strip_accents_lower(dce_pool)
 
 
 def _extract_non_missing_body(markdown_text: str) -> str:
@@ -139,12 +144,12 @@ def _number_appears_in_pool(num_str: str, pool_compact: str) -> bool:
     norm = re.sub(r"[\s\u00a0]", "", num_str).replace(",", ".")
     if not norm:
         return True
-    # Enlève les décimales .00 si entier
+    # Normalise les zéros finaux décimaux (.40 -> .4, .00 -> entier)
     variants = {norm}
-    if norm.endswith(".00"):
-        variants.add(norm[:-3])
-    elif norm.endswith(".0"):
-        variants.add(norm[:-2])
+    if "." in norm:
+        trimmed = norm.rstrip("0").rstrip(".")
+        if trimmed:
+            variants.add(trimmed)
     # Vérifie correspondance sur frontière non numérique
     for v in variants:
         if re.search(rf"(?<!\d){re.escape(v)}(?!\d)", pool_compact):
@@ -201,9 +206,10 @@ def _audit_section_claims(
     if not body.strip():
         return claims
 
-    company_pool, full_pool = _build_grounding_corpus(section, analysis, company_name=company_name)
+    company_pool, full_pool, dce_pool = _build_grounding_corpus(section, analysis, company_name=company_name)
     full_compact = _compact_digits(full_pool)
     company_compact = _compact_digits(company_pool)
+    dce_compact = _compact_digits(dce_pool)
 
     # 2. Certifications / normes revendiquées
     for m in _CERT_CLAIM_RE.finditer(body):
@@ -244,15 +250,17 @@ def _audit_section_claims(
     for m in _EQUIP_QTY_CLAIM_RE.finditer(body):
         qty, noun = m.group(1), m.group(2)
         noun_stem = _strip_accents_lower(noun).rstrip("s")
-        # Vérifie que le mot ET la quantité figurent près l'un de l'autre dans les sources entreprise
-        if noun_stem not in company_pool:
+        # Les "postes" peuvent désigner les postes du BPU issus du DCE (ex. "214 postes", "34 postes")
+        target_pool = full_pool if noun_stem == "poste" else company_pool
+        # Vérifie que le mot ET la quantité figurent près l'un de l'autre dans le pool approprié
+        if noun_stem not in target_pool:
             _add(
                 "ungrounded_number",
                 "high",
                 m.group(0),
                 f"Ressource/effectif « {m.group(0)} » introuvable dans les sources entreprise.",
             )
-        elif not re.search(rf"(?<!\d){re.escape(qty)}(?!\d).{{0,45}}{re.escape(noun_stem)}", company_pool):
+        elif not re.search(rf"(?<!\d){re.escape(qty)}(?!\d).{{0,45}}{re.escape(noun_stem)}", target_pool):
             _add(
                 "ungrounded_number",
                 "medium",
@@ -351,6 +359,17 @@ def _audit_section_claims(
                 or _EXPERIENCE_CLAIM_RE.search(s_clean)
             )
             if has_sensitive_fact and not has_citation:
+                # Les montants issus directement du DCE (ex. estimation budgétaire) n'ont pas de tag [Sx]
+                only_dce_amounts = (
+                    not _CERT_CLAIM_RE.search(s_clean)
+                    and not _EXPERIENCE_CLAIM_RE.search(s_clean)
+                    and all(
+                        _number_appears_in_pool(am.group(1), dce_compact)
+                        for am in _AMOUNT_CLAIM_RE.finditer(s_clean)
+                    )
+                )
+                if only_dce_amounts:
+                    continue
                 _add(
                     "unverified_statement",
                     "medium",

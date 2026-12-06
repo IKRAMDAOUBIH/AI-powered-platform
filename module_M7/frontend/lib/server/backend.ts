@@ -9,8 +9,8 @@ export { SESSION_COOKIE };
 /** URL du Backend FastAPI (variable serveur, jamais exposée au navigateur). */
 export const BACKEND_URL = (process.env.BACKEND_URL ?? "http://127.0.0.1:8000").replace(/\/+$/, "");
 
-/** Délai maximal d’un appel au Backend (les téléversements DCE peuvent être longs). */
-export const BACKEND_TIMEOUT_MS = 120_000;
+/** Délai maximal d’un appel au Backend (téléversements DCE et génération LLM locale sur CPU). */
+export const BACKEND_TIMEOUT_MS = 300_000;
 
 /** Expiration (secondes Unix) lue dans le JWT, sans vérification de signature. */
 export function jwtExpiry(token: string): number | null {

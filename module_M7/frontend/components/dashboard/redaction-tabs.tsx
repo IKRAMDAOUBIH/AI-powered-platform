@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type ChangeEvent } from "react";
+import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import {
   AlertTriangle,
   CheckCircle2,
@@ -62,6 +62,7 @@ const INDEX_STATUS_MAP: Record<CompanyDocument["index_status"], { label: string;
 };
 
 const SECTION_STATUS_MAP: Record<string, { label: string; tone: BadgeTone }> = {
+  empty: { label: "À rédiger", tone: "muted" },
   pending: { label: "À rédiger", tone: "muted" },
   generated: { label: "Générée", tone: "ai" },
   edited: { label: "Modifiée", tone: "info" },
@@ -69,8 +70,13 @@ const SECTION_STATUS_MAP: Record<string, { label: string; tone: BadgeTone }> = {
   error: { label: "Erreur", tone: "danger" },
 };
 
+const MAX_USER_INSTRUCTIONS = 2000;
+
 function errorMessage(error: unknown, fallback: string): string {
-  return error instanceof ApiError ? error.message : fallback;
+  if (!(error instanceof ApiError)) return fallback;
+  const details = Object.values(error.fieldErrors);
+  if (details.length > 0) return details.join(" ");
+  return error.message;
 }
 
 function usePushToast() {
@@ -573,10 +579,23 @@ export function ProposalEditorTab({
 
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const [instructions, setInstructions] = useState("");
+  const [instructionsError, setInstructionsError] = useState<string | undefined>(undefined);
   const [generatingKey, setGeneratingKey] = useState<ProposalSectionKey | null>(null);
   const [generatingAll, setGeneratingAll] = useState(false);
+  const [elapsedSec, setElapsedSec] = useState(0);
   const [saving, setSaving] = useState(false);
   const [overwriteConfirm, setOverwriteConfirm] = useState<ProposalSectionKey | null>(null);
+
+  const isGenerating = generatingKey !== null || generatingAll;
+
+  useEffect(() => {
+    if (!isGenerating) return;
+    const startedAt = Date.now();
+    const timer = window.setInterval(() => {
+      setElapsedSec(Math.floor((Date.now() - startedAt) / 1000));
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [isGenerating]);
 
   const editorValue =
     currentSection !== undefined
@@ -588,29 +607,43 @@ export function ProposalEditorTab({
     drafts[currentSection.section_key] !== currentSection.content_markdown;
 
   const triggerGenerate = async (sectionKey: ProposalSectionKey, forceOverwrite = false) => {
+    if (isGenerating) return;
+    const trimmedInstructions = instructions.trim();
+    if (trimmedInstructions.length > MAX_USER_INSTRUCTIONS) {
+      setInstructionsError(`Maximum ${MAX_USER_INSTRUCTIONS} caractères (${trimmedInstructions.length} saisis).`);
+      return;
+    }
+    setInstructionsError(undefined);
+    setElapsedSec(0);
     setGeneratingKey(sectionKey);
     try {
       const updated = await api.generateProposalSection(proposal.id, sectionKey, {
         force_overwrite: forceOverwrite,
-        user_instructions: instructions.trim() || undefined,
+        user_instructions: trimmedInstructions || undefined,
       });
       setDrafts((prev) => {
         const next = { ...prev };
         delete next[sectionKey];
         return next;
       });
+      const totalMs =
+        typeof updated.generation_meta?.total_ms === "number" ? updated.generation_meta.total_ms : null;
+      const durationLabel = totalMs ? ` · ${(totalMs / 1000).toFixed(1)} s` : "";
       pushToast(
         updated.status === "skeleton_no_evidence" ? "info" : "success",
         `Section « ${updated.title} » générée`,
         updated.status === "skeleton_no_evidence"
           ? "Aucune preuve suffisante dans le corpus : des balises [INFORMATION MANQUANTE] ont été insérées."
-          : `${updated.sources_json?.length ?? 0} source(s) citée(s).`,
+          : `${updated.sources_json?.length ?? 0} source(s) citée(s)${durationLabel}.`,
       );
       onProposalUpdated();
     } catch (err) {
       if (err instanceof ApiError && err.status === 409) {
         setOverwriteConfirm(sectionKey);
       } else {
+        if (err instanceof ApiError && err.fieldErrors.user_instructions) {
+          setInstructionsError(err.fieldErrors.user_instructions);
+        }
         pushToast("error", "Génération impossible", errorMessage(err, "Vérifiez la configuration du LLM (Ollama)."));
       }
     } finally {
@@ -619,6 +652,8 @@ export function ProposalEditorTab({
   };
 
   const triggerGenerateAll = async () => {
+    if (isGenerating) return;
+    setElapsedSec(0);
     setGeneratingAll(true);
     try {
       await api.generateAllProposalSections(proposal.id, { force_overwrite: false, async_mode: false });
@@ -664,12 +699,20 @@ export function ProposalEditorTab({
           size="sm"
           variant="primary"
           loading={generatingAll}
+          disabled={isGenerating}
           icon={<Sparkles className="size-4" />}
           onClick={triggerGenerateAll}
         >
           Générer toutes les sections
         </Button>
       </div>
+
+      {isGenerating ? (
+        <Alert tone="info" title={`Génération IA en cours… (${elapsedSec} s)`}>
+          Recherche RAG hybride + rédaction par le modèle local Ollama. Merci de ne pas relancer la génération avant la
+          fin du traitement.
+        </Alert>
+      ) : null}
 
       <div className="grid gap-5 lg:grid-cols-[270px_1fr]">
         <Panel className="self-start">
@@ -717,10 +760,11 @@ export function ProposalEditorTab({
                       size="sm"
                       variant="secondary"
                       loading={generatingKey === currentSection.section_key}
+                      disabled={isGenerating}
                       icon={<Sparkles className="size-4" />}
                       onClick={() => triggerGenerate(currentSection.section_key, false)}
                     >
-                      Générer cette section
+                      {generatingKey === currentSection.section_key ? `Génération (${elapsedSec} s)…` : "Générer cette section"}
                     </Button>
                     <Button
                       size="sm"
@@ -737,11 +781,18 @@ export function ProposalEditorTab({
               />
 
               <div className="space-y-4 p-5">
-                <TextField
+                <TextAreaField
                   label="Consignes complémentaires pour la régénération (optionnel)"
+                  rows={3}
+                  maxLength={MAX_USER_INSTRUCTIONS}
+                  hint={`${instructions.length} / ${MAX_USER_INSTRUCTIONS} caractères`}
+                  error={instructionsError}
                   placeholder="Ex : Insister sur l’expérience en marché public de Rabat et détailler les jalons."
                   value={instructions}
-                  onChange={(e) => setInstructions(e.target.value)}
+                  onChange={(e) => {
+                    setInstructions(e.target.value);
+                    if (instructionsError) setInstructionsError(undefined);
+                  }}
                 />
 
                 <TextAreaField
@@ -850,7 +901,7 @@ export function VerificationTab({
       pushToast(
         "success",
         "Contrôle qualité terminé",
-        `Couverture : ${Math.round(res.coverage_score * 100)} % · Fidélité : ${Math.round(res.faithfulness_score * 100)} %.`,
+        `Couverture : ${Math.round(res.coverage_score)} % · Fidélité : ${Math.round(res.faithfulness_score)} %.`,
       );
       onVerified(res);
     } catch (err) {
@@ -891,11 +942,11 @@ export function VerificationTab({
             <div className="grid gap-4 sm:grid-cols-3">
               <div className="rounded-control border border-line bg-canvas/50 p-4">
                 <p className="text-xs font-medium text-muted">Couverture DCE</p>
-                <p className="mt-1 text-2xl font-bold text-ink">{Math.round(report.coverage_score * 100)} %</p>
+                <p className="mt-1 text-2xl font-bold text-ink">{Math.round(report.coverage_score)} %</p>
               </div>
               <div className="rounded-control border border-line bg-canvas/50 p-4">
                 <p className="text-xs font-medium text-muted">Score de fidélité</p>
-                <p className="mt-1 text-2xl font-bold text-ink">{Math.round(report.faithfulness_score * 100)} %</p>
+                <p className="mt-1 text-2xl font-bold text-ink">{Math.round(report.faithfulness_score)} %</p>
               </div>
               <div className="rounded-control border border-line bg-canvas/50 p-4">
                 <p className="text-xs font-medium text-muted">Affirmations non sourcées</p>

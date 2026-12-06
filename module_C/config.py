@@ -59,9 +59,9 @@ class ModuleCSettings:
     embed_dim: int = 1024
 
     # Retrieval (C.3)
-    retrieval_top_k: int = 8
+    retrieval_top_k: int = 5
     retrieval_min_cosine: float = 0.35
-    retrieval_max_per_doc: int = 3
+    retrieval_max_per_doc: int = 2
 
     # LLM (C.5 / C.6)
     # base_url se terminant par /v1 -> API compatible OpenAI (/chat/completions) ;
@@ -71,9 +71,10 @@ class ModuleCSettings:
     llm_api_key: str = "ollama"
     llm_timeout_s: float = 600.0
     llm_temperature: float = 0.1
-    llm_num_ctx: int = 8192
-    llm_max_tokens: int = 1400
-    prompt_max_chars: int = 16000
+    llm_num_ctx: int = 4096
+    llm_max_tokens: int = 750
+    llm_keep_alive: str = "15m"
+    prompt_max_chars: int = 7500
 
     # Intégration Module B
     module_b_api_url: str | None = None
@@ -97,16 +98,17 @@ def load_settings() -> ModuleCSettings:
         embed_base_url=os.getenv("MODULE_C_EMBED_BASE_URL", "http://localhost:11434/v1").strip(),
         embed_api_key=os.getenv("MODULE_C_EMBED_API_KEY", "ollama").strip(),
         embed_dim=_env_int("MODULE_C_EMBED_DIM", 1024, minimum=32),
-        retrieval_top_k=_env_int("MODULE_C_RETRIEVAL_TOP_K", 8, minimum=1),
+        retrieval_top_k=_env_int("MODULE_C_RETRIEVAL_TOP_K", 5, minimum=1),
         retrieval_min_cosine=_env_float("MODULE_C_RETRIEVAL_MIN_COSINE", 0.35),
-        retrieval_max_per_doc=_env_int("MODULE_C_RETRIEVAL_MAX_PER_DOC", 3, minimum=1),
+        retrieval_max_per_doc=_env_int("MODULE_C_RETRIEVAL_MAX_PER_DOC", 2, minimum=1),
         llm_model=os.getenv("MODULE_C_LLM_MODEL", "qwen2.5:3b").strip(),
         llm_base_url=os.getenv("MODULE_C_LLM_BASE_URL", "http://localhost:11434").strip(),
         llm_api_key=os.getenv("MODULE_C_LLM_API_KEY", "ollama").strip(),
         llm_timeout_s=_env_float("MODULE_C_LLM_TIMEOUT_S", 600.0),
         llm_temperature=_env_float("MODULE_C_LLM_TEMPERATURE", 0.1),
-        llm_num_ctx=_env_int("MODULE_C_LLM_NUM_CTX", 8192, minimum=2048),
-        llm_max_tokens=_env_int("MODULE_C_LLM_MAX_TOKENS", 1400, minimum=128),
-        prompt_max_chars=_env_int("MODULE_C_PROMPT_MAX_CHARS", 16000, minimum=2000),
+        llm_num_ctx=_env_int("MODULE_C_LLM_NUM_CTX", 4096, minimum=2048),
+        llm_max_tokens=_env_int("MODULE_C_LLM_MAX_TOKENS", 750, minimum=128),
+        llm_keep_alive=os.getenv("MODULE_C_LLM_KEEP_ALIVE", "15m").strip() or "15m",
+        prompt_max_chars=_env_int("MODULE_C_PROMPT_MAX_CHARS", 7500, minimum=2000),
         module_b_api_url=(os.getenv("MODULE_B_API_URL") or "").strip() or None,
     )

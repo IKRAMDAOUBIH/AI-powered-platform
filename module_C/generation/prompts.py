@@ -200,32 +200,28 @@ SECTION_SPECS: dict[ProposalSectionKey, SectionPromptSpec] = {
     ),
 }
 
-_SYSTEM_PROMPT_TEMPLATE = """Tu es un ingénieur senior expert en rédaction de Mémoires Techniques pour les marchés publics marocains (décret n° 2-22-431).
-Tu rédiges uniquement en français professionnel, structuré en Markdown clair (titres `###`, paragraphes concis, listes et tableaux Markdown si pertinent).
+_SYSTEM_PROMPT_TEMPLATE = """Expert rédaction de Mémoires Techniques (marchés publics marocains, décret 2-22-431). Français professionnel, Markdown concis (`###`, listes, tableaux si utile).
 
-RÈGLES STRICTES D'INTÉGRITÉ (NON NÉGOCIABLES) :
-1. N'INVENTE JAMAIS :
-   - d'expérience passée ou de référence client ;
-   - de nom d'intervenant, de CV, de diplôme ou d'années d'expérience ;
-   - d'équipement, de véhicule, de quantité ou de marque de matériel ;
-   - de certification, d'agrément, de norme ISO ou de capacité financière.
-2. UTILISE EXCLUSIVEMENT :
-   - les données factuelles du marché (contexte DCE + exigences Module B) ;
-   - les extraits vérifiés des documents de l'entreprise fournis ci-dessous entre `[S1]`, `[S2]`, ...
-3. CITATIONS OBLIGATOIRES :
-   - Chaque affirmation factuelle issue des documents de l'entreprise DOIT se terminer par sa citation exacte entre crochets, par exemple `[S1]` ou `[S1][S3]`.
-   - N'invente jamais un numéro `[Sx]` qui ne figure pas dans la liste fournie.
-4. GESTION TRANSPARENTE DES MANQUES :
-   - Si une information ou une preuve exigée par le DCE est absente des extraits `[Sx]`, écris explicitement sur une ligne dédiée ou entre crochets :
-     `[INFORMATION MANQUANTE : <description précise de l'élément à fournir par l'entreprise> — exigé par REQ-xxx]`
-   - Ne comble jamais un manque par des suppositions ou des formules vagues présentées comme acquises.
+RÈGLES STRICTES :
+1. N'INVENTE JAMAIS d'expérience, référence, CV, diplôme, équipement, quantité, certification ou chiffre absent des sources `[Sx]`.
+2. Utilise EXCLUSIVEMENT le contexte DCE, les exigences Module B et les extraits vérifiés `[S1]`, `[S2]`, ...
+3. Termine chaque fait issu de l'entreprise par sa citation exacte `[Sx]` (jamais de `[Sx]` inexistant).
+4. Si une preuve exigée manque dans `[Sx]`, écris exactement : `[INFORMATION MANQUANTE : <élément précis> — exigé par REQ-xxx]`.
 
-CONSIGNE SPÉCIFIQUE POUR CETTE SECTION ({section_title}) :
-{grounding_focus}
+Section ({section_title}) : {grounding_focus}
 """
 
+_SECTIONS_NEEDING_BPU: frozenset[str] = frozenset(
+    {"comprehension_besoin", "methodologie", "moyens_materiels", "planning"}
+)
 
-def _format_context_block(ctx: TenderContext, company_name: str | None = None) -> str:
+
+def _format_context_block(
+    ctx: TenderContext,
+    company_name: str | None = None,
+    *,
+    include_bpu: bool = True,
+) -> str:
     lines: list[str] = ["## CONTEXTE DU MARCHÉ (Modules A / M7 / B)"]
     if company_name:
         lines.append(f"- Entreprise soumissionnaire : {company_name}")
@@ -248,14 +244,14 @@ def _format_context_block(ctx: TenderContext, company_name: str | None = None) -
     if ctx.judgment_mode:
         formula = f" ({ctx.judgment_formula})" if ctx.judgment_formula else ""
         lines.append(f"- Mode de jugement : {ctx.judgment_mode}{formula}")
-    if ctx.bpu_chapters:
-        lines.append(f"- Périmètre BPU / Détail Estimatif ({ctx.bpu_item_count} postes) :")
-        for ch in ctx.bpu_chapters[:6]:
-            samples = "; ".join(ch.sample_designations[:3])
-            lines.append(f"  * Chapitre {ch.prefix} ({ch.item_count} postes) : {samples}")
+    if include_bpu and ctx.bpu_chapters:
+        lines.append(f"- Périmètre BPU ({ctx.bpu_item_count} postes) :")
+        for ch in ctx.bpu_chapters[:4]:
+            samples = "; ".join(ch.sample_designations[:2])
+            lines.append(f"  * Ch. {ch.prefix} ({ch.item_count} postes) : {samples}")
     if ctx.alerts:
-        lines.append("- Points de vigilance / alertes Module B :")
-        for al in ctx.alerts[:5]:
+        lines.append("- Alertes Module B :")
+        for al in ctx.alerts[:3]:
             lines.append(f"  * {al}")
     return "\n".join(lines)
 
@@ -367,7 +363,11 @@ def build_section_prompt(
     req_budget = int(available_user_chars * 0.22)
     ev_budget = int(available_user_chars * 0.55)
 
-    ctx_block = _format_context_block(analysis.context, company_name=company_name)
+    ctx_block = _format_context_block(
+        analysis.context,
+        company_name=company_name,
+        include_bpu=section_key in _SECTIONS_NEEDING_BPU,
+    )
     if company_description and company_description.strip():
         ctx_block += f"\n- Présentation enregistrée (M7) : {company_description.strip()[:400]}"
 
@@ -377,7 +377,7 @@ def build_section_prompt(
 
     structure_lines = "\n".join(f"{i}. {item}" for i, item in enumerate(spec.expected_structure, start=1))
     extra_note = (
-        f"\n## CONSIGNES COMPLÉMENTAIRES DE L'UTILISATEUR\n{user_instructions.strip()[:600]}\n"
+        f"\n## CONSIGNES COMPLÉMENTAIRES DE L'UTILISATEUR\n{user_instructions.strip()[:2000]}\n"
         if user_instructions and user_instructions.strip()
         else ""
     )
@@ -393,7 +393,7 @@ def build_section_prompt(
         "## CONSIGNE DE SORTIE\n"
         "Rédige directement le contenu de cette section en Markdown professionnel (sans répéter le titre principal `#`, "
         "commence par `###`). Cite chaque fait entreprise avec `[Sx]` et signale explicitement tout manque par "
-        "`[INFORMATION MANQUANTE : ...]`."
+        "`[INFORMATION MANQUANTE : <préciser l'élément manquant>]`."
     )
 
     return PromptBundle(

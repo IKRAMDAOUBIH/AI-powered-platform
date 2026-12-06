@@ -212,7 +212,7 @@ class ProposalSectionGenerateRequest(BaseModel):
     force_overwrite: bool = False
     top_k: int | None = Field(default=None, ge=1, le=20)
     doc_types: list[CompanyDocType] | None = None
-    user_instructions: str | None = Field(default=None, max_length=600)
+    user_instructions: str | None = Field(default=None, max_length=2000)
     allow_broad_fallback: bool = True
 
 

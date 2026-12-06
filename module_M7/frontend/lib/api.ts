@@ -61,6 +61,7 @@ const FIELD_MESSAGES: Record<string, string> = {
   estimated_budget: "Le budget doit être un nombre positif.",
   relevance_score: "Le score doit être compris entre 0 et 100.",
   deadline: "Date limite invalide.",
+  user_instructions: "Les consignes complémentaires ne doivent pas dépasser 2 000 caractères.",
 };
 
 const STATUS_MESSAGES: Record<number, string> = {

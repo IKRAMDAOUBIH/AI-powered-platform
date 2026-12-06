@@ -21,6 +21,8 @@ import unicodedata
 import urllib.error
 import urllib.request
 from abc import ABC, abstractmethod
+from collections import OrderedDict
+import threading
 from typing import Sequence
 
 from module_C.config import ModuleCSettings, load_settings
@@ -77,6 +79,7 @@ class OllamaEmbeddingProvider(EmbeddingProvider):
         dimension: int = 1024,
         batch_size: int = 32,
         timeout_s: float = 120.0,
+        query_cache_size: int = 256,
     ) -> None:
         self.model_name = model_name
         self.base_url = base_url.rstrip("/")
@@ -84,6 +87,9 @@ class OllamaEmbeddingProvider(EmbeddingProvider):
         self.dimension = dimension
         self.batch_size = max(1, batch_size)
         self.timeout_s = timeout_s
+        self._query_cache_size = max(0, query_cache_size)
+        self._query_cache: OrderedDict[str, list[float]] = OrderedDict()
+        self._cache_lock = threading.Lock()
 
     def _endpoint_and_payload(self, texts: list[str]) -> tuple[str, dict, bool]:
         if self.base_url.endswith("/v1"):
@@ -147,7 +153,21 @@ class OllamaEmbeddingProvider(EmbeddingProvider):
         return out
 
     def embed_query(self, text: str) -> list[float]:
-        return self._call_batch([text])[0]
+        key = " ".join((text or "").split())
+        if self._query_cache_size > 0 and key:
+            with self._cache_lock:
+                cached = self._query_cache.get(key)
+                if cached is not None:
+                    self._query_cache.move_to_end(key)
+                    return list(cached)
+        vec = self._call_batch([text])[0]
+        if self._query_cache_size > 0 and key:
+            with self._cache_lock:
+                self._query_cache[key] = list(vec)
+                self._query_cache.move_to_end(key)
+                while len(self._query_cache) > self._query_cache_size:
+                    self._query_cache.popitem(last=False)
+        return vec
 
 
 class SentenceTransformerEmbeddingProvider(EmbeddingProvider):
