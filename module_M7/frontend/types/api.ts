@@ -404,3 +404,210 @@ export interface ProposalVersion {
   docx_sha256: string | null;
   created_at: string;
 }
+
+/* ---------- Module D : Chiffrage et Devis ---------- */
+
+export interface ChiffrageLigneCalculee {
+  numero_prix: string;
+  designation: string;
+  unite: string;
+  quantite: number;
+  prix_unitaire_ht: number;
+  montant_ht: number;
+  taux_tva: number;
+  montant_tva: number;
+  montant_ttc: number;
+  lot: string;
+  categorie: string;
+}
+
+export interface ChiffrageAnomalie {
+  numero_prix: string | null;
+  type_anomalie: string;
+  niveau: string;
+  message: string;
+}
+
+export interface ChiffrageScenario {
+  nom: string;
+  description: string;
+  total_ht_brut: number;
+  remise_globale_pct: number;
+  total_ht_net: number;
+  total_tva: number;
+  total_ttc: number;
+  ecart_vs_base_ht: number;
+  ecart_vs_base_pct: number;
+  ecart_vs_reference_pct: number | null;
+  est_conforme_seuils: boolean;
+  nb_alertes_critiques: number;
+  alertes_seuils: string[];
+}
+
+export interface ChiffrageAlerteSeuil {
+  seuil_id: string;
+  nom: string;
+  niveau: string;
+  message: string;
+  valeur_observee: number;
+  limite: string;
+}
+
+export interface ChiffrageAnalyseResponse {
+  chiffrage: {
+    titre: string;
+    devise: string;
+    total_ht_brut: number;
+    remise_globale_pct: number;
+    montant_remise_ht: number;
+    total_ht_net: number;
+    total_tva: number;
+    total_ttc: number;
+    lignes: ChiffrageLigneCalculee[];
+    anomalies: ChiffrageAnomalie[];
+  };
+  comparaison_reference: {
+    taux_couverture_pct: number;
+    total_devis_ht_compare: number;
+    total_reference_ht_compare: number;
+    ecart_global_pct: number | null;
+  };
+  seuils_reglementaires: {
+    conforme: boolean;
+    procedure_recommandee: string;
+    montant_evalue_ht: number;
+    alertes: ChiffrageAlerteSeuil[];
+    nb_info: number;
+    nb_warnings: number;
+    nb_errors: number;
+  };
+  simulation_scenarios: {
+    total_base_ht_net: number;
+    scenarios: ChiffrageScenario[];
+    scenario_recommande: string | null;
+    raison_recommandation: string;
+  };
+}
+
+/* ---------- Module E : Conformité anti-rejet ---------- */
+
+export interface ComplianceLigne {
+  piece: {
+    intitule_dce: string;
+    dossier: string;
+    obligatoire: boolean;
+    quand: string;
+    id_referentiel: string | null;
+    score_rapprochement: number;
+    source_fichier: string | null;
+    source_page: number | null;
+  };
+  statut: "conforme" | "a_corriger" | "manquante" | "a_verifier";
+  validite: {
+    statut: string;
+    date_emission: string | null;
+    date_expiration: string | null;
+    motif: string;
+  } | null;
+  caution: {
+    statut: string;
+    montant_dce_mad: number | null;
+    montant_banque_mad: number | null;
+    reference_trouvee: boolean | null;
+    motifs: string[];
+  } | null;
+  motif: string;
+}
+
+export interface ComplianceEtape {
+  priorite: number;
+  piece: string;
+  statut: string;
+  action: string;
+  organisme?: string | null;
+  delai_jours?: number | null;
+  echeance_conseillee?: string | null;
+  risque_retard?: boolean;
+}
+
+export interface ComplianceCheckResponse {
+  id: string;
+  rapport: {
+    reference: string | null;
+    date_limite_remise: string | null;
+    version_referentiel: string;
+    lignes_depot: ComplianceLigne[];
+    lignes_attributaire: ComplianceLigne[];
+    resume: Record<string, number>;
+  };
+  feuille_route: ComplianceEtape[];
+  fichiers_non_reconnus: string[];
+}
+
+/* ---------- Module F : Intelligence stratégique & Prédiction ---------- */
+
+export interface PredictionRequest {
+  categorie: "fournitures" | "services" | "travaux";
+  prix_propose: number;
+  estimation?: number | null;
+  nb_offres_suppose?: number | null;
+  acheteur?: string | null;
+  procedure?: "AOO" | "AOOS" | "AOOI";
+  medical?: boolean;
+  nb_lots?: number;
+  groupement?: boolean;
+  entreprise?: { ao_participes: number; ao_gagnes: number };
+}
+
+export interface PredictionResponse {
+  probabilite_gagne: number;
+  probabilite_admis: number;
+  probabilite_gagne_si_admis: number;
+  taux_moyen_gagne: number;
+  confiance: "faible" | "moyenne";
+  methode: string;
+  ecart_estimation_pct: number | null;
+  prix_gagnant_estime: {
+    prix_median: number;
+    fourchette: [number, number];
+    ecart_median_pct: number;
+    lots_observes: number;
+    selection: string;
+  } | null;
+  explication: Array<{ facteur: string; effet_points: number }>;
+  scenarios: Array<{ nb_offres: number; probabilite_gagne_si_admis: number; probabilite_gagne: number }>;
+  limites: string[];
+  ao_apprentissage: number;
+  acheteur: { trouve: boolean; nom: string | null; nb_appels_offres: number; noms_proches: string[] } | null;
+}
+
+export interface CompetitorItem {
+  entreprise: string;
+  nom_sur_un_pv: string;
+  appels_offres: number;
+  lots_deposes: number;
+  lots_gagnes: number;
+}
+
+export interface BuyerStatsResponse {
+  acheteur: string;
+  nb_appels_offres: number;
+  nb_lots: number;
+  periode: { debut: string | null; fin: string | null };
+  nb_moyen_deposants: number | null;
+  infructueux: { lots: number; taux: number; ic95: [number, number] };
+  concurrence: { lots_avec_au_moins_2_offres: number; lots_gagnes_par_le_moins_cher: number | null };
+  ecart_prix_gagnant_estimation_pct: { lots: number; mediane: number | null };
+  delai_jugement_jours: { appels_offres: number; median: number | null; moyen: number | null };
+  offres_ecartees: { offres_jugees: number; ecartees_admin_ou_technique: number; taux: number | null };
+  concurrents_recurrents: CompetitorItem[];
+  criteres_attribution: string[];
+  limites: string[];
+}
+
+export interface CompetitorsResponse {
+  categorie: string | null;
+  appels_offres: number;
+  concurrents: CompetitorItem[];
+  limites: string[];
+}

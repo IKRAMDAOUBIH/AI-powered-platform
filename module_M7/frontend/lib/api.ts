@@ -1,10 +1,14 @@
 import { API_BASE_PATH, AUTH_BASE_PATH } from "./config";
 import type {
+  BuyerStatsResponse,
+  ChiffrageAnalyseResponse,
   Company,
   CompanyDocType,
   CompanyDocument,
   CompanyPayload,
   CompanyQuery,
+  CompetitorsResponse,
+  ComplianceCheckResponse,
   DCEAnalysisSnapshot,
   DashboardStats,
   DbCheckResponse,
@@ -14,6 +18,8 @@ import type {
   LoginPayload,
   Page,
   PasswordChangePayload,
+  PredictionRequest,
+  PredictionResponse,
   ProposalDetail,
   ProposalSection,
   ProposalSectionKey,
@@ -348,4 +354,64 @@ export const api = {
   },
   restoreProposalVersion: (proposalId: number, versionNumber: number) =>
     request<ProposalDetail>(`/proposals/${proposalId}/versions/${versionNumber}/restore`, { method: "POST" }),
+
+  /* Module D : Chiffrage et Devis */
+  chiffrageImportAndAnalyze: (
+    file: File,
+    params?: { remise_globale_pct?: number; tva_taux_defaut?: number; estimation_acheteur_ht?: number },
+  ) => {
+    const form = new FormData();
+    form.append("fichier", file);
+    return request<ChiffrageAnalyseResponse>(`/chiffrage/importer-et-analyser${qs(params)}`, {
+      method: "POST",
+      body: form,
+    });
+  },
+  chiffrageFromTender: (
+    tenderId: number,
+    params?: { remise_globale_pct?: number; tva_taux_defaut?: number },
+  ) => request<ChiffrageAnalyseResponse>(`/chiffrage/from-tender/${tenderId}${qs(params)}`, { method: "POST" }),
+
+  /* Module E : Conformité anti-rejet */
+  complianceUpload: (dceJsonFile: File, justificatifs: File[], aujourdHui?: string) => {
+    const form = new FormData();
+    form.append("dce_json", dceJsonFile);
+    for (const f of justificatifs) form.append("justificatifs", f);
+    return request<ComplianceCheckResponse>(`/compliance/upload${qs({ aujourd_hui: aujourdHui })}`, {
+      method: "POST",
+      body: form,
+    });
+  },
+  complianceFromTender: (tenderId: number, justificatifs: File[], aujourdHui?: string) => {
+    const form = new FormData();
+    for (const f of justificatifs) form.append("justificatifs", f);
+    return request<ComplianceCheckResponse>(`/compliance/from-tender/${tenderId}${qs({ aujourd_hui: aujourdHui })}`, {
+      method: "POST",
+      body: form,
+    });
+  },
+  complianceDownloadDocx: async (rid: string): Promise<Blob> => {
+    const response = await send(`/compliance/${rid}/rapport.docx`, {});
+    if (!response.ok) {
+      if (response.status === 401 && typeof window !== "undefined") window.dispatchEvent(new Event(UNAUTHORIZED_EVENT));
+      throw toApiError(response.status, await response.json().catch(() => null));
+    }
+    return response.blob();
+  },
+  complianceDownloadPdf: async (rid: string): Promise<Blob> => {
+    const response = await send(`/compliance/${rid}/rapport.pdf`, {});
+    if (!response.ok) {
+      if (response.status === 401 && typeof window !== "undefined") window.dispatchEvent(new Event(UNAUTHORIZED_EVENT));
+      throw toApiError(response.status, await response.json().catch(() => null));
+    }
+    return response.blob();
+  },
+
+  /* Module F : Intelligence stratégique & Prédiction */
+  predictionPredict: (payload: PredictionRequest) =>
+    request<PredictionResponse>("/prediction/predict", { method: "POST", body: payload }),
+  predictionBuyerStats: (buyerName: string) =>
+    request<BuyerStatsResponse>(`/prediction/buyers/${encodeURIComponent(buyerName)}/stats`),
+  predictionCompetitors: (categorie?: "fournitures" | "services" | "travaux") =>
+    request<CompetitorsResponse>(`/prediction/concurrents${qs({ categorie })}`),
 };
