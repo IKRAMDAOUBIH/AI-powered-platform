@@ -1,0 +1,39 @@
+{
+  "version": "2026-12-06",
+  "seuil_rapprochement": 85,
+  "validites_jours": {
+    "attestation_fiscale": {
+      "jours": 365,
+      "a_valider": false,
+      "source": "DCE : « délivrée depuis moins d'un an »"
+    },
+    "attestation_cnss": {
+      "jours": 365,
+      "a_valider": false,
+      "source": "DCE : « délivrée depuis moins d'un an »"
+    },
+    "registre_commerce": {
+      "jours": null,
+      "a_valider": true,
+      "source": "à confirmer avec le décret 2-22-431 / le DCE"
+    },
+    "certificat_qualification": {
+      "jours": null,
+      "a_valider": true,
+      "source": "valable jusqu'à la date d'expiration inscrite"
+    }
+  },
+  "delais_obtention_jours": {
+    "attestation_fiscale": 7,
+    "attestation_cnss": 7,
+    "registre_commerce": 3,
+    "caution_provisoire": 5,
+    "certificat_qualification": 15,
+    "attestations_reference": 10,
+    "agrements_autorisations": 10,
+    "attestation_visite": 5,
+    "defaut": 3
+  },
+  "marge_depot_jours": 2,
+  "_note_delais": "Délais d'obtention indicatifs, à confirmer avec l'entreprise (administration, banque)."
+}

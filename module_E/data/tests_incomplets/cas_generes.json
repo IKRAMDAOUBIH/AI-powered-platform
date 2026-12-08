@@ -1,0 +1,3751 @@
+{
+ "resultat": {
+  "dossiers": 30,
+  "graine": 42,
+  "defauts_injectes": 134,
+  "detectes": 134,
+  "faux_positifs": 0,
+  "manques": 0,
+  "rappel": 1.0,
+  "precision": 1.0
+ },
+ "cas": [
+  {
+   "cas": 0,
+   "defauts_reels": [
+    "agrements_autorisations",
+    "attestation_cnss",
+    "attestation_fiscale",
+    "caution_provisoire",
+    "convention_groupement"
+   ],
+   "defauts_detectes": [
+    "agrements_autorisations",
+    "attestation_cnss",
+    "attestation_fiscale",
+    "caution_provisoire",
+    "convention_groupement"
+   ],
+   "justificatifs": [
+    {
+     "id_referentiel": "acte_engagement",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_cnss",
+     "fichier": null,
+     "date_emission": "2025-04-16",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_visite",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestations_reference",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "bpu_detail_estimatif",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "cps_signe",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "declaration_honneur",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "note_moyens",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "organigramme",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "planning_methodologie",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "pouvoirs",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "rc_signe",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "references_travaux",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "registre_commerce",
+     "fichier": null,
+     "date_emission": "2026-09-03",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "solution_technique",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    }
+   ]
+  },
+  {
+   "cas": 1,
+   "defauts_reels": [
+    "attestation_cnss",
+    "caution_provisoire",
+    "registre_commerce"
+   ],
+   "defauts_detectes": [
+    "attestation_cnss",
+    "caution_provisoire",
+    "registre_commerce"
+   ],
+   "justificatifs": [
+    {
+     "id_referentiel": "acte_engagement",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "agrements_autorisations",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_fiscale",
+     "fichier": null,
+     "date_emission": "2026-09-04",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_visite",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestations_reference",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "bpu_detail_estimatif",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "caution_provisoire",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": 217800.0,
+     "texte": null
+    },
+    {
+     "id_referentiel": "convention_groupement",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "cps_signe",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "declaration_honneur",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "note_moyens",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "organigramme",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "planning_methodologie",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "pouvoirs",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "rc_signe",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "references_travaux",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "solution_technique",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    }
+   ]
+  },
+  {
+   "cas": 2,
+   "defauts_reels": [
+    "agrements_autorisations",
+    "attestation_cnss",
+    "cps_signe",
+    "note_moyens",
+    "solution_technique"
+   ],
+   "defauts_detectes": [
+    "agrements_autorisations",
+    "attestation_cnss",
+    "cps_signe",
+    "note_moyens",
+    "solution_technique"
+   ],
+   "justificatifs": [
+    {
+     "id_referentiel": "acte_engagement",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_cnss",
+     "fichier": null,
+     "date_emission": "2025-08-11",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_fiscale",
+     "fichier": null,
+     "date_emission": "2026-07-30",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_visite",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestations_reference",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "bpu_detail_estimatif",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "caution_provisoire",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": 227800.0,
+     "texte": null
+    },
+    {
+     "id_referentiel": "convention_groupement",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "declaration_honneur",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "organigramme",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "planning_methodologie",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "pouvoirs",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "rc_signe",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "references_travaux",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "registre_commerce",
+     "fichier": null,
+     "date_emission": "2026-09-02",
+     "montant_mad": null,
+     "texte": null
+    }
+   ]
+  },
+  {
+   "cas": 3,
+   "defauts_reels": [
+    "attestation_cnss",
+    "caution_provisoire",
+    "convention_groupement",
+    "references_travaux",
+    "solution_technique"
+   ],
+   "defauts_detectes": [
+    "attestation_cnss",
+    "caution_provisoire",
+    "convention_groupement",
+    "references_travaux",
+    "solution_technique"
+   ],
+   "justificatifs": [
+    {
+     "id_referentiel": "acte_engagement",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "agrements_autorisations",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_cnss",
+     "fichier": null,
+     "date_emission": "2025-05-29",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_fiscale",
+     "fichier": null,
+     "date_emission": "2025-11-20",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_visite",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestations_reference",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "bpu_detail_estimatif",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "cps_signe",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "declaration_honneur",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "note_moyens",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "organigramme",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "planning_methodologie",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "pouvoirs",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "rc_signe",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "registre_commerce",
+     "fichier": null,
+     "date_emission": "2026-09-03",
+     "montant_mad": null,
+     "texte": null
+    }
+   ]
+  },
+  {
+   "cas": 4,
+   "defauts_reels": [
+    "acte_engagement",
+    "caution_provisoire",
+    "planning_methodologie"
+   ],
+   "defauts_detectes": [
+    "acte_engagement",
+    "caution_provisoire",
+    "planning_methodologie"
+   ],
+   "justificatifs": [
+    {
+     "id_referentiel": "agrements_autorisations",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_cnss",
+     "fichier": null,
+     "date_emission": "2026-09-19",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_fiscale",
+     "fichier": null,
+     "date_emission": "2026-02-24",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_visite",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestations_reference",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "bpu_detail_estimatif",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "convention_groupement",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "cps_signe",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "declaration_honneur",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "note_moyens",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "organigramme",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "pouvoirs",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "rc_signe",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "references_travaux",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "registre_commerce",
+     "fichier": null,
+     "date_emission": "2026-10-05",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "solution_technique",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    }
+   ]
+  },
+  {
+   "cas": 5,
+   "defauts_reels": [
+    "attestation_cnss",
+    "attestations_reference",
+    "cps_signe",
+    "note_moyens",
+    "references_travaux",
+    "solution_technique"
+   ],
+   "defauts_detectes": [
+    "attestation_cnss",
+    "attestations_reference",
+    "cps_signe",
+    "note_moyens",
+    "references_travaux",
+    "solution_technique"
+   ],
+   "justificatifs": [
+    {
+     "id_referentiel": "acte_engagement",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "agrements_autorisations",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_fiscale",
+     "fichier": null,
+     "date_emission": "2026-02-04",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_visite",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "bpu_detail_estimatif",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "caution_provisoire",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": 227800.0,
+     "texte": null
+    },
+    {
+     "id_referentiel": "convention_groupement",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "declaration_honneur",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "organigramme",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "planning_methodologie",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "pouvoirs",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "rc_signe",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "registre_commerce",
+     "fichier": null,
+     "date_emission": "2026-10-16",
+     "montant_mad": null,
+     "texte": null
+    }
+   ]
+  },
+  {
+   "cas": 6,
+   "defauts_reels": [
+    "agrements_autorisations",
+    "rc_signe"
+   ],
+   "defauts_detectes": [
+    "agrements_autorisations",
+    "rc_signe"
+   ],
+   "justificatifs": [
+    {
+     "id_referentiel": "acte_engagement",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_cnss",
+     "fichier": null,
+     "date_emission": "2026-08-17",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_fiscale",
+     "fichier": null,
+     "date_emission": "2026-07-29",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_visite",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestations_reference",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "bpu_detail_estimatif",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "caution_provisoire",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": 227800.0,
+     "texte": null
+    },
+    {
+     "id_referentiel": "convention_groupement",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "cps_signe",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "declaration_honneur",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "note_moyens",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "organigramme",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "planning_methodologie",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "pouvoirs",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "references_travaux",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "registre_commerce",
+     "fichier": null,
+     "date_emission": "2026-09-14",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "solution_technique",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    }
+   ]
+  },
+  {
+   "cas": 7,
+   "defauts_reels": [
+    "agrements_autorisations",
+    "attestation_cnss",
+    "planning_methodologie"
+   ],
+   "defauts_detectes": [
+    "agrements_autorisations",
+    "attestation_cnss",
+    "planning_methodologie"
+   ],
+   "justificatifs": [
+    {
+     "id_referentiel": "acte_engagement",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_cnss",
+     "fichier": null,
+     "date_emission": "2025-10-04",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_fiscale",
+     "fichier": null,
+     "date_emission": "2026-09-15",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_visite",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestations_reference",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "bpu_detail_estimatif",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "caution_provisoire",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": 227800.0,
+     "texte": null
+    },
+    {
+     "id_referentiel": "convention_groupement",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "cps_signe",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "declaration_honneur",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "note_moyens",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "organigramme",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "pouvoirs",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "rc_signe",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "references_travaux",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "registre_commerce",
+     "fichier": null,
+     "date_emission": "2026-10-18",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "solution_technique",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    }
+   ]
+  },
+  {
+   "cas": 8,
+   "defauts_reels": [
+    "agrements_autorisations",
+    "attestation_fiscale",
+    "attestation_visite",
+    "attestations_reference",
+    "caution_provisoire",
+    "convention_groupement",
+    "note_moyens",
+    "organigramme",
+    "solution_technique"
+   ],
+   "defauts_detectes": [
+    "agrements_autorisations",
+    "attestation_fiscale",
+    "attestation_visite",
+    "attestations_reference",
+    "caution_provisoire",
+    "convention_groupement",
+    "note_moyens",
+    "organigramme",
+    "solution_technique"
+   ],
+   "justificatifs": [
+    {
+     "id_referentiel": "acte_engagement",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_cnss",
+     "fichier": null,
+     "date_emission": "2026-08-27",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_fiscale",
+     "fichier": null,
+     "date_emission": "2025-06-29",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "bpu_detail_estimatif",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "caution_provisoire",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": 177800.0,
+     "texte": null
+    },
+    {
+     "id_referentiel": "cps_signe",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "declaration_honneur",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "planning_methodologie",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "pouvoirs",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "rc_signe",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "references_travaux",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "registre_commerce",
+     "fichier": null,
+     "date_emission": "2026-08-25",
+     "montant_mad": null,
+     "texte": null
+    }
+   ]
+  },
+  {
+   "cas": 9,
+   "defauts_reels": [
+    "bpu_detail_estimatif",
+    "caution_provisoire",
+    "declaration_honneur",
+    "pouvoirs",
+    "references_travaux",
+    "registre_commerce"
+   ],
+   "defauts_detectes": [
+    "bpu_detail_estimatif",
+    "caution_provisoire",
+    "declaration_honneur",
+    "pouvoirs",
+    "references_travaux",
+    "registre_commerce"
+   ],
+   "justificatifs": [
+    {
+     "id_referentiel": "acte_engagement",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "agrements_autorisations",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_cnss",
+     "fichier": null,
+     "date_emission": "2026-03-03",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_fiscale",
+     "fichier": null,
+     "date_emission": "2026-01-10",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_visite",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestations_reference",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "caution_provisoire",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": 177800.0,
+     "texte": null
+    },
+    {
+     "id_referentiel": "convention_groupement",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "cps_signe",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "note_moyens",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "organigramme",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "planning_methodologie",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "rc_signe",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "solution_technique",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    }
+   ]
+  },
+  {
+   "cas": 10,
+   "defauts_reels": [
+    "attestation_cnss",
+    "attestation_fiscale",
+    "attestation_visite",
+    "attestations_reference",
+    "organigramme",
+    "registre_commerce"
+   ],
+   "defauts_detectes": [
+    "attestation_cnss",
+    "attestation_fiscale",
+    "attestation_visite",
+    "attestations_reference",
+    "organigramme",
+    "registre_commerce"
+   ],
+   "justificatifs": [
+    {
+     "id_referentiel": "acte_engagement",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "agrements_autorisations",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_fiscale",
+     "fichier": null,
+     "date_emission": "2025-05-22",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "bpu_detail_estimatif",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "caution_provisoire",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": 227800.0,
+     "texte": null
+    },
+    {
+     "id_referentiel": "convention_groupement",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "cps_signe",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "declaration_honneur",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "note_moyens",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "planning_methodologie",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "pouvoirs",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "rc_signe",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "references_travaux",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "solution_technique",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    }
+   ]
+  },
+  {
+   "cas": 11,
+   "defauts_reels": [
+    "agrements_autorisations",
+    "attestations_reference",
+    "declaration_honneur",
+    "rc_signe",
+    "references_travaux",
+    "registre_commerce"
+   ],
+   "defauts_detectes": [
+    "agrements_autorisations",
+    "attestations_reference",
+    "declaration_honneur",
+    "rc_signe",
+    "references_travaux",
+    "registre_commerce"
+   ],
+   "justificatifs": [
+    {
+     "id_referentiel": "acte_engagement",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_cnss",
+     "fichier": null,
+     "date_emission": "2026-08-15",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_fiscale",
+     "fichier": null,
+     "date_emission": "2026-06-18",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_visite",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "bpu_detail_estimatif",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "caution_provisoire",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": 227800.0,
+     "texte": null
+    },
+    {
+     "id_referentiel": "convention_groupement",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "cps_signe",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "note_moyens",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "organigramme",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "planning_methodologie",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "pouvoirs",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "solution_technique",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    }
+   ]
+  },
+  {
+   "cas": 12,
+   "defauts_reels": [
+    "attestation_cnss",
+    "bpu_detail_estimatif",
+    "caution_provisoire",
+    "cps_signe",
+    "note_moyens",
+    "rc_signe"
+   ],
+   "defauts_detectes": [
+    "attestation_cnss",
+    "bpu_detail_estimatif",
+    "caution_provisoire",
+    "cps_signe",
+    "note_moyens",
+    "rc_signe"
+   ],
+   "justificatifs": [
+    {
+     "id_referentiel": "acte_engagement",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "agrements_autorisations",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_cnss",
+     "fichier": null,
+     "date_emission": "2025-05-12",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_fiscale",
+     "fichier": null,
+     "date_emission": "2026-06-15",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_visite",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestations_reference",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "caution_provisoire",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": 226800.0,
+     "texte": null
+    },
+    {
+     "id_referentiel": "convention_groupement",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "declaration_honneur",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "organigramme",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "planning_methodologie",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "pouvoirs",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "references_travaux",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "registre_commerce",
+     "fichier": null,
+     "date_emission": "2026-10-12",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "solution_technique",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    }
+   ]
+  },
+  {
+   "cas": 13,
+   "defauts_reels": [
+    "attestation_cnss",
+    "attestation_fiscale",
+    "declaration_honneur",
+    "rc_signe"
+   ],
+   "defauts_detectes": [
+    "attestation_cnss",
+    "attestation_fiscale",
+    "declaration_honneur",
+    "rc_signe"
+   ],
+   "justificatifs": [
+    {
+     "id_referentiel": "acte_engagement",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "agrements_autorisations",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_visite",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestations_reference",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "bpu_detail_estimatif",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "caution_provisoire",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": 227800.0,
+     "texte": null
+    },
+    {
+     "id_referentiel": "convention_groupement",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "cps_signe",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "note_moyens",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "organigramme",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "planning_methodologie",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "pouvoirs",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "references_travaux",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "registre_commerce",
+     "fichier": null,
+     "date_emission": "2026-08-31",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "solution_technique",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    }
+   ]
+  },
+  {
+   "cas": 14,
+   "defauts_reels": [
+    "agrements_autorisations",
+    "bpu_detail_estimatif",
+    "pouvoirs",
+    "rc_signe"
+   ],
+   "defauts_detectes": [
+    "agrements_autorisations",
+    "bpu_detail_estimatif",
+    "pouvoirs",
+    "rc_signe"
+   ],
+   "justificatifs": [
+    {
+     "id_referentiel": "acte_engagement",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_cnss",
+     "fichier": null,
+     "date_emission": "2026-03-25",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_fiscale",
+     "fichier": null,
+     "date_emission": "2026-06-16",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_visite",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestations_reference",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "caution_provisoire",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": 227800.0,
+     "texte": null
+    },
+    {
+     "id_referentiel": "convention_groupement",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "cps_signe",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "declaration_honneur",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "note_moyens",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "organigramme",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "planning_methodologie",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "references_travaux",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "registre_commerce",
+     "fichier": null,
+     "date_emission": "2026-09-02",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "solution_technique",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    }
+   ]
+  },
+  {
+   "cas": 15,
+   "defauts_reels": [
+    "attestation_fiscale",
+    "attestations_reference",
+    "caution_provisoire",
+    "organigramme",
+    "pouvoirs",
+    "rc_signe"
+   ],
+   "defauts_detectes": [
+    "attestation_fiscale",
+    "attestations_reference",
+    "caution_provisoire",
+    "organigramme",
+    "pouvoirs",
+    "rc_signe"
+   ],
+   "justificatifs": [
+    {
+     "id_referentiel": "acte_engagement",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "agrements_autorisations",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_cnss",
+     "fichier": null,
+     "date_emission": "2026-10-07",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_visite",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "bpu_detail_estimatif",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "caution_provisoire",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": 217800.0,
+     "texte": null
+    },
+    {
+     "id_referentiel": "convention_groupement",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "cps_signe",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "declaration_honneur",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "note_moyens",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "planning_methodologie",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "references_travaux",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "registre_commerce",
+     "fichier": null,
+     "date_emission": "2026-08-31",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "solution_technique",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    }
+   ]
+  },
+  {
+   "cas": 16,
+   "defauts_reels": [
+    "note_moyens"
+   ],
+   "defauts_detectes": [
+    "note_moyens"
+   ],
+   "justificatifs": [
+    {
+     "id_referentiel": "acte_engagement",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "agrements_autorisations",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_cnss",
+     "fichier": null,
+     "date_emission": "2026-09-16",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_fiscale",
+     "fichier": null,
+     "date_emission": "2025-12-06",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_visite",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestations_reference",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "bpu_detail_estimatif",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "caution_provisoire",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": 227800.0,
+     "texte": null
+    },
+    {
+     "id_referentiel": "convention_groupement",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "cps_signe",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "declaration_honneur",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "organigramme",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "planning_methodologie",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "pouvoirs",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "rc_signe",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "references_travaux",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "registre_commerce",
+     "fichier": null,
+     "date_emission": "2026-09-16",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "solution_technique",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    }
+   ]
+  },
+  {
+   "cas": 17,
+   "defauts_reels": [
+    "note_moyens",
+    "references_travaux",
+    "registre_commerce"
+   ],
+   "defauts_detectes": [
+    "note_moyens",
+    "references_travaux",
+    "registre_commerce"
+   ],
+   "justificatifs": [
+    {
+     "id_referentiel": "acte_engagement",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "agrements_autorisations",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_cnss",
+     "fichier": null,
+     "date_emission": "2026-05-10",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_fiscale",
+     "fichier": null,
+     "date_emission": "2026-07-04",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_visite",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestations_reference",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "bpu_detail_estimatif",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "caution_provisoire",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": 227800.0,
+     "texte": null
+    },
+    {
+     "id_referentiel": "convention_groupement",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "cps_signe",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "declaration_honneur",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "organigramme",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "planning_methodologie",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "pouvoirs",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "rc_signe",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "solution_technique",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    }
+   ]
+  },
+  {
+   "cas": 18,
+   "defauts_reels": [
+    "attestation_fiscale",
+    "caution_provisoire",
+    "rc_signe",
+    "references_travaux"
+   ],
+   "defauts_detectes": [
+    "attestation_fiscale",
+    "caution_provisoire",
+    "rc_signe",
+    "references_travaux"
+   ],
+   "justificatifs": [
+    {
+     "id_referentiel": "acte_engagement",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "agrements_autorisations",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_cnss",
+     "fichier": null,
+     "date_emission": "2025-12-31",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_visite",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestations_reference",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "bpu_detail_estimatif",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "caution_provisoire",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": 226800.0,
+     "texte": null
+    },
+    {
+     "id_referentiel": "convention_groupement",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "cps_signe",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "declaration_honneur",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "note_moyens",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "organigramme",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "planning_methodologie",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "pouvoirs",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "registre_commerce",
+     "fichier": null,
+     "date_emission": "2026-09-18",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "solution_technique",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    }
+   ]
+  },
+  {
+   "cas": 19,
+   "defauts_reels": [
+    "caution_provisoire",
+    "registre_commerce",
+    "solution_technique"
+   ],
+   "defauts_detectes": [
+    "caution_provisoire",
+    "registre_commerce",
+    "solution_technique"
+   ],
+   "justificatifs": [
+    {
+     "id_referentiel": "acte_engagement",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "agrements_autorisations",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_cnss",
+     "fichier": null,
+     "date_emission": "2026-02-05",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_fiscale",
+     "fichier": null,
+     "date_emission": "2026-03-07",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_visite",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestations_reference",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "bpu_detail_estimatif",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "caution_provisoire",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": 177800.0,
+     "texte": null
+    },
+    {
+     "id_referentiel": "convention_groupement",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "cps_signe",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "declaration_honneur",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "note_moyens",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "organigramme",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "planning_methodologie",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "pouvoirs",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "rc_signe",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "references_travaux",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    }
+   ]
+  },
+  {
+   "cas": 20,
+   "defauts_reels": [
+    "agrements_autorisations",
+    "caution_provisoire",
+    "cps_signe"
+   ],
+   "defauts_detectes": [
+    "agrements_autorisations",
+    "caution_provisoire",
+    "cps_signe"
+   ],
+   "justificatifs": [
+    {
+     "id_referentiel": "acte_engagement",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_cnss",
+     "fichier": null,
+     "date_emission": "2026-05-05",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_fiscale",
+     "fichier": null,
+     "date_emission": "2026-07-08",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_visite",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestations_reference",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "bpu_detail_estimatif",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "caution_provisoire",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": 177800.0,
+     "texte": null
+    },
+    {
+     "id_referentiel": "convention_groupement",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "declaration_honneur",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "note_moyens",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "organigramme",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "planning_methodologie",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "pouvoirs",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "rc_signe",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "references_travaux",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "registre_commerce",
+     "fichier": null,
+     "date_emission": "2026-10-07",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "solution_technique",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    }
+   ]
+  },
+  {
+   "cas": 21,
+   "defauts_reels": [
+    "convention_groupement",
+    "note_moyens"
+   ],
+   "defauts_detectes": [
+    "convention_groupement",
+    "note_moyens"
+   ],
+   "justificatifs": [
+    {
+     "id_referentiel": "acte_engagement",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "agrements_autorisations",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_cnss",
+     "fichier": null,
+     "date_emission": "2026-03-28",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_fiscale",
+     "fichier": null,
+     "date_emission": "2026-08-17",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_visite",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestations_reference",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "bpu_detail_estimatif",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "caution_provisoire",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": 227800.0,
+     "texte": null
+    },
+    {
+     "id_referentiel": "cps_signe",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "declaration_honneur",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "organigramme",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "planning_methodologie",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "pouvoirs",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "rc_signe",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "references_travaux",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "registre_commerce",
+     "fichier": null,
+     "date_emission": "2026-08-29",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "solution_technique",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    }
+   ]
+  },
+  {
+   "cas": 22,
+   "defauts_reels": [
+    "attestation_cnss",
+    "attestation_fiscale",
+    "attestation_visite",
+    "attestations_reference",
+    "declaration_honneur"
+   ],
+   "defauts_detectes": [
+    "attestation_cnss",
+    "attestation_fiscale",
+    "attestation_visite",
+    "attestations_reference",
+    "declaration_honneur"
+   ],
+   "justificatifs": [
+    {
+     "id_referentiel": "acte_engagement",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "agrements_autorisations",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_cnss",
+     "fichier": null,
+     "date_emission": "2025-07-24",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_fiscale",
+     "fichier": null,
+     "date_emission": "2025-05-08",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "bpu_detail_estimatif",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "caution_provisoire",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": 227800.0,
+     "texte": null
+    },
+    {
+     "id_referentiel": "convention_groupement",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "cps_signe",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "note_moyens",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "organigramme",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "planning_methodologie",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "pouvoirs",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "rc_signe",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "references_travaux",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "registre_commerce",
+     "fichier": null,
+     "date_emission": "2026-09-02",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "solution_technique",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    }
+   ]
+  },
+  {
+   "cas": 23,
+   "defauts_reels": [
+    "agrements_autorisations",
+    "attestation_cnss",
+    "bpu_detail_estimatif",
+    "convention_groupement",
+    "organigramme"
+   ],
+   "defauts_detectes": [
+    "agrements_autorisations",
+    "attestation_cnss",
+    "bpu_detail_estimatif",
+    "convention_groupement",
+    "organigramme"
+   ],
+   "justificatifs": [
+    {
+     "id_referentiel": "acte_engagement",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_fiscale",
+     "fichier": null,
+     "date_emission": "2026-04-12",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_visite",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestations_reference",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "caution_provisoire",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": 227800.0,
+     "texte": null
+    },
+    {
+     "id_referentiel": "cps_signe",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "declaration_honneur",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "note_moyens",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "planning_methodologie",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "pouvoirs",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "rc_signe",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "references_travaux",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "registre_commerce",
+     "fichier": null,
+     "date_emission": "2026-09-19",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "solution_technique",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    }
+   ]
+  },
+  {
+   "cas": 24,
+   "defauts_reels": [
+    "acte_engagement",
+    "rc_signe"
+   ],
+   "defauts_detectes": [
+    "acte_engagement",
+    "rc_signe"
+   ],
+   "justificatifs": [
+    {
+     "id_referentiel": "agrements_autorisations",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_cnss",
+     "fichier": null,
+     "date_emission": "2026-04-19",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_fiscale",
+     "fichier": null,
+     "date_emission": "2026-08-04",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_visite",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestations_reference",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "bpu_detail_estimatif",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "caution_provisoire",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": 227800.0,
+     "texte": null
+    },
+    {
+     "id_referentiel": "convention_groupement",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "cps_signe",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "declaration_honneur",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "note_moyens",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "organigramme",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "planning_methodologie",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "pouvoirs",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "references_travaux",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "registre_commerce",
+     "fichier": null,
+     "date_emission": "2026-09-22",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "solution_technique",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    }
+   ]
+  },
+  {
+   "cas": 25,
+   "defauts_reels": [
+    "convention_groupement",
+    "references_travaux"
+   ],
+   "defauts_detectes": [
+    "convention_groupement",
+    "references_travaux"
+   ],
+   "justificatifs": [
+    {
+     "id_referentiel": "acte_engagement",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "agrements_autorisations",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_cnss",
+     "fichier": null,
+     "date_emission": "2026-02-14",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_fiscale",
+     "fichier": null,
+     "date_emission": "2026-04-30",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_visite",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestations_reference",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "bpu_detail_estimatif",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "caution_provisoire",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": 227800.0,
+     "texte": null
+    },
+    {
+     "id_referentiel": "cps_signe",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "declaration_honneur",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "note_moyens",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "organigramme",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "planning_methodologie",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "pouvoirs",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "rc_signe",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "registre_commerce",
+     "fichier": null,
+     "date_emission": "2026-09-26",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "solution_technique",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    }
+   ]
+  },
+  {
+   "cas": 26,
+   "defauts_reels": [
+    "caution_provisoire",
+    "convention_groupement",
+    "cps_signe",
+    "organigramme"
+   ],
+   "defauts_detectes": [
+    "caution_provisoire",
+    "convention_groupement",
+    "cps_signe",
+    "organigramme"
+   ],
+   "justificatifs": [
+    {
+     "id_referentiel": "acte_engagement",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "agrements_autorisations",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_cnss",
+     "fichier": null,
+     "date_emission": "2026-03-18",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_fiscale",
+     "fichier": null,
+     "date_emission": "2026-04-24",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_visite",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestations_reference",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "bpu_detail_estimatif",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "declaration_honneur",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "note_moyens",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "planning_methodologie",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "pouvoirs",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "rc_signe",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "references_travaux",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "registre_commerce",
+     "fichier": null,
+     "date_emission": "2026-10-03",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "solution_technique",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    }
+   ]
+  },
+  {
+   "cas": 27,
+   "defauts_reels": [
+    "attestation_fiscale",
+    "attestation_visite",
+    "attestations_reference",
+    "cps_signe",
+    "declaration_honneur",
+    "registre_commerce",
+    "solution_technique"
+   ],
+   "defauts_detectes": [
+    "attestation_fiscale",
+    "attestation_visite",
+    "attestations_reference",
+    "cps_signe",
+    "declaration_honneur",
+    "registre_commerce",
+    "solution_technique"
+   ],
+   "justificatifs": [
+    {
+     "id_referentiel": "acte_engagement",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "agrements_autorisations",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_cnss",
+     "fichier": null,
+     "date_emission": "2026-01-21",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "bpu_detail_estimatif",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "caution_provisoire",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": 227800.0,
+     "texte": null
+    },
+    {
+     "id_referentiel": "convention_groupement",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "note_moyens",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "organigramme",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "planning_methodologie",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "pouvoirs",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "rc_signe",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "references_travaux",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    }
+   ]
+  },
+  {
+   "cas": 28,
+   "defauts_reels": [
+    "attestation_cnss",
+    "attestation_fiscale",
+    "attestation_visite",
+    "caution_provisoire",
+    "pouvoirs",
+    "references_travaux"
+   ],
+   "defauts_detectes": [
+    "attestation_cnss",
+    "attestation_fiscale",
+    "attestation_visite",
+    "caution_provisoire",
+    "pouvoirs",
+    "references_travaux"
+   ],
+   "justificatifs": [
+    {
+     "id_referentiel": "acte_engagement",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "agrements_autorisations",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_cnss",
+     "fichier": null,
+     "date_emission": "2025-05-30",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestation_fiscale",
+     "fichier": null,
+     "date_emission": "2025-08-19",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestations_reference",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "bpu_detail_estimatif",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "caution_provisoire",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": 177800.0,
+     "texte": null
+    },
+    {
+     "id_referentiel": "convention_groupement",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "cps_signe",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "declaration_honneur",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "note_moyens",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "organigramme",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "planning_methodologie",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "rc_signe",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "registre_commerce",
+     "fichier": null,
+     "date_emission": "2026-09-11",
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "solution_technique",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    }
+   ]
+  },
+  {
+   "cas": 29,
+   "defauts_reels": [
+    "agrements_autorisations",
+    "attestation_cnss",
+    "attestation_fiscale",
+    "attestation_visite",
+    "caution_provisoire",
+    "declaration_honneur",
+    "references_travaux",
+    "registre_commerce"
+   ],
+   "defauts_detectes": [
+    "agrements_autorisations",
+    "attestation_cnss",
+    "attestation_fiscale",
+    "attestation_visite",
+    "caution_provisoire",
+    "declaration_honneur",
+    "references_travaux",
+    "registre_commerce"
+   ],
+   "justificatifs": [
+    {
+     "id_referentiel": "acte_engagement",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "attestations_reference",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "bpu_detail_estimatif",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "caution_provisoire",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": 177800.0,
+     "texte": null
+    },
+    {
+     "id_referentiel": "convention_groupement",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "cps_signe",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "note_moyens",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "organigramme",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "planning_methodologie",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "pouvoirs",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "rc_signe",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    },
+    {
+     "id_referentiel": "solution_technique",
+     "fichier": null,
+     "date_emission": null,
+     "montant_mad": null,
+     "texte": null
+    }
+   ]
+  }
+ ]
+}

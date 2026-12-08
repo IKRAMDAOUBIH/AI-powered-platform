@@ -1,0 +1,200 @@
+{
+  "version": "2026-12-06",
+  "pieces": [
+    {
+      "id": "pouvoirs",
+      "libelle": "Pièces justifiant les pouvoirs du signataire",
+      "dossier": "administratif",
+      "synonymes": [
+        "justifiant les pouvoirs",
+        "pouvoirs conferes"
+      ],
+      "date_requise": false
+    },
+    {
+      "id": "declaration_honneur",
+      "libelle": "Déclaration sur l'honneur (modèle fixé par arrêté)",
+      "dossier": "administratif",
+      "synonymes": [
+        "declaration sur l honneur"
+      ],
+      "date_requise": false
+    },
+    {
+      "id": "caution_provisoire",
+      "libelle": "Récépissé du cautionnement provisoire ou attestation de caution personnelle et solidaire",
+      "dossier": "administratif",
+      "synonymes": [
+        "cautionnement provisoire",
+        "caution provisoire",
+        "caution personnelle et solidaire"
+      ],
+      "date_requise": false
+    },
+    {
+      "id": "convention_groupement",
+      "libelle": "Convention constitutive du groupement",
+      "dossier": "administratif",
+      "synonymes": [
+        "convention constitutive du groupement"
+      ],
+      "date_requise": false
+    },
+    {
+      "id": "attestation_fiscale",
+      "libelle": "Attestation fiscale (percepteur)",
+      "dossier": "administratif",
+      "synonymes": [
+        "attestation fiscale",
+        "situation fiscale",
+        "percepteur"
+      ],
+      "date_requise": true
+    },
+    {
+      "id": "attestation_cnss",
+      "libelle": "Attestation CNSS",
+      "dossier": "administratif",
+      "synonymes": [
+        "cnss",
+        "caisse nationale de securite sociale"
+      ],
+      "date_requise": true
+    },
+    {
+      "id": "registre_commerce",
+      "libelle": "Certificat d'immatriculation au registre de commerce",
+      "dossier": "administratif",
+      "synonymes": [
+        "registre de commerce",
+        "registre du commerce"
+      ],
+      "date_requise": true
+    },
+    {
+      "id": "agrements_autorisations",
+      "libelle": "Attestations ou autorisations requises pour l'exécution des prestations",
+      "dossier": "administratif",
+      "synonymes": [
+        "attestations ou autorisations requises",
+        "agrement"
+      ],
+      "date_requise": false
+    },
+    {
+      "id": "certificat_qualification",
+      "libelle": "Certificat de qualification et de classification",
+      "dossier": "technique",
+      "synonymes": [
+        "certificat de qualification",
+        "qualification et classification"
+      ],
+      "date_requise": true
+    },
+    {
+      "id": "note_moyens",
+      "libelle": "Note des moyens humains et techniques",
+      "dossier": "technique",
+      "synonymes": [
+        "moyens humains et technique"
+      ],
+      "date_requise": false
+    },
+    {
+      "id": "attestations_reference",
+      "libelle": "Attestations de référence",
+      "dossier": "technique",
+      "synonymes": [
+        "attestations de reference"
+      ],
+      "date_requise": false
+    },
+    {
+      "id": "cps_signe",
+      "libelle": "CPS signé, cacheté, « lu et accepté »",
+      "dossier": "technique",
+      "synonymes": [
+        "cps signe",
+        "cahier des prescriptions speciales"
+      ],
+      "date_requise": false
+    },
+    {
+      "id": "rc_signe",
+      "libelle": "Règlement de consultation signé",
+      "dossier": "technique",
+      "synonymes": [
+        "reglement de consultation signe"
+      ],
+      "date_requise": false
+    },
+    {
+      "id": "attestation_visite",
+      "libelle": "Attestation de visite des lieux",
+      "dossier": "technique",
+      "synonymes": [
+        "attestation de visite des lieux",
+        "visite des lieux"
+      ],
+      "date_requise": false
+    },
+    {
+      "id": "acte_engagement",
+      "libelle": "Acte d'engagement",
+      "dossier": "offre_financiere",
+      "synonymes": [
+        "acte d engagement"
+      ],
+      "date_requise": false
+    },
+    {
+      "id": "bpu_detail_estimatif",
+      "libelle": "Bordereau des prix – détail estimatif",
+      "dossier": "offre_financiere",
+      "synonymes": [
+        "bordereau des prix",
+        "detail estimatif"
+      ],
+      "date_requise": false
+    },
+    {
+      "id": "references_travaux",
+      "libelle": "Liste des références de travaux similaires",
+      "dossier": "offre_technique",
+      "synonymes": [
+        "references des travaux similaires",
+        "liste des references"
+      ],
+      "date_requise": false
+    },
+    {
+      "id": "organigramme",
+      "libelle": "Organigramme du personnel affecté",
+      "dossier": "offre_technique",
+      "synonymes": [
+        "organigramme du personnel",
+        "organigramme"
+      ],
+      "date_requise": false
+    },
+    {
+      "id": "solution_technique",
+      "libelle": "Solution technique proposée",
+      "dossier": "offre_technique",
+      "synonymes": [
+        "solution technique proposee"
+      ],
+      "date_requise": false
+    },
+    {
+      "id": "planning_methodologie",
+      "libelle": "Planning et méthodologie des travaux",
+      "dossier": "offre_technique",
+      "synonymes": [
+        "planning et methodologie",
+        "methodologie des travaux"
+      ],
+      "date_requise": false
+    }
+  ]
+}
