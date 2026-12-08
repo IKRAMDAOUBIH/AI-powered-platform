@@ -1,0 +1,9 @@
+﻿nom_normalise;nom_canonique;valide;justification
+LABORATOIRES PFIZER;PFIZER;oui;même laboratoire, préfixe seul différent
+LABORATOIRES AFRIC PHAR;AFRIC PHAR;oui;même laboratoire, préfixe seul différent
+DE PROMOTION PHARMACEUTIQU;PROMOPHARM;non;nom tronqué dans le PV 01/2026/SAPP/GSTSM, probablement Promopharm, à confirmer sur le PDF
+LABORATOIRE PHARMACEUTIQUE NOV;NOVOPHARMA;non;nom tronqué dans le PV 01/2026/SAPP/GSTSM, hypothèse à confirmer sur le PDF
+ATLAS FS;ATLASFS;oui;même nom écrit avec ou sans espace
+NOURTEC;NOURTEC TRAVAUX;oui;même commune (Aguinane) et même jour, nom abrégé dans un des deux PV
+AMIHAS DES TRAVAUX ET DE CONSTRUCTION;AHIMAS DES TRAVAUX DE CONSTRUCTION;oui;faute de frappe probable dans un PV
+TAZARINE SERVICES ET NEGOCSTE;TAZARINE SERVICE ET NEGOCE;oui;faute de frappe probable dans un PV

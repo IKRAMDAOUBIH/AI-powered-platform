@@ -1,0 +1,2362 @@
+# Lot 2 : 50 PV de travaux et 50 PV de services, pages 120 entières du portail (mêmes règles que saisie_pv.txt).
+# prix_reference et estimation peuvent être donnés par lot : "1:7876468.00 ; 2:7182817.60".
+# F = écarté après l'ouverture des prix, quand le PV ne donne pas d'autre motif.
+
+@ TRAV_00_14-2026-1909
+reference = 14/2026/1909
+acheteur = Direction Provinciale de l'Agriculture de Tétouan
+objet = Travaux d'aménagement de point d'eau Douar Akharfan, commune Beni Laite, province de Tétouan
+procedure = AOO
+categorie = travaux
+lieu = Tétouan
+publication = 2026-02-19
+ouverture = 2026-03-17
+achevement = 2026-04-03
+base = TTC
+critere = offre la plus avantageuse
+1 | SOCIETE 5-5 DES TRAVAUX | N | 349550.40 | =
+1 | BUILDUNITY ENTERPRISES | N | 351046.80 | =
+1 | STE VAN BUSINESS | N | 353851.20 | =
+1 | NORTHERN OF PUBLIC WORKS AND AGRICULTURE | N | 419650.80 | =
+1 | BOVEN FH | N | 352103.58 | =
+1 | STE SCOMAR SARL | N | 349984.20 | =
+1 | STE CIEL SAGHRA | R | 351454.20 | =
+1 | ENTREPRISE SALMI OMAR | N | 350272.80 | =
+1 | GUENICH GROUP SARL AU | N | 325359.60 | =
+1 | ZF PRO | N | 341423.40 | =
+1 | STE TARCI SARL AU | N | 357832.80 | =
+1 | STE TOULISRBI TRAV | N | 1005465.60 | 350931.60
+1 | STE ATLAS TINIFIFT SARL AU | F | 351636.00 | | | | | écarté à huis clos, motif non publié
+1 | STE AIT ZAHRA | N | 349796.40 | =
+1 | XDRIVE TRAVAUX | N | 355629.00 | =
+1 | GENERALE D'INSTALLATION ET TRAVAUX DIVERS SARL | N | 349564.80 | =
+1 | BETA TRAVAUX DIVERS B.T.D | N | 351381.00 | =
+1 | STE SODAYA BTP SARL | N | 355695.60 | =
+
+@ TRAV_01_01-CTM-2026
+reference = 01/CTM/2026
+acheteur = Commune M'Zilate
+objet = Construction de la route reliant la route P2221 au douar Lakhribate et de la route reliant la P2221 au douar Douirkate
+procedure = AOO
+categorie = travaux
+lieu = Essaouira
+publication = 2026-02-27
+ouverture = 2026-03-30
+base = TTC
+critere = offre la plus avantageuse
+1 | GROUPEMENT STE INNOVA ROUTE / STE S3ACT | R | 814180.32 | =
+1 | STE ANFLOU SERVICE | N | 960146.10 | =
+
+@ TRAV_02_02-2026
+reference = 02/2026
+acheteur = Commune Oulmès
+objet = Travaux de réhabilitation, de mise à niveau thermique et de mise en place du chauffage central dans les établissements scolaires et le siège de la commune d'Oulmès (3 lots)
+procedure = AOO
+categorie = travaux
+lieu = Khémisset
+ouverture = 2026-03-31
+achevement = 2026-04-08
+base = TTC
+nb_lots = 3
+critere = offre la mieux-disante et la plus proche du prix de référence
+prix_reference = 1:7876468.00 ; 2:7182817.60 ; 3:3768127.29
+doute = | | mise en ligne notée 28/07/2025, incohérente avec la presse de février 2026 : date laissée vide
+doute = 3 | STE H.D MAJISS SARL | retenu à 3 694 656 alors que ATELIER RAYAD (3 716 064) est plus proche du prix de référence annoncé
+doute = 3 | STE PERWORK SARL | montant rectifié de 3 700 176 à 3 313 176 : écart important à vérifier
+? | STE ENTC SARL | A
+? | STE HAIMER SARL | A
+1 | STE DELTAT RAFIK SARL | N | 7833372.00 | =
+1 | STE ATELIER RAYAD SARL | N | 8394096.00 | =
+1 | STE ERREGGUI SARL | R | 7864080.00 | =
+2 | STE DELTAT RAFIK SARL | R | 6996564.00 | =
+2 | STE ATELIER RAYAD SARL | N | 8227149.00 | =
+2 | STE ERREGGUI SARL | N | 7144260.00 | =
+3 | STE DELTAT RAFIK SARL | N | 4428072.00 | =
+3 | STE CONSTUILE SARL | N | 3695580.00 | =
+3 | STE HRN BEST TECHNOLOGY SARL | N | 3685776.00 | =
+3 | STE H.D MAJISS SARL | R | 3694656.00 | =
+3 | STE ATELIER RAYAD SARL | N | 3716064.00 | =
+3 | STE ERREGGUI SARL | N | 4339578.00 | =
+3 | STE PERWORK SARL | N | 3700176.00 | 3313176.00
+
+@ TRAV_04_96-2024
+reference = 96/2024
+acheteur = Région Souss-Massa
+objet = Alimentation en eau potable des douars relevant des communes Oulad Aissa et Igli, province de Taroudant : construction et équipement des réservoirs
+procedure = AOO
+categorie = travaux
+lieu = Taroudant
+ouverture = 2025-02-19
+base = TTC
+critere = offre la plus avantageuse
+doute = | | publication au portail notée 27/01/2024 (sans doute 2025) : date laissée vide
+1 | SOCIETE SOLEAD | F | 1421340.00 | | | | | motif non publié
+1 | SOCIETE MOHNNA FRERE | N | 1367832.00
+1 | SOCIETE ANIRAL | N | 1359642.00
+1 | SOCIETE REHAMI TRAVAUX | N | 1367124.00
+1 | SOCIETE TILILYA DEVELOPPEMENT | R | 1370400.00
+1 | SOCIETE NOOR SAD TRAVAUX | N | 1399573.20
+1 | SOCIETE IKADDAR TRAVAUX ET NEGOCE | N | 1416564.00
+1 | SOCIETE OUMYAM TRAVAUX | F | 1403118.00 | | | | | motif non publié
+
+@ TRAV_05_33-2026-SRMFM
+reference = 33/2026/SRMFM
+acheteur = Société Régionale Multiservices Fès-Meknès
+objet = Travaux d'entretien des réseaux d'assainissement liquide, province de Taza
+procedure = AOO
+categorie = travaux
+lieu = Taza
+ouverture = 2026-03-05
+achevement = 2026-04-09
+base = TTC
+1 | L.K. INTERIM | R | 2322600.00
+1 | KHANFIROU ET FILS | F | 2266464.00 | | | | | écarté à l'examen des offres financières
+
+@ TRAV_06_01BIS-2026
+reference = 01BIS/2026
+acheteur = Cour des Comptes
+objet = Travaux d'entretien et de réparation du bâtiment abritant le siège de la Cour des comptes à Rabat
+procedure = AOO
+categorie = travaux
+lieu = Rabat
+publication = 2026-03-04
+ouverture = 2026-03-31
+achevement = 2026-04-10
+base = TTC
+critere = offre la plus avantageuse
+1 | ACHARIKA AL MAGHARIBIA LITTACHIID WALBINAA | T
+1 | FPM | R | 6572239.20 | =
+1 | SEPARATOR | T
+1 | ORTIS | A
+
+@ TRAV_07_171-2026-SRMFM
+reference = 171/2026/SRMFM
+acheteur = Société Régionale Multiservices Fès-Meknès
+objet = Réutilisation des eaux usées épurées pour l'arrosage des espaces verts de Fès : achèvement d'une station de pompage et d'un bassin de stockage
+procedure = AOO
+categorie = travaux
+lieu = Fès
+ouverture = 2026-04-09
+achevement = 2026-04-10
+base = TTC
+1 | STADE | R | 8987232.00
+1 | SOCHTRAP | N | 9011940.00
+
+@ TRAV_08_60-2026-SRMFM
+reference = 60/2026/SRMFM
+acheteur = Société Régionale Multiservices Fès-Meknès
+objet = Remise en conformité du réseau basse tension de la Direction provinciale de Taza (6 lots)
+procedure = AOO
+categorie = travaux
+lieu = Taza
+ouverture = 2026-03-05
+achevement = 2026-04-07
+base = TTC
+nb_lots = 6
+? | TECH ELEC | A
+1 | HS INFRA | R | 3108048.00
+2 | SOCHAITEL | R | 2658390.00
+2 | HS INFRA | N | 3125520.00
+3 | HS INFRA | R | 2983737.60
+4 | HS INFRA | R | 3126465.60
+5 | HS INFRA | R | 3038702.40
+6 | SERTINE | F | 4497774.00 | | | | | écarté à l'examen des offres financières
+6 | SARA ELECTRIQUE | R | 3807072.00
+6 | SOCHAITEL | N | 4030422.00
+6 | MARGA ELECTRICITE | N | 4677878.40
+
+@ TRAV_09_02-2026-CAK
+reference = 02/2026/CAK
+acheteur = Commune Ain Kansara
+objet = Travaux d'aménagement de piste reliant la RN6 et le douar Bellemoune, commune Ain Kansara, province Moulay Yacoub
+procedure = AOO
+categorie = travaux
+lieu = Moulay Yacoub
+publication = 2026-02-25
+ouverture = 2026-03-31
+achevement = 2026-04-13
+base = TTC
+estimation = 1577160.00
+prix_reference = 1586693.00
+critere = offre la plus avantageuse au regard du prix de référence
+1 | STE DRIOUACH STAR | R | 1590228.00 | =
+1 | GROUPEMENT STE SOCAZIZ / STE AFRICAINE DE TRAVAUX PUBLICS | N | 1606110.00 | =
+1 | GROUPEMENT STE CONSTRUCTION BUILDING AND INGENERING DE FES / STE LES NOUVEAUX CHANTIERS DU CENTRE | A | | | | | | offre financière dévoilée
+1 | STE TRAVAUX FGR | N | 1592340.00 | =
+
+@ TRAV_03_04-2026-AMENAGEMENT
+reference = 04/2026/AMENAGEMENT
+acheteur = Ministère de l'Enseignement Supérieur, de la Recherche Scientifique et de l'Innovation
+objet = Travaux d'aménagement des locaux de l'Administration Centrale du Ministère sis avenue de France, Agdal, Rabat
+procedure = AOO
+categorie = travaux
+lieu = Rabat
+publication = 2026-02-25
+ouverture = 2026-03-31
+achevement = 2026-04-13
+base = TTC
+critere = répond aux critères du règlement de consultation
+1 | STE TRAVAUX IMIMI | N | 3392916.00 | =
+1 | STE AFRICAIN DE BATIMENT D'ENTRETIEN ET DE REFECTION (SABER) | A
+1 | STE M.K AMENAGEMENT | F | 2933208.00 | | | | | motif non publié
+1 | STE TENNRA | F | 3032340.00 | | | | | motif non publié
+1 | STE HRN BEST TECHNOLOGY | N | 3377652.00 | =
+1 | STE TAZTA | N | 3411816.00 | =
+1 | STE SECTEUR BTP | N | 2858112.00 | =
+1 | STE ZIYAD HARIRI MAISONS | N | 2859720.00 | =
+1 | STE GENERAL CONSTRUCTION COMPANY OF AFRICA (GCCA) | R | 2898516.00 | =
+1 | STE RAVAL EXTRA | N | 2875644.00 | =
+1 | STE MAROTRAC | N | 3355332.00 | =
+1 | STE J.A.D CONTRACTORS | F | 2948976.00 | | | | | motif non publié
+1 | STE LA MAROCAINES DES CHANTIERS | N | 2845858.80 | 2844658.80
+1 | STE GLOB TRAVAUX DIVERS | N | 2874336.00 | =
+1 | STE SPECIALISEE DE BATIMENT ET TRAVAUX (2SBT) | N | 2875608.00 | =
+1 | STE GREENWOODS CONSTRUCTION | A
+1 | STE G.A FIRST | N | 2893980.00 | =
+
+@ TRAV_10_01-2026-CAK
+reference = 01/2026/CAK
+acheteur = Commune Ain Kansara
+objet = Travaux d'aménagement de piste reliant la RP5029 et le douar Bni Hamlil, commune Ain Kansara, province Moulay Yacoub
+procedure = AOOS
+categorie = travaux
+lieu = Moulay Yacoub
+publication = 2026-02-25
+ouverture = 2026-03-26
+achevement = 2026-04-13
+base = non_precise
+estimation = 1178280.00
+prix_reference = 1192228.57
+critere = offre la plus avantageuse au regard du prix de référence
+1 | STE LOGISTIQUE AZZITI | N | 1293300.00 | =
+1 | STE BH2020 | N | 1199820.00 | =
+1 | STE ZAKARYA DE GENIE CIVIL | N | 1199424.00 | =
+1 | STE TAZARINE SERVICES ET NEGOCSTE | N | 1200180.00 | =
+1 | STE M.B.S.K.A TRAVAUX | N | 1188180.00 | =
+1 | STE NOVAGENERATION | N | 1180860.00 | =
+1 | STE BOTTOU TRAVAUX DIVERS | A | | | | | | note de moyens humains et techniques et caution provisoire manquantes
+1 | STE ZOULATI TRAVAUX | N | 1196280.00 | =
+1 | STE 4 ROUTES SARL | N | 1237860.00 | =
+1 | STE BAYA TRAVAUX | A | | | | | | note de moyens humains et techniques manquante
+1 | STE VIA ATD | R | 1188976.50 | =
+1 | STE AURLEANS TRAV | N | 1187760.00 | =
+1 | STE TRAZITER | N | 1195308.00 | =
+
+@ TRAV_11_02-26-BG
+reference = 02/26/BG
+acheteur = Préfecture de Rabat
+objet = Travaux d'installation d'un ascenseur complet (4 personnes, 320 kg) dans un bâtiment administratif annexe à la wilaya de la région de Rabat-Salé-Kénitra
+procedure = AOOS
+categorie = travaux
+lieu = Rabat
+ouverture = 2026-03-05
+achevement = 2026-04-08
+base = non_precise
+critere = offre la plus avantageuse
+1 | STE TOUBKAL ASCENSEUR S.A.R.L | N | 268500.00 | =
+1 | STE BARAGAS S.A.R.L AU | N | 247026.00 | =
+1 | STE VOLGAS S.A.R.L AU | N | 236400.00 | =
+1 | STE RELAX ASCENSEURS S.A.R.L | R | 236400.00 | =
+1 | STE EMI ENGINEERING GROUP S.A.R.L | A
+1 | STE H.O.Y INNOVATION S.A.R.L | A
+
+@ TRAV_12_26-2026
+reference = 26/2026
+acheteur = Société Al Omrane Marrakech-Safi
+objet = Travaux d'électrification HTA, BT et éclairage public du lotissement Imam Ali II à la ville de Safi
+procedure = AOO
+categorie = travaux
+lieu = Safi
+ouverture = 2026-03-16
+achevement = 2026-04-09
+base = TTC
+estimation_deduite = 15071880.00
+critere = moins-disant
+1 | STE CCRE | F | 18990568.80 | = | | | | offre excessive
+1 | O2E ENERGIE | N | 16345453.86 | =
+1 | ALPHA GTP | N | 14759892.08 | =
+1 | GMT NEW LIGHTING | N | 17115626.93 | =
+1 | JATEL | N | 13602371.70 | =
+1 | STE SOCADELEG | N | 17935537.20 | =
+1 | CONSAMAR | R | 13444116.96 | =
+
+@ TRAV_14_10006578-2026-SRMDT
+reference = 10006578/2026/SRMDT
+acheteur = Société Régionale Multiservices Drâa-Tafilalet
+objet = Travaux d'alimentation en eau potable de l'agglomération Ait Khalifa, commune El Kheng, province d'Errachidia
+procedure = AOO
+categorie = travaux
+lieu = Errachidia
+publication = 2026-02-26
+ouverture = 2026-04-01
+achevement = 2026-04-10
+infructueux = 1
+motif_infructueux = tous les concurrents écartés
+1 | GROUPEMENT ATLAS BOUGAFER / REFORMAN | A
+1 | OUMOUJANE TRAVAUX SARL | A
+
+@ TRAV_15_03-2026
+reference = 03/2026
+acheteur = Agence Régionale d'Exécution des Projets de la Région Béni Mellal-Khénifra
+objet = Travaux de construction des pistes au niveau des communes Ouled Aissa, Maadna et Rouached, province de Khouribga
+procedure = AOO
+categorie = travaux
+lieu = Khouribga
+publication = 2025-11-24
+ouverture = 2026-02-24
+achevement = 2026-04-09
+base = non_precise
+critere = offre économiquement la plus avantageuse
+1 | STE ZAMANE EL KHEIR | N | 42596460.00 | =
+1 | STE STDM | N | 41616600.00 | =
+1 | STE SATP | R | 41313000.00 | =
+1 | STE SETRAGED | A
+
+@ TRAV_16_39-2026
+reference = 39/2026
+acheteur = Agence Régionale d'Exécution des Projets de la Région Béni Mellal-Khénifra
+objet = Travaux de construction des pistes au niveau des communes Ouled Boughadi, Ait Ammar et Ouled Ftata, province de Khouribga
+procedure = AOO
+categorie = travaux
+lieu = Khouribga
+publication = 2026-01-22
+ouverture = 2026-02-25
+achevement = 2026-04-09
+base = non_precise
+critere = offre économiquement la plus avantageuse
+1 | STE STDM | N | 51953814.00 | =
+1 | STE ZAMANE EL KHEIR | R | 50027706.00 | =
+1 | STE SATP | N | 51862212.00 | =
+1 | STE TRAINVEST | A
+
+@ TRAV_13_04-2026-DPA-1-SAHA
+reference = 04/2026/DPA/1/SAHA
+acheteur = Direction Provinciale de l'Agriculture d'Agadir
+objet = Travaux d'aménagements fonciers : ouvrages de protection des berges et des terres agricoles, cercle d'Ighrem (lot 1) et cercle d'Ait Baha (lot 2)
+procedure = AOO
+categorie = travaux
+lieu = Agadir
+publication = 2026-02-07
+ouverture = 2026-03-03
+achevement = 2026-03-11
+base = TTC
+nb_lots = 2
+critere = offre économiquement la plus avantageuse
+1 | GROUPEMENT KHAMCHANE / SOCAFAL PROJETS | A
+1,2 | STE HORIZON CLAIRE | A
+1 | OMNISTAM | N | 2979900.00 | =
+1 | OUKHINTE TRAVAUX | N | 2971650.00 | =
+1 | STE ANIRAL | N | 2923800.00 | =
+1 | AIT ELYOUSFI FRERES SARL | N | 2960100.00 | =
+1 | SONAJI TRAVAUX | N | 2900700.00 | =
+1 | AMRDOL TRAVAUX | N | 2956866.60 | =
+1 | STE CITE ZINE | N | 2928750.00 | =
+1 | LIGNE SAHARA | N | 2962872.00 | =
+1 | STE RIT-TRAV | N | 2955150.00 | =
+1 | STE JALBAKH | N | 2968218.00 | =
+1 | STE WINEMASDOUR TRAVAUX | N | 2844600.00 | =
+1 | STE WINE SAKOUR | N | 2738340.00 | =
+1 | STE AYSURVE SECURITE SARL | N | 2955480.00 | =
+1 | BRAJEF | N | 2883672.00 | =
+1 | STE EJYM | N | 2978316.00 | =
+1 | STE TRAHAQA | N | 2864400.00 | =
+1 | STE SADECOM | N | 3008280.00 | =
+1 | CHRAMHA | N | 2963400.00 | =
+1 | MJH AMAL TD | N | 2376000.00 | =
+1 | MGR TD | N | 2376000.00 | =
+1 | KSAT | N | 2376000.00 | =
+1 | STE VICIA GROUPE | N | 2962278.00 | =
+1 | STE SILMANO | N | 2934360.00 | =
+1 | STE ALKHALIFA KHADAMAT | N | 2959044.00 | =
+1 | BAK.AM | N | 2946240.00 | =
+1 | TARFAS LASIAD | N | 2978316.00 | =
+1 | NPRO | N | 3016530.00 | =
+1 | ABIDHIL | N | 2943270.00 | =
+1 | STE BRITODAL | N | 2964324.00 | =
+1 | ALFA BEAUTE | N | 2959572.00 | =
+1 | STE MEDLA | N | 2678280.00 | =
+1 | MAROC INFRA ROUTIERE | N | 2378970.00 | =
+1 | STEEL & STONE CONSTRUCTION | N | 2435400.00 | =
+1 | CHADAID TRAVAUX | N | 2959440.00 | =
+1 | FRERES PROJETS | N | 2877600.00 | =
+1 | OUCHIKH AHMED | N | 2963400.00 | =
+1 | NEXTAR | N | 2943270.00 | =
+1 | STE ACHBAROU TRAVAUX | N | 3031116.00 | =
+1 | GROUPEMENT STE FADRIK SUD / MECO BUILDING | N | 2937660.00 | =
+1 | GROUPEMENT STE COPSISSA / ASSISCOP | N | 3009600.00 | =
+1 | DIHYA | R | 2912382.00 | =
+1 | AOM2H | N | 2923800.00 | =
+1 | STE OUZNAG | N | 3060090.00 | =
+2 | OMNISTAM | N | 1351500.00 | =
+2 | AMMARTI PLANTE | N | 1348500.00 | =
+2 | OUKHINTE TRAVAUX | N | 1351500.00 | =
+2 | STE ANIRAL | N | 1371000.00 | =
+2 | AIT ELYOUSFI FRERES SARL | N | 1320000.00 | =
+2 | AMRDOL TRAVAUX | N | 1341030.00 | =
+2 | STE CITE ZINE | N | 1356990.00 | =
+2 | LIGNE SAHARA | N | 1340550.00 | =
+2 | STE RIT-TRAV | N | 1350675.00 | 1350690.00
+2 | LIGNE FORAGE | N | 1346760.00 | =
+2 | STE JALBAKH | N | 1333800.00 | =
+2 | STE WINEMASDOUR TRAVAUX | N | 1306500.00 | =
+2 | STE WINE SAKOUR | N | 1258500.00 | =
+2 | STE AYSURVE SECURITE SARL | N | 1369560.00 | =
+2 | BRAJEF | N | 1339710.00 | =
+2 | STE MOZITRA | N | 1344000.00 | =
+2 | STE EJYM | N | 1347300.00 | =
+2 | STE TRAHAQA | N | 1309950.00 | =
+2 | CHRAMHA | N | 1353000.00 | =
+2 | MJH AMAL TD | N | 1326570.00 | =
+2 | MGR TD | N | 1315068.00 | 1315080.00
+2 | KSAT | N | 1333740.00 | =
+2 | STE VICIA GROUPE | N | 1341900.00 | =
+2 | STE SILMANO | N | 1368900.00 | =
+2 | STE ALKHALIFA KHADAMAT | N | 1348650.00 | =
+2 | BAK.AM | N | 1336500.00 | =
+2 | ASSAKAM TAYEB | N | 1343940.00 | =
+2 | TARFAS LASIAD | N | 1330440.00 | =
+2 | NPRO | N | 1375500.00 | =
+2 | ABIDHIL | N | 1337700.00 | =
+2 | STE BRITODAL | N | 1335150.00 | =
+2 | STE TAW CHIKH | N | 1348380.00 | =
+2 | ALFA BEAUTE | N | 1362150.00 | =
+2 | STE MEDLA | N | 1344600.00 | =
+2 | MAROC INFRA ROUTIERE | N | 1362150.00 | =
+2 | KHAMCHANE | N | 1349460.00 | =
+2 | STEEL & STONE CONSTRUCTION | N | 1340550.00 | =
+2 | MECO BUILDING | N | 1353000.00 | =
+2 | CHADAID TRAVAUX | N | 1345200.00 | =
+2 | FRERES PROJETS | N | 1299000.00 | =
+2 | OUCHIKH AHMED | N | 1347000.00 | =
+2 | NEXTAR | R | 1345680.00 | =
+2 | ASSISCOP | N | 1331400.00 | =
+2 | STE ACHBAROU TRAVAUX | N | 1337030.00 | 1377030.00
+2 | DIHYA | N | 1336110.00 | =
+
+@ TRAV_17_54-2026
+reference = 54/2026/AREP-BK
+acheteur = Agence Régionale d'Exécution des Projets de la Région Béni Mellal-Khénifra
+objet = Travaux de construction des boutiques pour les artisans à la commune Sebt Ait Rahou, province de Khénifra
+procedure = AOO
+categorie = travaux
+lieu = Khénifra
+publication = 2026-02-10
+ouverture = 2026-03-26
+achevement = 2026-04-09
+base = non_precise
+critere = offre économiquement la plus avantageuse
+1 | STE GETA | N | 2010205.92 | =
+1 | STE TAFDJNA BATIMENT | N | 1967117.04 | =
+1 | STE US GLOBAL | N | 2079288.00 | =
+1 | STE GENIVITRAD | N | 1962537.12 | =
+1 | STE MAYASTRAV | N | 2046403.92 | =
+1 | STE LES ROUTES DE TASSAOUT | R | 1898306.54 | =
+1 | STE VIA ATD | N | 1873101.46 | =
+
+@ TRAV_18_58-2026
+reference = 58/2026/AREP-BK
+acheteur = Agence Régionale d'Exécution des Projets de la Région Béni Mellal-Khénifra
+objet = Travaux d'aménagement du service de maternité du CHR de Béni Mellal
+procedure = AOO
+categorie = travaux
+lieu = Béni Mellal
+publication = 2026-02-24
+ouverture = 2026-03-26
+achevement = 2026-04-09
+base = non_precise
+critere = offre économiquement la plus avantageuse
+1 | STE SOTRAMOD | R | 9267911.40 | =
+1 | GROUPEMENT STE EXPERT CONSTRUCTION / STE SRGC | N | 10297120.80 | =
+1 | STE INBS | A
+
+@ TRAV_19_53-2026
+reference = 53/2026/AREP-BK
+acheteur = Agence Régionale d'Exécution des Projets de la Région Béni Mellal-Khénifra
+objet = Travaux d'assainissement liquide des quartiers Taabite et Tizi N'Salsal, commune Moha Ouhmou Zayani, province de Khénifra
+procedure = AOO
+categorie = travaux
+lieu = Khénifra
+publication = 2026-02-10
+ouverture = 2026-03-26
+achevement = 2026-04-09
+base = non_precise
+critere = offre économiquement la plus avantageuse
+1 | STE AGOTRA | N | 9826200.00 | =
+1 | GROUPEMENT STE AMRAD / G.H.S TRAVAUX | N | 9992100.00 | =
+1 | STE AOURDOU TRAVAUX | N | 10091160.00 | =
+1 | STE SARAH | N | 10870000.00 | =
+1 | STE ABOULHAOUA SARL | N | 9978900.00 | =
+1 | STE ALANDALUS ENERGIE RENOUVELLABLLE ET L'INGENIERIE DE L'EAU SARL | N | 10047120.00 | =
+1 | STE DIAN ALWAFA SARL | N | 10132800.00 | =
+1 | STE GESER | N | 10029198.00 | =
+1 | STE SEPRAV | N | 10030800.00 | =
+1 | STE AMANCOM | N | 9962100.00 | =
+1 | STE ARTIBATEL | N | 10804620.00 | =
+1 | STE GERAB | N | 9970320.00 | =
+1 | STE SOMADICAT TRAVAUX | N | 10073400.00 | =
+1 | STE BOULMANE TERRASSEMENT | N | 10011420.00 | =
+1 | STE SOALHA CONSTRUCTIONS | N | 10152600.00 | =
+1 | STE GETRACOV | N | 10007424.00 | =
+1 | ENTREPRISE TAHA T.P | N | 9984780.00 | =
+1 | GROUPEMENT STE DIVERS CHANTIERS SUD-EST / SONETAR | N | 9941610.00 | =
+1 | STE SONARAM | N | 9882672.00 | =
+1 | STE OUZNAG | N | 11996400.00 | =
+1 | STE ATLAS BOUGAFER | N | 11985600.00 | =
+1 | STE OKTI TRAVAUX | N | 10005120.00 | =
+1 | STE MECO BUILDING | N | 11995320.00 | =
+1 | STE SOMAGITRAKE | N | 9840408.00 | =
+1 | STE CAH | N | 9999600.00 | =
+1 | STE EL HOURIA HOLDING | N | 10000920.00 | =
+1 | STE IMISYB MAROC | N | 9912408.00 | =
+1 | GROUPEMENT STE GLOBAL UNION WORKS GUW / AMANEGEC | N | 10032300.00 | =
+1 | STE NOVAQUA | N | 10010880.00 | =
+1 | ENTREPRISE AZLOU DE TRAVAUX ET D'EQUIPEMENT | N | 10050720.00 | =
+1 | STE TECHNOBEL TECHNOLOGIES | N | 9984300.00 | =
+1 | STE MARHABA ZARK | N | 9987222.00 | =
+1 | STE SNRH | N | 10330620.00 | =
+1 | GROUPEMENT STE ESPOIR ALPHA / S.I.E.T.R | N | 10007100.00 | =
+1 | STE HYDRAUPEQUE | N | 10002480.00 | =
+1 | STE SONASIA | R | 10095324.00 | =
+1 | STE SAGERA | N | 10127880.00 | =
+1 | STE SADECOM | N | 11992200.00 | =
+1 | STE SYAM ATLAS | N | 10007700.00 | =
+1 | STE ALLRESEAUX | N | 9453630.00 | =
+1 | STE AGOUDI DAYS BTP SARL | N | 10407960.00 | =
+1 | STE HNW | N | 9600000.00 | =
+1 | STE AZDOUR SARL | N | 10061400.00 | =
+1 | STE HAMMI MOB | N | 10170600.00 | =
+1 | STE F.S IDIVA SARL | N | 10056600.00 | =
+1 | STE REFORMAN | N | 10016190.00 | =
+1 | STE SMYBAM | N | 10010610.00 | =
+1 | STE ANNOUN TRAVAUX | N | 9953820.00 | =
+1 | STE TEMSALAMI | N | 10018320.00 | =
+1 | STE AOM2H | N | 11985600.00 | =
+1 | STE UNITECH ENERGY | N | 10008300.00 | =
+1 | STE UGCF | N | 9990360.00 | =
+1 | STE DIHYA | N | 10138800.00 | =
+1 | STE AIT KALLAL | N | 9930300.00 | =
+1 | STE IKADDAR TRAVAUX ET NEGOCE | N | 10028700.00 | =
+1 | STE COPSISSA | N | 10198800.00 | =
+1 | GROUPEMENT STE DELTAHYDO / TCHOUIR SAHARA | A
+1 | STE IRC MAROC | A
+1 | GROUPEMENT STE LA TOTALE COMPAGNIE / PEGASE TRAVAUX | A
+
+@ TRAV_20_57-2026
+reference = 57/2026/AREP-BK
+acheteur = Agence Régionale d'Exécution des Projets de la Région Béni Mellal-Khénifra
+objet = Travaux de construction des pistes à la commune Afourar, province d'Azilal
+procedure = AOO
+categorie = travaux
+lieu = Azilal
+publication = 2026-02-24
+ouverture = 2026-03-26
+achevement = 2026-04-09
+base = non_precise
+critere = offre économiquement la plus avantageuse
+1 | DSN TRAVAUX | N | 6333600.00 | =
+1 | SOMSO | N | 6131160.00 | =
+1 | ERRATEL | N | 6549000.00 | =
+1 | YOUFTEN BTP | N | 7273800.00 | =
+1 | ENARU | N | 6496200.00 | =
+1 | OUIHYA HAMIDI | N | 6210000.00 | =
+1 | YAHYA STAR | N | 6070560.00 | =
+1 | MASTRAV | N | 6186000.00 | =
+1 | SODIMATRA | N | 6099480.00 | =
+1 | HTSM | N | 6100200.00 | =
+1 | GREEN ROAD COMPANY | N | 6096000.00 | =
+1 | ATOURRATE | N | 6269520.00 | =
+1 | DIHYA | R | 6136200.00 | =
+1 | MENARA VRD | N | 6111600.00 | =
+
+@ TRAV_21_52-2026
+reference = 52/2026/AREP-BK
+acheteur = Agence Régionale d'Exécution des Projets de la Région Béni Mellal-Khénifra
+objet = Achèvement des travaux de construction de la piste reliant Tagleft et Anergui à travers Ait Boulmane, province d'Azilal
+procedure = AOO
+categorie = travaux
+lieu = Azilal
+publication = 2026-02-09
+ouverture = 2026-03-26
+achevement = 2026-04-09
+base = non_precise
+critere = offre économiquement la plus avantageuse
+1 | STDAFCO | R | 15351840.00 | =
+1 | YAHYA STAR | A
+1 | SOGEVA | A
+1 | GREEN ROAD COMPANY | A
+
+@ TRAV_22_02-2026-CUI
+reference = 02/2026/CUI
+acheteur = Commune d'Imintanout
+objet = Electrification BT des logements quartier Takatart
+procedure = AOO
+categorie = travaux
+lieu = Chichaoua
+publication = 2026-03-18
+ouverture = 2026-04-09
+achevement = 2026-04-09
+infructueux = 1
+motif_infructueux = aucune offre déposée
+
+@ TRAV_23_AC-71-2026
+reference = AC/71/2026
+acheteur = Société Al Omrane Fès-Meknès
+objet = Mise à niveau urbaine de la ville de Taza : achèvement de l'aménagement de la pénétrante est
+procedure = NEGOCIE
+categorie = travaux
+lieu = Taza
+publication = 2026-03-07
+ouverture = 2026-03-18
+achevement = 2026-04-10
+base = TTC
+estimation_deduite = 9940442.40
+critere = mieux-disant (marché négocié)
+1 | STE SOURCE BLEUE GRANDS PROJET | R | 11928530.88 | 11729722.03 | | | | montant après négociation
+
+@ TRAV_24_06-MSPS-2026-ANEPMS
+reference = 06/MSPS/2026/ANEPMS
+acheteur = ANEP - Direction Régionale Marrakech-Safi
+objet = Travaux de construction d'un centre de diagnostic au CHP Al Haouz, centre Tahnaout
+procedure = AOO
+categorie = travaux
+lieu = Al Haouz
+publication = 2026-03-05
+ouverture = 2026-03-31
+achevement = 2026-04-09
+base = TTC
+critere = offre financière économiquement la plus avantageuse
+doute = | | le PV cite BEST TRAVAUX SOUSS comme évincé au complément administratif, mais cette entreprise n'est pas dans les déposants (erreur probable du PV) : non saisie
+1 | 2JHL HOLDING | N | 10635612.00 | =
+1 | OUVRAGE CONTRACTOR | N | 9279946.80 | =
+1 | INNOVATIVE BUILDING SOLUTIONS | N | 10499808.49 | 10499601.60
+1 | STE TRAVAUX GENIE AMINE | N | 8907816.00 | =
+1 | HURRAB | N | 9157728.00 | =
+1 | LA & KA BTP | R | 9284910.00 | =
+1 | GETRAVEX | N | 9387198.00 | =
+1 | GROUPEMENT EL MAANAOUI TRAVAUX / LA MAROCAINE DES BATISSEURS DE CONSTRUCTION SARL AU | N | 9180456.00 | =
+1 | EBEP | F | 11157576.00 | =
+1 | STE NAJMA SUD DE TRAVAUX | N | 10468020.00 | =
+
+@ TRAV_25_05-2026-so3303up
+reference = 05/2026/BG
+acheteur = Province de Sidi Kacem
+objet = Travaux de démolition intégrale de 12 mosquées et démolition partielle de 11 mosquées, province de Sidi Kacem
+procedure = AOO
+categorie = travaux
+lieu = Sidi Kacem
+publication = 2026-02-19
+ouverture = 2026-03-17
+achevement = 2026-03-26
+base = non_precise
+critere = offre économiquement la plus avantageuse
+1 | STE EAGLE FOCUS SARL AU | N | 1243800.00
+1 | STE AKE AFTEN TRAVAUX SARL | N | 1244970.00
+1 | STE TRAKOUBEK SARL | N | 1243200.00
+1 | STE KADEM SARL | N | 1491804.00
+1 | ETS EDDAHIOUY BOURGBA | N | 1201200.00
+1 | STE SAMBOY SARL | N | 1208880.00
+1 | STE YOCIKA TRAVAUX SARL | N | 1243759.43
+1 | STE GROUPE OUZNOU AMZIR SARL | N | 1239873.12
+1 | STE AMIHAS DES TRAVAUX ET DE CONSTRUCTION SARL | N | 1201200.00
+1 | STE BN BASSOU SARL AU | R | 1247520.00
+1 | STE BOUNYANE EL ARFAOUI SARL | A
+1 | STE MK AMENAGEMENT SARL AU | A
+1 | STE BAADI DE TRAVAUX ET FOURNITURE SARL AU | A
+1 | STE BENBA HYDRAULIQUE SARL | A
+1 | STE KZ FRERE SARL | A
+1 | STE BONNE DIRECTION SARL | A
+1 | STE G TERR TRA SARL | A
+1 | STE LAGOS BTP TRAVAUX SARL | A
+1 | STE BRANBIYASA SERVICE SARL | A
+1 | STE HIRAGE DE CONSTRUCTION SARL | A
+
+@ TRAV_26_05-COAY-2026
+reference = 05/COAY/2026
+acheteur = Commune Ouled Ali Youssef
+objet = Travaux de construction d'un mur de protection à Izalfane Tsiwant Haut, commune Ouled Ali Youssef, province de Boulemane
+procedure = AOOS
+categorie = travaux
+lieu = Boulemane
+publication = 2026-03-21
+ouverture = 2026-04-01
+achevement = 2026-04-10
+base = TTC
+prix_reference = 116045.01
+critere = offre économiquement la plus avantageuse au regard du prix de référence
+doute = | | 3 autres entreprises, non nommées, ont retiré leur offre du portail : non saisies
+doute = 1 | SOCIETE BOFRHAN S H M SARL AU | nom mélangé avec TOUZDIYI dans la liste des déposants
+1 | SOCIETE TITHRIT SARL AU | N | 113586.00 | =
+1 | SOCIETE TENYA TRAVAUX SARL AU | N | 114198.00 | =
+1 | SOCIETE TAZARINE SERVICE ET NEGOCE SARL AU | N | 113510.40 | =
+1 | SOCIETE BOFRHAN S H M SARL AU | N | 113697.60 | =
+1 | SOCIETE SOTRAMLIL SARL AU | N | 132146.40 | =
+1 | SOCIETE BRAGA TRAVAUX SARL | N | 114529.39 | =
+1 | SOCIETE BRIKS CONCEPT SARL AU | N | 114804.00 | =
+1 | EXPERTISE PRIMO TRAVAUX | N | 114711.60 | =
+1 | LAGOS BTP TRAVAUX SARL | N | 135294.00 | =
+1 | SOCIETE TORIXA SARL | N | 113424.00 | =
+1 | SOZATL SARL | R | 114964.80 | =
+1 | ADAMULTIFIX SARL | N | 135294.00 | =
+1 | SOCIETE EASYCAM TRAVAUX S A R L AU | A | | | | | | règlement de consultation présenté ne correspondant pas à l'objet
+
+@ TRAV_27_06-COAY-2026
+reference = 06/COAY/2026
+acheteur = Commune Ouled Ali Youssef
+objet = Travaux de construction des seguias Taghda Lkhoukh et Azrou Ben Akka Foukani, commune Ouled Ali Youssef, province de Boulemane
+procedure = AOOS
+categorie = travaux
+lieu = Boulemane
+publication = 2026-03-21
+ouverture = 2026-04-01
+achevement = 2026-04-10
+base = TTC
+prix_reference = 113191.80
+critere = offre économiquement la plus avantageuse au regard du prix de référence
+doute = | | une autre entreprise, non nommée, a retiré son offre du portail : non saisie
+1 | SOCIETE TIAAZZA SUD SARL | N | 114480.00 | =
+1 | SOCIETE TITHRIT SARL AU | N | 113820.00 | =
+1 | SOCIETE TOUZDIYI SARL | N | 112518.00 | =
+1 | SOCIETE TENYA TRAVAUX SARL AU | N | 113820.00 | =
+1 | SOCIETE TORIXA SARL | R | 113160.00 | =
+
+@ TRAV_28_06-2026-DPA-1-SAHA
+reference = 06/2026/DPA/1/SAHA
+acheteur = Direction Provinciale de l'Agriculture d'Agadir
+objet = Travaux d'aménagement hydro-agricoles : réhabilitation de périmètres de petite et moyenne hydraulique (lot 1), sondages et forages (lot 2)
+procedure = AOO
+categorie = travaux
+lieu = Agadir
+publication = 2026-02-25
+ouverture = 2026-03-25
+achevement = 2026-04-08
+base = TTC
+nb_lots = 2
+critere = offre économiquement la plus avantageuse
+1 | SUD-PHOTOVOLTECKH | N | 3307140.00 | =
+1 | TRAVAUX D'INFRASTRUCTURES DE GENIE CIVIL | N | 3282300.00 | =
+1 | SONAJI TRAVAUX | N | 3899400.00 | =
+1 | ACI ENERGIES S.A.R.L AU | N | 3270000.00 | 3362400.00
+1 | STE L.2S TRAV | N | 3261000.10 | =
+1 | STE HORIZON CLAIRE | N | 3369780.00 | =
+1 | AMRDOL TRAVAUX | N | 3216960.00 | =
+1 | STE ANIRAL | N | 3256380.00 | =
+1 | TIZZA TRAVAUX | N | 3259680.00 | =
+1 | STE TRAHAQA | N | 3875088.00 | =
+1 | STE MIKBI | N | 3432960.00 | =
+1 | STE TAW CHIKH | N | 3321581.76 | =
+1 | NEXTAR | R | 3345632.35 | =
+1 | STE JALBAKH | N | 3360582.72 | =
+1 | MECO BUILDING | N | 3867840.00 | =
+1 | DIHYA | N | 3898920.00 | =
+2 | STE NASSIRDDINE DES TRAVAUX GENERAUX | N | 1634184.00 | =
+2 | AIT OUKHALI TRAVAUX | N | 1772520.00 | =
+2 | CANALCO | N | 1590480.00 | =
+2 | MJH AMAL TD | N | 1627560.00 | =
+2 | MGR TD | N | 1609176.00 | =
+2 | STE AYSURVE SECURITE SARL | N | 1576320.00 | =
+2 | GROUPEMENT AMENAGEMENT ET TRAVAUX PUBLICS / AZ SOLAIRE | N | 1591620.00 | =
+2 | ASSAKAM TAYEB | N | 1279440.00 | =
+2 | STE VICIA GROUPE | N | 1584060.00 | =
+2 | STE SILMANO | N | 1279526.40 | =
+2 | ABIDHIL | N | 1579286.40 | =
+2 | STE BRITODAL | N | 1587206.40 | =
+2 | STE RIT-TRAV | N | 1587211.20 | =
+2 | KHAMCHANE | N | 1579219.20 | =
+2 | LIGNE SAHARA | N | 1584014.40 | =
+2 | STE TAW CHIKH | N | 1596801.60 | =
+2 | NEXTAR | N | 1568829.61 | =
+2 | STE JALBAKH | N | 1568829.61 | =
+2 | TARFAS LASIAD | N | 1580820.00 | =
+2 | MARGHICH TRAVAUX | N | 1629240.00 | =
+2 | DIHYA | R | 1585080.00 | =
+2 | GROUPEMENT NEXTAR / LIGNE FORAGE | N | 1589768.62 | =
+
+@ TRAV_29_2-as-2026
+reference = 02/AS/2026
+acheteur = Arrondissement Sbata (Casablanca)
+objet = Travaux d'entretien et d'aménagement de bâtiments administratifs
+procedure = AOO
+categorie = travaux
+lieu = Casablanca
+publication = 2026-03-03
+ouverture = 2026-03-23
+achevement = 2026-04-06
+base = non_precise
+critere = offre avantageuse
+1 | SOCIETE PETRAC S.A.R.L | N | 1824000.00 | =
+1 | SOCIETE MBOUIG CONSTRUCTION SARL AU | N | 1835100.00 | =
+1 | SOCIETE ZIYAD HARIRI MAISONS SARL | N | 1833600.00 | =
+1 | SOCIETE FHT CONSTRUCTION S.A.R.L | N | 1822560.00 | =
+1 | SOCIETE BATI HOUSSE BUILDING SARL | N | 1825200.00 | =
+1 | SOCIETE DE CONSTRUCTION ET VOIRIES SARL | N | 1969620.00 | =
+1 | SOCIETE HAYTHAM GLOBAL SERVICE AND NEGOCE SARL AU | N | 1826400.00 | =
+1 | SOCIETE AIT ICHOU TRAVAUX SARL | N | 1837977.60 | =
+1 | SOCIETE DRIK BTP SARL | N | 1841040.00 | =
+1 | SOCIETE JAZALUM SARL AU | N | 1827720.00 | =
+1 | SOCIETE RAPIDBAT SARL AU | N | 1832196.00 | =
+1 | SOCIETE TIB MED SARL | R | 1828680.00 | =
+1 | SOCIETE F.S BATGE SARL | N | 1822920.00 | =
+1 | SOCIETE SOLANOUR SARL | N | 1825920.00 | =
+1 | SOCIETE EL BAZ TRAVAUX D'AMENAGEMENT ET DECORATION SARL | N | 1857960.00 | =
+1 | SOCIETE BM2R TRAV SARL AU | N | 1790640.00 | =
+1 | SOCIETE CGIN S.A.R.L AU | N | 1823640.00 | =
+1 | SOCIETE M3Y SERVICE SARLAU | N | 1758480.00 | =
+1 | SOCIETE MAGICWORKS SARL AU | N | 1928520.00 | =
+1 | SOCIETE ZAHRA INGENIEURIE CONSTRUCTION | N | 1704240.00 | =
+1 | SOCIETE AFRINOX II | N | 1890960.00 | =
+
+@ TRAV_30_633-2026-LAHJ-TRAV-L1
+reference = 633/2026/LAHJ/TRAV/L1
+acheteur = Société Casablanca Aménagement
+objet = Aménagement du site de LAHJAJMA (arrondissement d'Anfa), lot 1 : construction TCE d'un marché et d'un parking en deux niveaux de sous-sol
+procedure = AOO
+categorie = travaux
+lieu = Casablanca
+publication = 2026-02-18
+ouverture = 2026-04-01
+achevement = 2026-04-10
+base = TTC
+estimation = 90828000.00
+critere = offre la mieux-disante par rapport au prix de référence
+1 | SOCIETE JET CONTRACTORS | N | 103644650.40 | =
+1 | SOCIETE G3C | N | 97178083.20 | =
+1 | SOCIETE ROUANDI | N | 105005764.80 | =
+1 | SOCIETE BENELHOU FRERES | R | 94855146.00 | =
+
+@ TRAV_31_107-2025-DR9
+reference = 107/DR9/C/2025
+acheteur = ONEE Branche Eau - Direction Régionale Tanger-Tétouan-Al Hoceima
+objet = Acquisition et installation d'un système de dégazage au niveau de la ST Oued Martil (secteur Tétouan-Chefchaouen)
+procedure = AOO
+categorie = travaux
+lieu = Tétouan
+publication = 2025-12-30
+ouverture = 2026-01-28
+achevement = 2026-04-09
+base = TTC
+critere = moins-disant
+1 | HYDROSYSTEMES | R | 287796.00 | =
+
+@ TRAV_32_16-2026-1909
+reference = 16/2026/1909
+acheteur = Direction Provinciale de l'Agriculture de Tétouan
+objet = Travaux d'aménagement hydro-agricole des périmètres PMH Tounatin, commune Oulad Ali Mansour
+procedure = AOO
+categorie = travaux
+lieu = Tétouan
+publication = 2026-02-19
+ouverture = 2026-03-18
+achevement = 2026-03-30
+base = TTC
+critere = offre la plus avantageuse
+doute = 1 | STE I.M.3 | montant initial écrit 998 671,392 (trois décimales)
+1 | STE ISSA METAL | N | 1008783.60 | =
+1 | STE AGRO ELEC | N | 993549.60 | =
+1 | ENTREPRISE SALMI OMAR | N | 997464.00 | =
+1 | STE VAN BUSINESS | F | 1012004.40 | =
+1 | NORTHERN OF PUBLIC WORKS AND AGRICULTURE | F | 1199001.60 | =
+1 | BUILDUNITY ENTERPRISES | F | 1004001.60 | =
+1 | BOVEN FH | F | 1007997.60 | =
+1 | TOUZDIYI | N | 1007718.96 | =
+1 | STE I.M.3 | R | 998671.39 | =
+1 | STE TARCI SARL AU | N | 1015742.64 | =
+1 | ZF PRO | N | 983079.60 | =
+1 | EQUIPE MAROCAINE CONSTRUCTION | N | 990841.92 | =
+1 | GENERALE D'INSTALLATION ET TRA | N | 996012.96 | =
+1 | SOGE2T MAROC SARL | N | 990687.84 | =
+1 | M.H.L.D | N | 1005137.76 | =
+1 | ART D'ENVIRONNEMENT | N | 999924.84 | =
+1 | STE AIT ZAHRA | N | 1000443.60 | =
+
+@ TRAV_33_17-2026-1909
+reference = 17/2026/1909
+acheteur = Direction Provinciale de l'Agriculture de Tétouan
+objet = Travaux d'aménagement hydro-agricole des périmètres PMH Melhia, commune Oulad Ali Mansour
+procedure = AOO
+categorie = travaux
+lieu = Tétouan
+publication = 2026-02-19
+ouverture = 2026-03-18
+achevement = 2026-03-25
+base = TTC
+critere = offre la plus avantageuse
+doute = 1 | ENREG BT | le PV nomme "STE ASIMATCO SARL" comme retenu, avec le montant 852 487,20 ; ASIMATCO n'a pas déposé d'offre et ce montant est celui d'ENREG BT, classé 1er : ENREG BT est saisi comme gagnant
+1 | STE AGRO ELEC | N | 843194.40 | =
+1 | STE ISSA METAL | N | 826898.40 | =
+1 | ENERGY K2 TRAVAUX | N | 847670.40 | =
+1 | ENTREPRISE SALMI OMAR | N | 847664.40 | =
+1 | STE VAN BUSINESS | N | 860200.50 | =
+1 | NORTHERN OF PUBLIC WORKS AND AGRICULTURE | N | 1019149.20 | =
+1 | BUILDUNITY ENTERPRISES | N | 853402.20 | =
+1 | BOVEN FH | N | 856798.80 | =
+1 | GUENICH GROUP SARLAU | N | 826202.40 | =
+1 | TOUZDIYI | N | 850922.40 | =
+1 | STE TARCI SARL AU | N | 834432.00 | =
+1 | ZF PRO | N | 863061.60 | =
+1 | EQUIPE MAROCAINE CONSTRUCTION | N | 840256.80 | =
+1 | SOGE2T MAROC SARL | N | 849340.80 | =
+1 | ART D'ENVIRONNEMENT | N | 850076.88 | =
+1 | STE I.M.3 | N | 845750.64 | =
+1 | BETA TRAVAUX DIVERS B.T.D | N | 850887.60 | =
+1 | ENREG BT | R | 852487.20 | =
+1 | YARAZAD GROUP | N | 849892.80 | =
+1 | STE AIT ZAHRA | N | 849835.20 | =
+1 | B-ZAID BUILDING | N | 857721.60 | =
+
+@ TRAV_34_13-2026-1909
+reference = 13/2026/1909
+acheteur = Direction Provinciale de l'Agriculture de Tétouan
+objet = Travaux d'aménagement de point d'eau Aounizer - Iouarad - Bettara, commune El Hamra
+procedure = AOO
+categorie = travaux
+lieu = Tétouan
+publication = 2026-02-19
+ouverture = 2026-03-16
+achevement = 2026-03-31
+base = TTC
+critere = offre la plus avantageuse
+1 | ENREG BT | N | 849652.80 | =
+1 | SOCIETE 5-5 DES TRAVAUX | N | 859892.40 | =
+1 | GUENICH GROUP SARLAU | F | 873850.80 | =
+1 | STE VAN BUSINESS | N | 855098.59 | =
+1 | BOVEN FH | N | 841500.00 | =
+1 | BUILDUNITY ENTERPRISES | R | 852549.60 | =
+1 | NORTHERN OF PUBLIC WORKS AND AGRICULTURE | N | 858499.99 | =
+1 | XDRIVE TRAVAUX | N | 853819.20 | =
+1 | GENERALE D'INSTALLATION ET TRA | N | 851247.60 | =
+1 | AE HANDASSA | N | 847033.20 | =
+1 | TIZGZOUTE ADM | N | 869890.80 | =
+1 | ENTREPRISE SALMI OMAR | N | 899779.20 | =
+1 | ART D'ENVIRONNEMENT | N | 850968.84 | =
+1 | ZF PRO | N | 851791.20 | =
+1 | BETA TRAVAUX DIVERS B.T.D | N | 851530.80 | =
+1 | ENERGY K2 TRAVAUX | N | 849652.80 | =
+1 | STE TAZARINE CHANTIER SARL | A
+
+@ TRAV_35_042-2026-EL
+reference = 042/2026/EL
+acheteur = SRM Tanger-Tétouan-Al Hoceima
+objet = Travaux de réseaux électricité BT à la préfecture de Tanger-Assilah
+procedure = AOO
+categorie = travaux
+lieu = Tanger
+publication = 2026-03-18
+ouverture = 2026-04-09
+achevement = 2026-04-09
+base = non_precise
+infructueux = 1
+motif_infructueux = aucune offre déposée
+
+@ TRAV_36_01-2026
+reference = 01/2026
+acheteur = Commune Aguinane
+objet = Construction d'un parc des véhicules et des engins et entrepôt communal
+procedure = AOO
+categorie = travaux
+lieu = Tata
+publication = 2026-03-06
+ouverture = 2026-03-31
+achevement = 2026-04-08
+base = TTC
+critere = offre la plus avantageuse
+1 | SOMSO S.A.R.L | N | 424972.15 | =
+1 | STE NOURTEC TRAVAUX SARL | R | 394048.68 | =
+
+@ TRAV_37_02-2026
+reference = 02/2026
+acheteur = Commune Aguinane
+objet = Creusement de trois forages d'exploitation pour eau potable aux douars Tamsoulte, Azazel et Fighil
+procedure = AOO
+categorie = travaux
+lieu = Tata
+publication = 2026-03-06
+ouverture = 2026-03-31
+achevement = 2026-04-08
+base = TTC
+critere = offre la plus avantageuse
+1 | STE DE CREUSEMENT DES PUITS | R | 162720.00 | =
+1 | STE BETONRICH TRAVAUX | N | 190440.00 | =
+1 | FORAGE EL OUROUD | N | 159102.00 | =
+1 | SOMSO | N | 185760.00 | =
+1 | S.T.E HYDROFORAGE EXPERT | N | 159084.00 | =
+1 | STE JAHEZ | N | 159984.00 | =
+1 | STE ALAMIFOR SARL | N | 159948.00 | =
+1 | GEOSOL ATLAS FORAGE | N | 159012.00 | =
+1 | NOURTEC | N | 175320.00 | =
+1 | ANOU DRILLING | N | 159624.00 | =
+1 | BOUHZAM SERVICES | N | 159372.00 | =
+1 | STE ROGINE | N | 190260.00 | =
+1 | DARAK FORD | N | 160704.00 | =
+
+@ TRAV_38_04-2026
+reference = 04/2026
+acheteur = Direction Provinciale de l'Equipement d'El Jadida
+objet = Balisage des plages relevant de la DPETL d'El Jadida, année 2026
+procedure = AOO
+categorie = travaux
+lieu = El Jadida
+publication = 2026-03-13
+ouverture = 2026-04-07
+achevement = 2026-04-10
+base = TTC
+critere = offre économiquement la plus avantageuse
+1 | SCAPHMAR | N | 694680.00 | =
+1 | GOLDINFRA | N | 695160.00 | =
+1 | ANFAL | F | 716436.00 | = | | | | unité du prix n°7 non conforme au BPDE
+1 | SOZIFI DES TRAVAUX DIVERS | N | 699276.00 | =
+1 | RABBES | F | 674568.00 | = | | | | unité du prix n°7 non conforme au BPDE
+1 | TRAVAUX BATIMENT PUBLIC MAROCAINE TBPM | N | 683568.00 | =
+1 | MOROCCO ENERGY AND MARITIME WORKS MEMW | N | 696852.00 | =
+1 | TECOS MARITIME | F | 716364.00 | = | | | | unité du prix n°7 non conforme au BPDE
+1 | NORVIA | N | 688716.00 | =
+1 | SIGMA MARITIME SERVICES | N | 678189.60 | =
+1 | HE2B | R | 691992.00 | 692232.00
+1 | AQUASUB SERVICES | N | 685080.00 | =
+
+@ TRAV_39_32-AREPFM-2026
+reference = 32/AREP-FM/2026
+acheteur = AREP Fès-Meknès
+objet = Alimentation en eau potable des douars de la commune Smiaa, province de Taza, tranche III équipement
+procedure = AOO
+categorie = travaux
+lieu = Taza
+publication = 2026-03-06
+ouverture = 2026-03-30
+achevement = 2026-04-09
+base = TTC
+critere = offre économiquement la plus avantageuse
+1 | STE SEIPIA SARL | N | 2228755.20 | =
+1 | STE LAMO SARL | R | 2176212.00 | =
+1 | GROUPEMENT AIT OUKHALI TRAVAUX / SAL TRAVAUX | N | 2240520.00 | =
+1 | STE ASSITRA SARL | N | 2236848.00 | =
+1 | STE AUTELEB SARL | N | 2149512.00 | =
+1 | STE ADAM SDT SARL | N | 2246184.00 | =
+1 | GROUPEMENT OMEGA FLUIDES / YARAZAD GROUP | A
+1 | STE ALOUSS SARL | N | 2232841.20 | =
+1 | STE SEVIELEC SARL | N | 2260810.08 | =
+1 | STE AGRITRAS SARL | N | 2235750.00 | =
+1 | STE CAGP INVEST SARL | N | 2065320.00 | =
+1 | STE ISSINGRI TRANSPORT SARL | N | 2234172.00 | =
+1 | STE VIV AQUA SARL | N | 2148240.00 | =
+1 | STE COPSISSA SARL | N | 2236680.00 | =
+1 | STE DIVERS CHANTIERS SUD-EST SARL | N | 2237400.00 | =
+1 | STE MARHABA ZARK SARL | N | 2255112.00 | =
+
+@ TRAV_40_31-INV-2026
+reference = 31/INV/2026
+acheteur = Direction provinciale de l'Education nationale de Marrakech
+objet = Construction de treize salles de classe aux établissements primaires
+procedure = AOOS
+categorie = travaux
+lieu = Marrakech
+publication = 2026-03-18
+achevement = 2026-04-10
+infructueux = 1
+motif_infructueux = aucune offre déposée
+doute = | | date d'ouverture : 10/04/2026 dans le titre, 24/03/2026 dans le texte ; laissée vide
+
+@ TRAV_41_02-2026
+reference = 02/2026
+acheteur = Commune de Nador
+objet = Pose et installation de poteaux et câblages pour la commune de Nador
+procedure = AOO
+categorie = travaux
+lieu = Nador
+publication = 2026-03-09
+ouverture = 2026-03-31
+achevement = 2026-04-10
+base = non_precise
+critere = offre économiquement la plus avantageuse
+1 | STE ELECTRICITE LEZAR EL FARDAOUI SARL (ELECLEF) | R | 3868578.00 | =
+1 | STE O2E ENERGIE SARL | N | 4163346.00 | =
+1 | STE SEDERAM SARL | N | 4391232.00 | =
+1 | STE MONDIAL RESEAU SARL | N | 4394829.00 | =
+1 | STE ELECTRIC MOROCCAN DEVELOPMENT PARTNER SARL | N | 4364556.00 | =
+
+@ TRAV_42_02-BG-2026
+reference = 02/BG/2026
+acheteur = Province d'Ouarzazate
+objet = Construction d'un logement de fonction du caïd, caïdat Telouet
+procedure = AOO
+categorie = travaux
+lieu = Ouarzazate
+publication = 2026-03-10
+ouverture = 2026-04-02
+achevement = 2026-04-09
+base = non_precise
+critere = offre économiquement la plus avantageuse
+1 | STE SKOU VERT SARL | A
+1 | STE SOBI RAGO ZET SARL | A
+1 | STE JEB SUD SARL AU | R | 1207211.40 | =
+1 | STE SUPER AB TRAVAUX SARL | N | 1314151.20 | =
+1 | STE MBAYOUSS SARL | N | 1247683.20 | =
+
+@ TRAV_43_TE-22-2026
+reference = TE/22/2026
+acheteur = Direction Provinciale de l'Equipement de Tétouan
+objet = Aménagement d'un carrefour au PK77+300 de la RN16 à Marina Smir
+procedure = AOO
+categorie = travaux
+lieu = Tétouan
+publication = 2026-03-14
+ouverture = 2026-04-06
+achevement = 2026-04-08
+base = non_precise
+1 | STE TP NORD | R | 1513738.20 | 1513738.20
+
+@ TRAV_45_26-2026-ALOMRANE_SOUSS_MASSA
+reference = 26/2026/ALOMRANE_SOUSS_MASSA
+acheteur = Société Al Omrane Souss Massa
+objet = Travaux d'aménagements extérieurs de l'opération TAMOUNT
+procedure = AOO
+categorie = travaux
+lieu = Agadir
+publication = 2026-03-16
+ouverture = 2026-04-08
+achevement = 2026-04-10
+base = TTC
+critere = offre la plus avantageuse
+1 | IDRAGEC | R | 1530594.00 | =
+1 | SAHAF | N | 1589981.05 | =
+1 | ANBDOU | T |  |  |  |  |  | note technique inférieure à 70
+
+@ TRAV_44_02-2025-BTCM
+reference = 02/2025/BTCM
+acheteur = Commune de Metrane
+objet = Travaux de forage de puits aux douars Ouled Yaala, Lahnichate, Lafragna et Tawala
+procedure = AOOS
+categorie = travaux
+lieu = Sidi Bennour
+publication = 2025-12-16
+ouverture = 2025-12-29
+achevement = 2026-01-13
+base = TTC
+estimation = 300840.00
+prix_reference = 300637.26
+critere = offre la plus avantageuse (classement par rapport au prix de référence)
+doute = 1 | STE JANBAR | montant passé de 230 400 à 307 200 après vérification ; le tableau final du PV reprend l'ancien montant
+doute = 1 | STE ATMANI FORAGE SARL | montant passé de 302 400 à 356 400 après vérification ; le tableau final du PV reprend l'ancien montant
+1 | STE PROSPRI SNC | N | 313200.00 | =
+1 | GHADIL | N | 300000.00 | =
+1 | MZDOUY | N | 300960.00 | =
+1 | STE ATMANI FORAGE SARL | N | 302400.00 | 356400.00
+1 | DEMNA DALLAGE | N | 302160.00 | =
+1 | ALIZAG SERVICES | N | 301296.00 | =
+1 | TAMDINT PRESTIGE | N | 240960.00 | =
+1 | NASSAL IKHWANE TRAVAUX | N | 292800.00 | =
+1 | AYIM BROTHERS SARL | N | 241200.00 | =
+1 | RIP 33 TP | N | 301536.00 | =
+1 | ASMC | N | 295787.87 | 295787.86
+1 | ARCHI ABDA | A
+1 | STE OUATACAR | N | 301920.00 | =
+1 | SETOBAM | N | 299040.00 | =
+1 | TIMRIVA BATIMENT | N | 305520.00 | =
+1 | ABAR MAROC | N | 298560.00 | =
+1 | DRIHARD | N | 285600.00 | =
+1 | BOUHZAM SERVICES | N | 305352.00 | =
+1 | ANOU DRILLING | N | 303696.00 | =
+1 | STE SFTGC | N | 309360.00 | =
+1 | ERRO SKHOUR AGRI SARL | N | 301080.00 | =
+1 | RECHERCHE DEVELOPPEMENT INGENIERIE | R | 300480.00 | =
+1 | STE JANBAR | N | 230400.00 | 307200.00
+1 | AFYLAL BENZENO | N | 344400.00 | =
+1 | STE BRANBIYASA SERVICE SARL AU | N | 301920.72 | =
+
+@ TRAV_46_42-26
+reference = 42/26
+acheteur = Société Al Omrane Casablanca-Settat
+objet = Achèvement de la voirie, assainissement, eau potable et murs de soutènement du projet Cherrat Reliquat
+procedure = AOO
+categorie = travaux
+lieu = Benslimane
+publication = 2026-03-09
+ouverture = 2026-04-06
+achevement = 2026-04-06
+base = non_precise
+annule = 1
+1 | GROUPEMENT ESTAR BATIMENT / STAPORT | F | 4608007.20 | = | | | | appel d'offres annulé
+
+@ TRAV_47_77-2026
+reference = 77/2026/AREP-BK
+acheteur = AREP Béni Mellal-Khénifra
+objet = Aménagement du marché de légumes en gros de Béni Mellal
+procedure = AOO
+categorie = travaux
+lieu = Béni Mellal
+publication = 2026-03-17
+ouverture = 2026-04-08
+achevement = 2026-04-08
+infructueux = 1
+motif_infructueux = aucune offre déposée
+
+@ TRAV_48_01-2026
+reference = 01/2026
+acheteur = Commune N'Zalat Beni Ammar
+objet = Aménagement et mise à niveau de l'accès au douar Khnadek
+procedure = AOO
+categorie = travaux
+lieu = Meknès
+publication = 2026-03-02
+ouverture = 2026-03-31
+achevement = 2026-04-07
+base = TTC
+estimation = 674910.00
+prix_reference = 696660.00
+critere = offre économiquement la plus avantageuse
+1 | STE AIN JERRY INVEST SARL AU | R | 697740.00 | =
+1 | STE BSTP SARL AU | N | 739080.00 | =
+
+@ TRAV_49_LS182026
+reference = LS182026
+acheteur = SRM Laâyoune-Sakia El Hamra
+objet = Maintenance et réparation de fuites sur conduites de diamètre 400 mm et plus, ville de Laâyoune
+procedure = AOO
+categorie = travaux
+lieu = Laâyoune
+publication = 2026-03-18
+ouverture = 2026-04-09
+achevement = 2026-04-09
+infructueux = 1
+motif_infructueux = aucune offre déposée
+
+@ SERV_00_02-2026
+reference = 02/2026/FRA-TOPO
+acheteur = Société Fès Région Aménagements
+objet = Etudes topographiques relatives aux travaux de reconstruction du marché central de Fès
+procedure = AOOS
+categorie = services
+lieu = Fès
+publication = 2026-01-13
+achevement = 2026-03-16
+base = TTC
+classement = note
+critere = note la plus élevée après pondération
+1 | ATLAS SURVEY | R | 67200.00 | =
+1 | TOPORAMA | N | 84600.00 | =
+
+@ SERV_01_4-2026
+reference = 4/2026
+acheteur = Direction Provinciale de l'Equipement de Safi
+objet = Essais de contrôle et suivi de la qualité des travaux d'élargissement et de renforcement de la RP2331
+procedure = AOO
+categorie = services
+lieu = Safi
+publication = 2026-01-30
+ouverture = 2026-03-10
+achevement = 2026-03-19
+base = non_precise
+critere = offre économiquement la plus avantageuse
+1 | LREE | N | 198120.00 | =
+1 | LMBR | N | 200100.00 | =
+1 | LABOTEST | N | 190548.00 | =
+1 | LPEE | N | 197820.00 | =
+1 | LCBTP | N | 197220.00 | =
+1 | TRECQ | N | 200004.00 | =
+1 | LBS | R | 199794.00 | =
+1 | LABOSUD | N | 196980.00 | =
+1 | LABO TERZAGHI | N | 198186.00 | =
+1 | LABO CONTROL | N | 203044.80 | =
+1 | LSR | N | 201012.60 | =
+1 | LGTP | N | 200100.00 | =
+1 | LGCI | N | 200862.00 | =
+1 | LGC | N | 201900.00 | =
+
+@ SERV_02_04-2026-DAAJ
+reference = 04/2026/DAAJ
+acheteur = Ministère de l'Agriculture - DAAJ
+objet = Accueil et hébergement des invités du Maroc au SIAM 2026 dans les hôtels de Meknès, Fès et Ifrane
+procedure = AOOI
+categorie = services
+lieu = Meknès
+publication = 2026-02-18
+ouverture = 2026-03-16
+achevement = 2026-03-18
+infructueux = 1
+motif_infructueux = aucun concurrent retenu après l'examen des offres techniques
+1 | ADV MAROC | A
+1 | DANIA TRAVEL & EVENTS | T
+1 | EVENT MORO | T
+
+@ SERV_03_01-2026-PT
+reference = 01/2026/PT
+acheteur = Centre Hospitalier Provincial de Taounate
+objet = Remise en état, maintenance préventive et corrective des équipements biomédicaux (radiologie numérisée, amplificateur de brillance)
+procedure = AOO
+categorie = services
+lieu = Taounate
+publication = 2026-02-16
+ouverture = 2026-03-10
+achevement = 2026-03-19
+base = TTC
+nb_lots = 2
+critere = mieux-disant conforme
+doute = | | date d'achèvement écrite 19/03/2025 dans le PV : 2026 retenu (ouverture le 10/03/2026)
+1 | SA2S | N | 60480.00 | =
+1 | MANDIM | N | 67200.00 | =
+1 | GENERAL MAROC SERVICES SANTE | R | 60480.00 | =
+1 | BIOIMAGING | T | | | | | | pouvoirs conférés non produits
+2 | SA2S | N | 90720.00 | =
+2 | MANDIM | R | 93600.00 | =
+2 | LA GENERALE DE MATERIEL MEDICAL | N | 92880.00 | =
+
+@ SERV_04_CA02-RRA-2026
+reference = CA02/RRA/2026
+acheteur = Rabat Région Aménagement
+objet = Conception architecturale et suivi des travaux de construction du lycée Al-Lamrabih
+procedure = CA
+categorie = services
+lieu = Sidi Kacem
+publication = 2025-12-30
+ouverture = 2026-01-23
+achevement = 2026-03-18
+base = non_precise
+type_montant = taux d'honoraires en %
+classement = note
+critere = note globale la plus élevée
+1 | RAUCHDI ARCHITECTS | N | 4.00
+1 | EMA ARCHITECTURE | R | 4.00
+1 | HAJAR YOUSFI ARCHITECTE | N | 4.00
+1 | O CARNET | N | 4.00
+1 | ZEPHYR ARCHITECTURE | N | 4.50
+1 | KHALID ARAKI ARCHITECTE | N | 4.00
+1 | INNOVATION OF MOROCCAN ARCHITECTURE AND LANDSCAPE | N | 4.00
+1 | ARCHI SBAI | N | 4.50
+1 | 1007 ARCHITECTS | N | 4.00
+1 | 2KA STUDIO | N | 5.00
+1 | GROUPEMENT YOUNES MOUUJAHID ARCHITECTURE / BAUM STUDIO | N | 5.00
+1 | GROUPEMENT DIAGONAL CONCEPT / DEBBAGH ATELIER | N | 5.00
+1 | ORA SIGNATURE | N | 4.00
+
+@ SERV_05_CA01-RRA-2026
+reference = CA01/RRA/2026
+acheteur = Rabat Région Aménagement
+objet = Conception architecturale et suivi des travaux de construction du collège Khnichat
+procedure = CA
+categorie = services
+lieu = Sidi Kacem
+publication = 2025-12-30
+ouverture = 2026-01-23
+achevement = 2026-03-18
+base = non_precise
+type_montant = taux d'honoraires en %
+classement = note
+critere = note globale la plus élevée
+1 | RAUCHDI ARCHITECTS | N | 4.00
+1 | EL HAZAZ HANAE ARCHITECTE | N | 4.50
+1 | EMA ARCHITECTURE | N | 4.00
+1 | ARCHI-BC | N | 5.00
+1 | ZAINEB ACHFENNAR | N | 4.00
+1 | IDRISS BELAKBIR STUDIO | N | 4.50
+1 | HAJAR YOUSFI ARCHITECTE | N | 4.00
+1 | ALL IN CONCEPT | N | 5.00
+1 | O CARNET | N | 4.00
+1 | SANHAJI RHAZI ABDESSAMAD | N | 4.50
+1 | ATELIER TRAVERSE | N | 4.50
+1 | ABARBOU EL MEHDI | N | 4.00
+1 | MERYAM HARATI ARCHITECTE DENA | R | 5.00
+1 | WA ARCHITECTURE STUDIO | N | 4.00
+1 | KHALID ARAKI ARCHITECTE | N | 4.00
+1 | ALI FILAL ARCHITECTE | N | 4.00
+1 | OFFICE OF YOUNG ARCHITECTURE | N | 4.00
+1 | WIDAD ARCHITECTURE STUDIO | N | 4.50
+1 | ARCHI SBAI | N | 4.50
+1 | JC MAKANE | N | 5.00
+1 | 1007 ARCHITECTS | N | 4.00
+
+@ SERV_06_10-2026-CT
+reference = 10/2026/CT
+acheteur = Commune de Tétouan
+objet = Maintenance préventive et corrective des équipements techniques du centre médicolégal
+procedure = AOO
+categorie = services
+lieu = Tétouan
+publication = 2026-02-18
+ouverture = 2026-03-12
+achevement = 2026-03-19
+base = non_precise
+critere = la mieux-disante
+1 | AIR UP | N | 319200.00 | =
+1 | DAR ADDAOU MAINTENANCE | N | 316320.00 | =
+1 | ATLASFS | N | 314280.00 | =
+1 | SYNERCIEL | R | 268200.00 | =
+1 | LES GRANDS ATELIERS DE MAINTEN | N | 320636.79 | =
+
+@ SERV_07_01-SRAD-2026
+reference = 01/SRAD/2026
+acheteur = Société Rabat Animation et Développement
+objet = Location de matériel événementiel
+procedure = AOO
+categorie = services
+lieu = Rabat
+limite = 2026-01-30
+achevement = 2026-02-12
+base = TTC
+critere = offre la plus avantageuse
+1 | RB EVENT AND COMMUNICATION | N | 621000.00 | =
+1 | GR8COM GROUP | A
+1 | IDEA EVENT | R | 498600.00 | =
+1 | 2BGAMES | N | 604800.00 | =
+1 | SONORISATION BENHIMA SERVICES | N | 535200.00 | =
+1 | AKRO EVENT | N | 601200.00 | =
+1 | DELTA COMPETENCES | N | 579720.00 | =
+1 | FOSTER GROUPE | N | 694800.00 | =
+1 | IRKOM | N | 615000.00 | =
+1 | ART EVENTS | N | 810000.00 | =
+
+@ SERV_08_11-AREPFM-2026
+reference = 11/AREP-FM/2026
+acheteur = AREP Fès-Meknès
+objet = Etudes paysagères, études techniques et suivi des travaux de réhabilitation de la place centrale de Sidi Hrazem
+procedure = AOO
+categorie = services
+lieu = Fès
+publication = 2026-01-28
+ouverture = 2026-02-19
+achevement = 2026-03-18
+base = TTC
+classement = note
+critere = note globale la plus élevée
+1 | STE LEAD ENGINEERING SARL | R | 240000.00 | =
+
+@ SERV_09_08-2026
+reference = 08/2026/BRO
+acheteur = Région de l'Oriental
+objet = Participation de la Région de l'Oriental aux salons de l'agriculture, du cheval et des dattes 2026
+procedure = AOO
+categorie = services
+lieu = Oujda
+publication = 2026-02-18
+ouverture = 2026-03-13
+achevement = 2026-03-19
+base = TTC
+critere = offre la mieux disante
+doute = | | le PV date la publication au portail du 11/10/2025 ; date des journaux retenue (18/02/2026)
+1 | EVENTS ADVISOR | T
+1 | AFRAH VITAMINE | T
+1 | LOGEVET GROUPE | A
+1 | MILLILUXE EVENTS | T
+1 | WONDERLAND AGENCY | T
+1 | INO COMMUNICATION | T
+1 | SOUSS GRAPHICS | T
+1 | FORMA ART PRIVE | N | 2209580.00 | 2209580.00
+1 | IMAGERIE PUB NEON | R | 1905870.00 | 1905870.00
+
+@ SERV_10_02-ARCH-2026
+reference = 02/ARCH/2026
+acheteur = Direction provinciale de l'Education nationale de Boujdour
+objet = Etudes architecturales et suivi des travaux de construction d'un lycée qualifiant, quartier Al Khair
+procedure = CA
+categorie = services
+lieu = Boujdour
+publication = 2026-01-20
+ouverture = 2026-02-12
+achevement = 2026-02-18
+classement = note
+critere = note globale NG = 0,7 N1 + 0,2 N2 + 0,1 N3 (prix non publié)
+1 | STE NOUVEL'R ARCHITECTE SARL | N
+1 | STE ATELIER CREATION SARL | N
+1 | STE LAOUINA ATELIER SARL | N
+1 | SOCIETE CRAETIVE ATELIER SARL AU | R
+1 | STE RIMAL ARCHITECTURE SARL AU | N
+
+@ SERV_11_01-ARCH-2026
+reference = 01/ARCH/2026
+acheteur = Direction provinciale de l'Education nationale de Boujdour
+objet = Etudes architecturales et suivi des travaux de reconstruction du lycée collégial El Wahda
+procedure = CA
+categorie = services
+lieu = Boujdour
+publication = 2026-01-20
+ouverture = 2026-02-12
+achevement = 2026-02-18
+classement = note
+critere = note globale NG = 0,7 N1 + 0,2 N2 + 0,1 N3 (prix non publié)
+1 | STE NOUVEL'R ARCHITECTE SARL | N
+1 | STE ATELIER CREATION SARL | N
+1 | YOUSSEF MACIRI ARCHITECTE DENA | N
+1 | STE FM ARCHITERTURE SARL | R
+1 | SOCIETE CRAETIVE ATELIER SARL AU | N
+1 | STE RIMAL ARCHITECTURE SARL AU | N
+
+@ SERV_12_4DR6-2026
+reference = 4/DR6/C/2026
+acheteur = ONEE Branche Eau - Direction Régionale l'Oriental
+objet = Maintenance des postes de chloration du secteur de production Jerada-Figuig-Debdou
+procedure = AOO
+categorie = services
+lieu = Jerada
+publication = 2026-02-10
+ouverture = 2026-03-05
+achevement = 2026-03-19
+base = TTC
+critere = moins-disant
+1 | HYDROSYSTEMES | R | 571944.00 | =
+
+@ SERV_14_01-2026
+reference = 01/2026
+acheteur = ANEP - Direction Régionale Tanger-Tétouan-Al Hoceima
+objet = Etudes techniques et suivi des travaux de construction du laboratoire de microbiologie à Tanger
+procedure = AOO
+categorie = services
+lieu = Tanger
+publication = 2026-02-06
+ouverture = 2026-03-03
+achevement = 2026-03-19
+base = TTC
+1 | GROUPEMENT CABINET D'ETUDE EL YOUSSFI / PARASISMIQUE CONCEPTE | T
+1 | DEBBAGH ABDELHAMID | T
+1 | HORIZON CONSEILS ET DEVELOPPEMENT | R | 156600.00 | =
+
+@ SERV_15_118-2025-MEF-AC-MAIN
+reference = 118/2025/MEF/AC/MAIN
+acheteur = Ministère de l'Economie et des Finances
+objet = Maintenance de la plateforme du système d'information géographique (SIG)
+procedure = AOO
+categorie = services
+lieu = Rabat
+publication = 2026-02-12
+ouverture = 2026-03-09
+achevement = 2026-03-19
+base = TTC
+critere = offre économiquement la plus avantageuse
+doute = | | date d'achèvement écrite 19/03/2025 dans le PV : 2026 retenu (cachet du 19/03/2026)
+1 | STE GEOMATIC | R | 141600.00
+
+@ SERV_16_01-2026-DRCARSK
+reference = 01/2026/DRCA-RSK
+acheteur = ONCA - Direction Régionale Rabat-Salé-Kénitra
+objet = Prise en charge (restauration et hébergement) des agriculteurs et techniciens au SIAM de Meknès
+procedure = AOO
+categorie = services
+lieu = Meknès
+publication = 2026-02-20
+ouverture = 2026-03-17
+achevement = 2026-03-18
+base = non_precise
+critere = offre jugée la plus avantageuse
+doute = 1 | BELA SERVICES | montant rectifié écrit "9155,50" dans le PV : faute de frappe probable, 915 095,50 conservé
+1 | TAKRAN TRAVAUX | N | 920007.00 | =
+1 | GENERATION MULTISERVICES | N | 929203.00 | =
+1 | AGENCE ALBICHR DE VOYAGE ET DE TOURISME SARL | A
+1 | API EQUIPE | N | 1092846.70 | =
+1 | EV EVENTS | N | 917493.50 | =
+1 | EVENEMENT VOYAGE | N | 909447.00 | =
+1 | SOUSS EVENTS | N | 1083584.70 | =
+1 | MALKMER PROJECTS | R | 931612.00 | =
+1 | WEMASH DIGITAL | N | 912626.00 | =
+1 | AZAGHAREVENT | A
+1 | GREEN INVEST CONSULTING | A
+1 | M2A TRAVEL & EVENT | N | 923930.15 | =
+1 | AYDO ENG | N | 922925.30 | =
+1 | SOTAVE INVEST | N | 924954.80 | =
+1 | SUCCESS AGRO | N | 921936.95 | =
+1 | PCM COMMUNICATION | N | 928515.50 | =
+1 | APPARENT SARL AU | N | 925934.90 | =
+1 | BRIGHT SIDE | N | 926948.00 | =
+1 | PROPTIMIS SARL AU | N | 920912.30 | =
+1 | POTENCIA | N | 1091820.40 | =
+1 | VIRIBUS | N | 1090639.00 | =
+1 | EVENTS ADVISOR | N | 952699.00 | =
+1 | ASSISTANCE INGENIERIE DEVELOPPEMENT SARL AU | N | 952529.60 | =
+1 | ATLAN SERVICE | F | 665236.00 | =
+1 | ADV MAROC | N | 925317.80 | =
+1 | AGROMATEL | N | 1092846.70 | =
+1 | TAROUDANT OASIS | N | 923401.60 | =
+1 | BELA SERVICES | N | 915095.50 | =
+
+@ SERV_17_2DR3-2026
+reference = 2/DR3/2026
+acheteur = ONEE Branche Eau - Direction Régionale Béni Mellal-Khénifra
+objet = Gestion des stations de pompage SP Ouled Azzouz, SR3 d'Oued Zem, SP Lagnadiz, SR1 et SR2 Ouled Boughadi, SP Puit Makh
+procedure = AOO
+categorie = services
+lieu = Khouribga
+publication = 2026-01-30
+ouverture = 2026-02-24
+achevement = 2026-03-19
+base = TTC
+critere = moins-disant
+1 | CHIHABI DE TRAVAUX DIVERS | R | 483840.00 | =
+1 | STE CHARMED | N | 586800.00 | 587520.00
+1 | ENTREPRISE ITRI | N | 622080.00 | =
+1 | ASCOUR | N | 630720.00 | =
+1 | LA MAROCAINE D'ASSAINISSEMENT ET D'ENVIRONNEMENT | N | 639360.00 | =
+1 | ENVERDEAU | N | 685440.00 | =
+1 | TIZGUIT NAC | N | 691372.80 | =
+1 | MANOPEC | N | 708480.00 | =
+
+@ SERV_18_44-NARSA-2025
+reference = 44/NARSA/2025
+acheteur = NARSA
+objet = Audit des constructeurs et mandataires des sociétés de véhicules et conformité des véhicules mis en vente
+procedure = AOOI
+categorie = services
+lieu = Rabat
+publication = 2025-10-29
+ouverture = 2025-11-20
+achevement = 2025-12-04
+infructueux = 1
+motif_infructueux = aucun concurrent admis après l'examen des offres techniques
+1 | DEKRA AUTOMOTIVE | A
+1 | FIREC & ASSOCIES | T
+
+@ SERV_19_01-2026
+reference = 01/2026
+acheteur = Centre Hospitalier Préfectoral de Salé
+objet = Maintenance du matériel médico-technique du bloc opératoire, centre médical de proximité Tabriquet
+procedure = AOOS
+categorie = services
+lieu = Salé
+publication = 2026-02-16
+ouverture = 2026-03-02
+achevement = 2026-03-11
+base = TTC
+nb_lots = 3
+infructueux = 1,2
+motif_infructueux = aucun concurrent admis après l'examen des dossiers administratifs et techniques
+critere = offre la plus avantageuse
+1,3 | G2S MEDICAL SARL | A | | | | | | moyens humains absents du dossier technique
+1,2,3 | CREATIVE DIAGNOSTIC SARL AU | A | | | | | | pièces non signées individuellement
+3 | HYGIENE SANTE SARL | R | 198000.00
+
+@ SERV_20_25S050
+reference = 25S050
+acheteur = ONCF
+objet = Prestations d'assistance technique pour le recrutement
+procedure = AOO
+categorie = services
+lieu = Rabat
+publication = 2026-01-15
+ouverture = 2026-02-11
+achevement = 2026-03-18
+base = TTC
+type_montant = montant annuel
+estimation = 3600000.00
+critere = unique offre conforme
+1 | JORI HIRING AGENCY | T
+1 | ORH ASSESSMENT | R | 3575700.00 | =
+
+@ SERV_21_09-2026-AMDL
+reference = 09/2026/AMDL
+acheteur = Agence Marocaine de Développement de la Logistique
+objet = Essais de laboratoire pour le contrôle qualité des travaux de la zone logistique Ras El Ma
+procedure = AOOI
+categorie = services
+lieu = Moulay Yacoub
+publication = 2026-02-17
+ouverture = 2026-03-12
+achevement = 2026-03-18
+base = TTC
+critere = offre économiquement la plus avantageuse au regard des critères du règlement de consultation
+1 | LPEE | R | 2664360.00 | =
+1 | LABOTEST | N | 2627400.00 | =
+
+@ SERV_22_01-2026-DGRID
+reference = 01/2026/DGRID
+acheteur = ORMVA du Tadla
+objet = Prestations de distribution de l'eau d'irrigation dans le périmètre irrigué du Tadla
+procedure = AOOI
+categorie = services
+lieu = Fquih Ben Salah
+publication = 2026-01-30
+ouverture = 2026-03-12
+achevement = 2026-03-12
+base = TTC
+critere = offre économiquement la plus avantageuse
+1 | RECHERCHE DEVELOPPEMENT INGENIERIE | A
+1 | STE SININE SARL | R | 9805910.40 | =
+
+@ SERV_23_08-AMDIE-2026
+reference = 08/AMDIE/2026
+acheteur = AMDIE
+objet = Participation de l'AMDIE à des salons au Maroc
+procedure = AOOI
+categorie = services
+lieu = Rabat
+publication = 2026-02-19
+ouverture = 2026-03-13
+achevement = 2026-03-18
+base = TTC
+critere = offre la plus avantageuse
+1 | EVENTS ADVISOR | T
+1 | MISSION CONSEIL | T
+1 | SALES UP | T
+1 | LES TROIS VETUS | T
+1 | ASPEN COM | T
+1 | K EVENTS | N | 2862000.00 | =
+1 | TOP OF MIND COM | R | 2891920.80 | =
+1 | INCENTIVES & TRAVEL EVENTS | N | 2995200.00 | =
+1 | CREATIVE TEAM | N | 2868102.00 | =
+1 | LABA GROUPE | N | 2906880.00 | =
+1 | BAEC | N | 2882640.00 | =
+1 | S&J EVENT | N | 2872623.60 | =
+1 | CTG COM | N | 2876220.00 | =
+
+@ SERV_24_255-25-ASST
+reference = 255/25/ASST
+acheteur = SRM Marrakech-Safi
+objet = Contrôle, expertise et assistance technique à l'exploitation des stations d'épuration
+procedure = AOO
+categorie = services
+lieu = Marrakech
+publication = 2025-11-17
+ouverture = 2025-12-09
+achevement = 2026-03-16
+base = TTC
+type_montant = maximum marché-cadre
+critere = offre la moins disante
+1 | CONSEIL INGENIERIE ET DEVELOPPEMENT CID | A
+1 | GROUPEMENT INDEP / BEEE | R | 2787600.00 | | 2532000.00
+
+@ SERV_25_07-2026-CM
+reference = 07/2026/CM
+acheteur = Commune de Marrakech
+objet = Frais de réception
+procedure = AOOS
+categorie = services
+lieu = Marrakech
+publication = 2026-02-17
+ouverture = 2026-03-05
+achevement = 2026-03-17
+base = non_precise
+critere = offre économiquement la plus avantageuse (article 43 du décret 2-22-431)
+1 | HELM SERVICE | A
+1 | AL SERVICES | N | 743160.00 | =
+1 | NEGOCIATECH | N | 748000.00 | =
+1 | AZIMRAN NEGOCE | A
+1 | IZAKHANIOUNE NEGOCE | N | 873320.00 | =
+1 | CREATION VOYAGES | A
+1 | HABIB ACHOUR | N | 744150.00 | =
+1 | BR19 NEGOCE | N | 748605.00 | =
+1 | UNIVER SAVEUR | N | 746747.10 | =
+1 | GLOBALISM | N | 745250.00 | =
+1 | TAROUDANT CATERING | N | 746735.00 | =
+1 | ELYSIUM SERVICE | N | 761585.00 | =
+1 | OLMAV | N | 885280.00 | =
+1 | PAX | R | 757152.00 | =
+1 | SANA ENVIRONNEMENT | N | 885280.00 | =
+1 | CLAIRIS MONDE | N | 752690.40 | =
+1 | DREAMING SERVICES | F | 745250.00
+
+@ SERV_26_11-2026-CM
+reference = 11/2026/CM
+acheteur = Commune de Marrakech
+objet = Frais de transport
+procedure = AOOS
+categorie = services
+lieu = Marrakech
+publication = 2026-02-17
+ouverture = 2026-03-05
+achevement = 2026-03-17
+base = non_precise
+critere = offre économiquement la plus avantageuse (article 43 du décret 2-22-431)
+1 | TAGHAZOUTE TOURS | N | 399382.50 | =
+1 | ANFGOU TOURS | R | 339900.00 | =
+1 | TRAVEL CUSTOMERS | N | 397116.50 | =
+1 | TIZI DIVERS | N | 396550.00 | =
+1 | CREATION VOYAGES | A
+
+@ SERV_27_12-2026-CM
+reference = 12/2026/CM
+acheteur = Commune de Marrakech
+objet = Nettoyage des locaux des abattoirs communaux
+procedure = AOOI
+categorie = services
+lieu = Marrakech
+publication = 2026-02-14
+ouverture = 2026-03-10
+achevement = 2026-03-17
+base = non_precise
+classement = prix_identiques
+critere = tirage au sort entre offres au même prix (article 43 du décret 2-22-431)
+1 | UNI-PROTECT SERVICE | N | 1238226.31 | =
+1 | COOPERATIVE IGOUDAR AIT ELHNA | N | 1238226.31 | =
+1 | VERTTAIRE | N | 1238226.31 | =
+1 | COOPERATIVE ELYSIUM | R | 1238226.31 | =
+1 | UNIVERS CLEAN | N | 1238226.31 | =
+1 | AZARKAN NET | N | 1238226.31 | =
+1 | FRERES EL BOUCHIKHI ENVIRONNEMENT & SERVICE | N | 1238226.31 | =
+1 | AKRANET | N | 1238226.31 | =
+1 | KABBOREST | N | 1238226.31 | =
+1 | RIMA CLEAN | N | 1238226.31 | =
+1 | SUPRO MAROC | N | 1238226.31 | =
+1 | BROTHER GROUP | N | 1238226.31 | =
+1 | FH SERVICE | N | 1238226.31 | =
+1 | SAGHA ENVIRONNEMENT | N | 1238226.31 | =
+
+@ SERV_28_03-2026-CUI
+reference = 03/2026/CUI
+acheteur = Commune d'Imintanout
+objet = Gestion déléguée de l'abattoir communal (redevance versée à la commune)
+procedure = AOO
+categorie = services
+lieu = Chichaoua
+publication = 2026-02-23
+ouverture = 2026-03-17
+achevement = 2026-03-17
+base = non_precise
+type_montant = redevance proposée (minimum exigé 15 000 DH)
+classement = redevance
+infructueux = 1
+motif_infructueux = offres inférieures au prix d'ouverture de 15 000 DH
+1 | STE MASTER DINIS SARL AU | F | 10000.00 | = | | | | inférieur au prix d'ouverture
+1 | STE ADDERAR TRAVAUX SERVICE SARL | F | 12000.00 | = | | | | inférieur au prix d'ouverture
+
+@ SERV_29_LS082025
+reference = LS082025
+acheteur = SRM Laâyoune-Sakia El Hamra
+objet = Recherche et réparation de fuites dans le réseau de distribution de la ville de Laâyoune
+procedure = AOO
+categorie = services
+lieu = Laâyoune
+publication = 2026-01-07
+ouverture = 2026-01-30
+achevement = 2026-03-18
+base = TTC
+critere = offre économiquement la plus avantageuse
+1 | Z'NAGA ABBAALI | R | 2785800.00 | =
+
+@ SERV_30_N03-2026-CRIRSK
+reference = N03/2026/CRIRSK
+acheteur = Centre Régional d'Investissement Rabat-Salé-Kénitra
+objet = Mise à disposition des ressources pour le compte du CRI
+procedure = AOOS
+categorie = services
+lieu = Rabat
+publication = 2026-02-28
+ouverture = 2026-03-11
+achevement = 2026-03-17
+base = non_precise
+critere = offre jugée la plus avantageuse
+1 | JORI HIRING AGENCY | N | 1141560.00 | =
+1 | SECUSCAN | A
+1 | KANBAN | R | 1138320.00 | =
+
+@ SERV_31_01-2026-AUESS
+reference = 01/2026/AUESS
+acheteur = Agence Urbaine d'Essaouira
+objet = Mise à disposition des chauffeurs au profit de l'Agence Urbaine
+procedure = AOOS
+categorie = services
+lieu = Essaouira
+publication = 2026-02-27
+ouverture = 2026-03-10
+achevement = 2026-03-13
+base = non_precise
+critere = offre économiquement la plus avantageuse
+1 | ZIZ CONNECT SARL AU | N | 232992.00 | =
+1 | JORI HIRING AGENCY | N | 230400.00 | =
+1 | PREMIUM LOGITRANS SARL AU | N | 232992.00 | =
+1 | JUPITER FOX SARL AU | R | 236036.16 | =
+1 | VOIELACTEE CLEAN SARL | N | 233280.00 | =
+1 | P2EE SARL AU | N | 228960.00 | =
+1 | ELYSIUM SERVICE | N | 235450.80 | =
+1 | SANA ENVIRONNEMENT | N | 280566.00 | =
+1 | CLAIRIS MONDE | N | 239148.00 | =
+1 | PAX | N | 237744.00 | =
+1 | OLMAV | N | 280566.00 | =
+1 | BIKPRO SERVICES SARL | N | 235088.64 | =
+1 | META SERVICES PRO SARL AU | N | 229305.60 | =
+1 | OUBENAALLA TRAVAUX VERT PUBLIC SARL | N | 233001.60 | =
+1 | PRO C.2.S SARL | N | 232829.28 | =
+1 | BIKPRO GROUPE SARL | N | 233064.00 | =
+1 | STARK MK SERVICE SARL AU | N | 234567.65 | =
+1 | 3STD SARL | N | 233280.00 | =
+
+@ SERV_32_47-2025-HAO
+reference = 47/2025/HAO
+acheteur = Holding Al Omrane
+objet = Suivi et contrôle technique des travaux de protection par enrochements, place Mohammed V à Conakry (Guinée)
+procedure = AOO
+categorie = services
+lieu = Rabat
+publication = 2026-01-01
+ouverture = 2026-01-29
+achevement = 2026-03-18
+base = HT
+critere = offre conforme mieux disante
+doute = | | date d'achèvement apposée au cachet, jour peu lisible (18 mars 2026 retenu)
+1 | INNOV ENGINEERING CONSULTING | N | 1437840.00 | =
+1 | ALTITUDE PROJECTS | T | | | | | | expérience minimale de l'équipe non justifiée
+1 | MDC INGENIERIE | R | 1352000.00 | =
+
+@ SERV_33_CA-04-2026
+reference = CA/04/2026/AREP-BK
+acheteur = AREP Béni Mellal-Khénifra
+objet = Etude architecturale et suivi des travaux d'un terrain de football à la commune Foum Jamaa
+procedure = CA
+categorie = services
+lieu = Azilal
+publication = 2026-01-09
+ouverture = 2026-02-03
+achevement = 2026-03-17
+base = non_precise
+type_montant = taux d'honoraires en %
+classement = note
+critere = note globale la plus élevée
+1 | BOUCHAMA RACHIDA | R | 4.75
+1 | STE HANDLIFE | A | 4.00 | | | | | écartée à l'examen du complément du dossier administratif
+
+@ SERV_34_02-ECP-2026
+reference = 02/ECP/2026
+acheteur = Observatoire National du Développement Humain
+objet = Collecte de données pour mesurer la conformité des établissements pionniers aux critères de labellisation
+procedure = AOOI
+categorie = services
+lieu = Rabat
+publication = 2026-02-04
+ouverture = 2026-03-17
+achevement = 2026-03-17
+infructueux = 1
+motif_infructueux = aucune offre retenue après l'examen des dossiers administratifs et techniques
+1 | GROUPEMENT MAIX EXPERTS / IS OPINIONING | A
+
+@ SERV_35_30-DRSI-2025
+reference = 30/DRSI/2025
+acheteur = Département du Développement Durable
+objet = Hébergement et infogérance du système de dématérialisation des actes administratifs
+procedure = AOO
+categorie = services
+lieu = Rabat
+publication = 2026-02-13
+ouverture = 2026-03-09
+achevement = 2026-03-18
+base = TTC
+estimation = 542400.00
+critere = offre la plus proche par défaut du prix de référence
+1 | SM-NEWTEC SARL AU | N | 569544.00
+1 | FUTURE-FOUNDERS SARL | R | 541320.00
+1 | MAROC DATACENTER MDC SAS | T
+
+@ SERV_36_295-2025-OFPPT
+reference = 295/2025/OFPPT
+acheteur = OFPPT
+objet = Etudes techniques pour la ferme pédagogique des Cités des Métiers et des Compétences de Fès et Errachidia
+procedure = AOOS
+categorie = services
+lieu = Casablanca
+publication = 2026-01-15
+ouverture = 2026-01-26
+achevement = 2026-03-17
+base = TTC
+1 | BEST WAY ENGINEERS | N | 209280.00 | =
+1 | RECHERCHE DEVELOPPEMENT INGENIERIE | R | 216000.00 | =
+1 | INSTITUT AFRICAIN INTERNATIONAL | N | 230076.00 | =
+
+@ SERV_37_3-2026-DR5
+reference = 3/DR5/2026
+acheteur = ONEE Branche Eau - Direction Régionale Fès-Meknès
+objet = Surveillance des systèmes adducteurs Mkansa à partir de ST El Wahda et Tissa à partir de ST Driss 1er
+procedure = AOO
+categorie = services
+lieu = Fès
+publication = 2026-01-20
+ouverture = 2026-02-12
+achevement = 2026-03-17
+base = TTC
+critere = moins-disant
+1 | LOTFI MERIANE | R | 615420.00 | =
+1 | CHAHBOUNE ABDELMOUMAN | N | 649800.00 | =
+1 | MOURAD TRAITEMENT | N | 650073.60 | =
+1 | RESP RESEAUX ET STATION DE POMPAGE | N | 684360.00 | 703560.00
+1 | HYDRO KAR | N | 730488.00 | =
+
+@ SERV_38_E-024-26
+reference = E/024/26
+acheteur = SRM Rabat-Salé-Kénitra
+objet = Etude et suivi des travaux de raccordement en souterrain du nouveau poste source 225/20 kV Riad
+procedure = AOO
+categorie = services
+lieu = Rabat
+publication = 2026-02-05
+ouverture = 2026-03-17
+achevement = 2026-03-17
+infructueux = 1
+motif_infructueux = aucun concurrent retenu après l'examen des dossiers administratifs et techniques
+1 | NOVEC | A
+
+@ SERV_39_03-2026-BR
+reference = 03/2026/BR
+acheteur = Région Marrakech-Safi
+objet = Participation au SIAM 2026 à Meknès et au Salon du cheval 2026 à El Jadida
+procedure = AOOI
+categorie = services
+lieu = Marrakech
+publication = 2026-02-18
+ouverture = 2026-03-12
+achevement = 2026-03-18
+base = non_precise
+critere = offre économiquement la plus avantageuse
+1 | URBA EVENTS INTERNATIONAL | N | 1397700.00 | =
+1 | BC COM | T
+1 | WONDERLAND AGENCY | R | 1401984.00 | =
+
+@ SERV_40_01-2026-DRDE-LAAYOUNE
+reference = 01/2026/DRDE/LAAYOUNE
+acheteur = Direction Régionale des Domaines de Laâyoune
+objet = Gardiennage et surveillance des locaux de la Direction régionale et de la Délégation des Domaines
+procedure = AOOS
+categorie = services
+lieu = Laâyoune
+publication = 2026-02-14
+ouverture = 2026-02-26
+achevement = 2026-03-13
+base = non_precise
+classement = prix_identiques
+critere = offre la plus avantageuse (65 offres au même prix, départage non expliqué dans le PV)
+1 | GARD24 | N | 752059.60 | 752059.60
+1 | HARD SECURITE | N | 752059.60 | 752059.60
+1 | SAHELI | N | 752059.60 | 752059.60
+1 | BRF GUARD | N | 752059.60 | 752059.60
+1 | MAJOR PRETECT | N | 752059.60 | 752059.60
+1 | ENERGIA SECURITE | N | 752059.60 | 752059.60
+1 | SHADI 4 ALL SERVICES | N | 752059.60 | 752059.60
+1 | KAPKHOBI SECURITE | N | 752059.60 | 752059.60
+1 | SAHARA TODAY GARD | N | 752059.60 | 752059.60
+1 | ALIMOUSS | N | 752059.60 | 752059.60
+1 | DEHBI GARDIENNAGE | N | 752059.60 | 752059.60
+1 | MODEM SECURITY | N | 752059.60 | 752059.60
+1 | GO SECURITE | N | 752059.60 | 752059.60
+1 | ARIAL SECURITE | N | 752059.60 | 752059.60
+1 | G.P.S BANI | N | 752059.60 | 752059.60
+1 | G.M.S SECURITE | N | 752059.60 | 752059.60
+1 | E.S SECURITE | N | 752059.60 | 752059.60
+1 | NIZAR SECURITE | N | 752059.60 | 752059.60
+1 | AZI GARD SARL AU | N | 752059.60 | 752059.60
+1 | ENJI GARDIENNAGE | N | 752059.60 | 752059.60
+1 | ARABESQ GARDIENNAGE | N | 752059.60 | 752059.60
+1 | ROXY GUARD SARL AU | N | 752059.60 | 752059.60
+1 | TECHNICOVIGILE GARDIENNEGE | N | 752059.60 | 752059.60
+1 | TALAL SECURITE | N | 752059.60 | 752059.60
+1 | RESAMO | N | 752059.60 | 752059.60
+1 | SIGARMOR | N | 752059.60 | 752059.60
+1 | MAN 24 SURVEILLANCE | N | 752059.60 | 752059.60
+1 | HIVERNAL-SERVICE | N | 752059.60 | 752059.60
+1 | FORTESS SHIELD SECURITY | N | 752059.60 | 752059.60
+1 | ZUG SECURITE | N | 752059.60 | 752059.60
+1 | SECURITE RAIS | N | 752059.60 | 752059.60
+1 | SUNSTAR GUARD | N | 752059.60 | 752059.60
+1 | AMAN ATHIR | N | 752059.60 | 752059.60
+1 | NOUN GARD SARL | N | 752059.60 | 752059.60
+1 | G5 YAHYA | N | 752059.60 | 752059.60
+1 | RM GARDE | N | 752059.60 | 752059.60
+1 | ZEMMOUR SECURITE | R | 752059.60 | 752059.60
+1 | OUZYL SECURITY | N | 752059.60 | 752059.60
+1 | SERVICES GARD AFRIQUE | N | 752059.60 | 752059.60
+1 | GARDIMA | N | 752059.60 | 752059.60
+1 | PAX SAHARA GUARD | N | 752059.60 | 752059.60
+1 | KEEP GARDE | N | 752059.60 | 752059.60
+1 | CHEIKH SECURITE SARL | N | 752059.60 | 752059.60
+1 | G-FINALIST | N | 752059.60 | 752059.60
+1 | ISRAA FOUR SECURITE | N | 752059.60 | 752059.60
+1 | SECURITE AHMED BABA | N | 752059.60 | 752059.60
+1 | TB-H-R SECURITE | N | 752059.60 | 752059.60
+1 | DIDAH SARL AU | N | 752059.60 | 752059.60
+1 | MFD SECURITE | N | 752059.60 | 752059.60
+1 | SECUSUR HAMDHA | N | 752059.60 | 752059.60
+1 | TIERRA SECURITE | N | 752059.60 | 752059.60
+1 | AHELHA 2 | N | 752059.60 | 752059.60
+1 | OD SMART | N | 752059.60 | 752059.60
+1 | B.M.R SURVEILLANCE | N | 752059.60 | 752059.60
+1 | EL MAKKI | N | 752059.60 | 752059.60
+1 | DK SECURITE | N | 752059.60 | 752059.60
+1 | DAKHLA SECURITE | N | 752059.60 | 752059.60
+1 | DCHAIRA GARDIENNAGE SARL AU | N | 752059.60 | 752059.60
+1 | GARDIENNAGE JOBS | N | 752059.60 | 752059.60
+1 | ASKAFA SECURITE PRO | N | 752059.60 | 752059.60
+1 | LONGUE METAL SECURITE | N | 752059.60 | 752059.60
+1 | FADS SECURITE SARL AU | N | 752059.60 | 752059.60
+1 | DEMING PERFORMANCE SECURIT | N | 752059.60 | 752059.60
+1 | TAFARIT SECURITE | N | 752059.60 | 752059.60
+1 | BERNEGARDIENNAGE | N | 752059.60 | 752059.60
+1 | LEBBAIRE | A
+
+@ SERV_41_36-2026-ADHA
+reference = 36/2026/ADHA
+acheteur = Agence de Développement du Haut Atlas
+objet = Contrôle des études techniques et des travaux de construction d'établissements scolaires, province d'Al Haouz
+procedure = AOO
+categorie = services
+lieu = Al Haouz
+publication = 2026-02-20
+ouverture = 2026-03-09
+achevement = 2026-03-17
+base = TTC
+1 | DEKRA | R | 1094043.60 | =
+1 | APAVE MAROC | N | 1083684.00 | =
+
+@ SERV_42_37-2026-ADHA
+reference = 37/2026/ADHA
+acheteur = Agence de Développement du Haut Atlas
+objet = Contrôle des études techniques et des travaux de construction d'établissements scolaires, province d'Ouarzazate
+procedure = AOO
+categorie = services
+lieu = Ouarzazate
+publication = 2026-02-20
+ouverture = 2026-03-09
+achevement = 2026-03-17
+base = TTC
+doute = 1 | APAVE MAROC | la première table du PV donne 1 083 684,00 (montant de l'AO 36/2026, copie probable) ; 146 374,80 partout ailleurs, retenu ici
+1 | APAVE MAROC | R | 146374.80 | =
+
+@ SERV_43_07-2025-DGP-SGAPI-AE
+reference = 07/2025/DGSN/DEB/DGP/SGAPI/AE
+acheteur = Direction Générale de la Sûreté Nationale
+objet = Nettoyage du siège de la Direction Générale de la Sûreté Nationale à Rabat
+procedure = AOO
+categorie = services
+lieu = Rabat
+publication = 2026-01-16
+ouverture = 2026-02-26
+achevement = 2026-03-03
+base = TTC
+classement = prix_identiques
+critere = tirage au sort entre offres au même prix (majoration de 0,01 %)
+doute = 1 | FAST FREE SERVICE | a déposé un pli mais n'apparaît dans aucune liste ensuite : considéré comme écarté au stade administratif
+1 | DMCO PARTNERS | N | 1104184.16 | =
+1 | BERNADAM | N | 1104184.16 | =
+1 | STRADOM TRAVAUX DOMESTIQUES | N | 1104184.16 | =
+1 | GARDNET SERVICE 1 | N | 1104184.16 | =
+1 | BENMESSOUD CLEAN | N | 1104184.16 | =
+1 | POLE SERVICE | N | 1104184.16 | =
+1 | SERVICE A LA DEMANDE | N | 1104184.16 | =
+1 | NAJAH EXTRA | N | 1104184.16 | =
+1 | OLISAM | N | 1104184.16 | =
+1 | AFRAITE BENACHIR | N | 1104184.16 | =
+1 | G8 NETTOYAGE | N | 1104184.16 | =
+1 | MAITRE PRESTIGE NET | N | 1104184.16 | =
+1 | AC LEADER | N | 1104184.16 | =
+1 | RIMA CLEAN | N | 1104184.16 | =
+1 | CHEMAOU NEGOCE | N | 1104184.16 | =
+1 | YASSIR STAR | R | 1104184.16 | =
+1 | NETADOM | N | 1104184.16 | =
+1 | RSI SERVICE | N | 1104184.16 | =
+1 | RITAJ NETTOYAGE | N | 1104184.16 | =
+1 | MORISCOS LIMITED | N | 1104184.16 | =
+1 | CHOROUK SERVICE | N | 1104184.16 | =
+1 | SANVITALIA | N | 1104184.16 | =
+1 | SAHAR NET | N | 1104184.16 | =
+1 | NAJD SERVICE | N | 1104184.16 | =
+1 | GLOBAL PROM | N | 1104184.16 | =
+1 | EXTRA CLEAN SERVICE MAROC | N | 1104184.16 | =
+1 | FADS NEGOCE | N | 1104184.16 | =
+1 | FH SERVICE | N | 1104184.16 | =
+1 | IH SERVICE | N | 1104184.16 | =
+1 | ADEME MULTISERVICE | N | 1104184.16 | =
+1 | SY HOME SERVICE | N | 1104184.16 | =
+1 | UNI-PROTECT SERVICE | N | 1104184.16 | =
+1 | FAST FREE SERVICE | A
+
+@ SERV_44_3-BG-2026
+reference = 3/BG/2026
+acheteur = Province de Chichaoua
+objet = Frais de restauration, réception et hébergement à la ville de Chichaoua
+procedure = AOO
+categorie = services
+lieu = Chichaoua
+publication = 2026-02-10
+ouverture = 2026-03-10
+achevement = 2026-03-17
+base = non_precise
+critere = offre la plus avantageuse
+doute = | | le PV porte le numéro 02/BG/2026, le portail 3/BG/2026 ; numéro du portail retenu
+1 | STE ESSAADI SERVICES NEGOCE | A
+1 | TAKRAN TRAVAUX | A
+1 | STE AE MULTISERVICES | A
+1 | NEGOCIATECH | R | 1167100.00 | =
+
+@ SERV_46_08-2025-DGSN-DEB-DGP-SGAPI-AE
+reference = 08/2025/DGSN/DEB/DGP/SGAPI/AE
+acheteur = Direction Générale de la Sûreté Nationale
+objet = Nettoyage du siège de la Direction de l'Equipement et du Budget à Rabat
+procedure = AOO
+categorie = services
+lieu = Rabat
+publication = 2026-01-16
+ouverture = 2026-03-02
+achevement = 2026-03-10
+base = TTC
+classement = prix_identiques
+critere = tirage au sort entre offres au même prix (majoration de 0,01 %)
+doute = 1 | PLANET ENTRETIEN | a déposé un pli mais n'apparaît dans aucune liste ensuite : considéré comme écarté au stade administratif
+1 | DMCO PARTNERS | N | 809035.11 | =
+1 | MAKOUAR NET | N | 809035.11 | =
+1 | STRADOM TRAVAUX DOMESTIQUES | N | 809035.11 | =
+1 | SERVICE A LA DEMANDE | N | 809035.11 | =
+1 | UNI-PROTECT SERVICE | N | 809035.11 | =
+1 | AC LEADER | N | 809035.11 | =
+1 | NEGOBERG | R | 809035.11 | =
+1 | BERNEG | N | 809035.11 | =
+1 | G7 SERVICES | N | 809035.11 | =
+1 | RIMA CLEAN | N | 809035.11 | =
+1 | KANBAN NET | N | 809035.11 | =
+1 | G8 NETTOYAGE | N | 809035.11 | =
+1 | RABAT CLEAR NETTOYAGE | N | 809035.11 | =
+1 | BERNADAM | N | 809035.11 | =
+1 | EXTRA CLEAN SERVICE MAROC | N | 809035.11 | =
+1 | SANVITALIA | N | 809035.11 | =
+1 | RITAJ NETTOYAGE | N | 809035.11 | =
+1 | GLOBAL PROM | N | 809035.11 | =
+1 | FH SERVICE | N | 809035.11 | =
+1 | YASSIR STAR | N | 809035.11 | =
+1 | CHOROUK SERVICE | N | 809035.11 | =
+1 | NETADOM | N | 809035.11 | =
+1 | CHEMAOU NEGOCE | N | 809035.11 | =
+1 | SAHAR NET | N | 809035.11 | =
+1 | NAJAH EXTRA | N | 809035.11 | =
+1 | POLE SERVICE | N | 809035.11 | =
+1 | PLANET ENTRETIEN | A
+
+@ SERV_47_09-2025-DGSN-DEB-DGP-SGAPI-AE
+reference = 09/2025/DGSN/DEB/DGP/SGAPI/AE
+acheteur = Direction Générale de la Sûreté Nationale
+objet = Nettoyage du siège de la Direction des Systèmes d'Information et de la Communication à Rabat
+procedure = AOO
+categorie = services
+lieu = Rabat
+publication = 2026-01-16
+ouverture = 2026-03-04
+achevement = 2026-03-17
+base = TTC
+classement = prix_identiques
+critere = tirage au sort entre offres au même prix (majoration de 0,01 %)
+doute = 1 | KABBOREST | a déposé un pli mais n'apparaît dans aucune liste ensuite : considéré comme écarté au stade administratif
+1 | DMCO PARTNERS | N | 798517.79 | =
+1 | UNI-PROTECT SERVICE | N | 798517.79 | =
+1 | STRADOM TRAVAUX DOMESTIQUES | N | 798517.79 | =
+1 | POLE SERVICE | N | 798517.79 | =
+1 | GARDNET SERVICE 1 | N | 798517.79 | =
+1 | NAJAH EXTRA | N | 798517.79 | =
+1 | SERVICE A LA DEMANDE | N | 798517.79 | =
+1 | YASSIR STAR | N | 798517.79 | =
+1 | G8 NETTOYAGE | N | 798517.79 | =
+1 | BERNEG | N | 798517.79 | =
+1 | BERNADAM | N | 798517.79 | =
+1 | CHEMAOU NEGOCE | N | 798517.79 | =
+1 | AC LEADER | N | 798517.79 | =
+1 | RIMA CLEAN | N | 798517.79 | =
+1 | NAJD SERVICE | N | 798517.79 | =
+1 | RABAT CLEAR NETTOYAGE | N | 798517.79 | =
+1 | CHOROUK SERVICE | N | 798517.79 | =
+1 | NF LEADER SERVICE | N | 798517.79 | =
+1 | SAHAR NET | N | 798517.79 | =
+1 | IH SERVICE | N | 798517.79 | =
+1 | SANVITALIA | N | 798517.79 | =
+1 | GLOBAL PROM | N | 798517.79 | =
+1 | FADS NEGOCE | N | 798517.79 | =
+1 | NEGOBERG | N | 798517.79 | =
+1 | G7 SERVICES | N | 798517.79 | =
+1 | GYBO NET | N | 798517.79 | =
+1 | RITAJ NETTOYAGE | N | 798517.79 | =
+1 | NETADOM | N | 798517.79 | =
+1 | APEX SERVICES | N | 798517.79 | =
+1 | SAFIR RT | R | 798517.79 | =
+1 | MEGA UPS | N | 798517.79 | =
+1 | KABBOREST | A
+
+@ SERV_48_10-2025-DGSN-DEB-DGP-SGAPI-AE
+reference = 10/2025/DGSN/DEB/DGP/SGAPI/AE
+acheteur = Direction Générale de la Sûreté Nationale
+objet = Nettoyage du siège de la Direction de la Sécurité Publique à Rabat
+procedure = AOO
+categorie = services
+lieu = Rabat
+publication = 2026-01-16
+ouverture = 2026-03-06
+achevement = 2026-03-17
+base = TTC
+classement = prix_identiques
+critere = tirage au sort entre offres au même prix (majoration de 0,01 %)
+doute = | | date d'achèvement écrite 17/03/2025 dans le PV : 2026 retenu (ouverture le 06/03/2026)
+1 | DMCO PARTNERS | R | 808278.75 | =
+1 | UNI-PROTECT SERVICE | N | 808278.75 | =
+1 | FADS NEGOCE | N | 808278.75 | =
+1 | CHOROUK SERVICE | N | 808278.75 | =
+1 | RITAJ NETTOYAGE | N | 808278.75 | =
+1 | STRADOM TRAVAUX DOMESTIQUES | N | 808278.75 | =
+1 | BERNEG | N | 808278.75 | =
+1 | NAJAH EXTRA | N | 808278.75 | =
+1 | G8 NETTOYAGE | N | 808278.75 | =
+1 | GARDNET SERVICE 1 | N | 808278.75 | =
+1 | TRUE POWER SERVICES | N | 808278.75 | =
+1 | KANBAN NET | N | 808278.75 | =
+1 | YASSIR STAR | N | 808278.75 | =
+1 | NEGOBERG | N | 808278.75 | =
+1 | SERVICE A LA DEMANDE | N | 808278.75 | =
+1 | AC LEADER | N | 808278.75 | =
+1 | CHEMAOU NEGOCE | N | 808278.75 | =
+1 | ARWA ARA | N | 808278.75 | =
+1 | RIMA CLEAN | N | 808278.75 | =
+1 | SIRAJ GUERCIF | N | 808278.75 | =
+1 | RABAT CLEAR NETTOYAGE | N | 808278.75 | =
+1 | SAHAR NET | N | 808278.75 | =
+1 | SANVITALIA | N | 808278.75 | =
+1 | NETADOM | N | 808278.75 | =
+1 | NAJD SERVICE | N | 808278.75 | =
+1 | GLOBAL PROM | N | 808278.75 | =
+1 | IH SERVICE | N | 808278.75 | =
+1 | KABBOREST | N | 808278.75 | =
+1 | G7 SERVICES | N | 808278.75 | =
+1 | NF LEADER SERVICE | N | 808278.75 | =
+1 | SAFIR RT | N | 808278.75 | =
+1 | MEGA UPS | N | 808278.75 | =
+
+@ SERV_45_01-2026
+reference = 01/2026
+acheteur = Commune Ait Faska
+objet = Prestations de réception et de restauration au profit de la commune Ait Faska (PV en arabe)
+procedure = AOOS
+categorie = services
+lieu = Al Haouz
+publication = 2026-02-27
+ouverture = 2026-03-11
+achevement = 2026-03-17
+base = non_precise
+critere = offre économiquement la plus avantageuse
+1 | STE VARINEG SARL | N | 100517.12 | =
+1 | STE CANTRA SARL | N | 117030.10 | =
+1 | STE SOUDIM SARL | N | 98687.60 | =
+1 | STE PLATANEG SARL | N | 99534.60 | =
+1 | STE BIGOBETA ENGINEERING SARL AU | N | 117425.00 | =
+1 | STE B A DRR SARL AU | N | 117464.60 | =
+1 | STE EVOLUTION AL HOLLA SARL AU | N | 117150.00 | =
+1 | HABIB ACHOUR | R | 103620.00 | =
+1 | ELYSIUM SERVICE | N | 117585.60 | =
+1 | NEGOCIATECH | N | 109670.00 | =
+1 | OLMAV | N | 117585.60 | =
+1 | CLAIRIS MONDE | N | 101607.00 | =
+1 | PAX | N | 117585.60 | =
+1 | SANA ENVIRONNEMENT | N | 117585.60 | =
+
+@ SERV_49_01-2026-DRCAGON
+reference = 01/2026/DRCAGON
+acheteur = ONCA - Direction Régionale Guelmim-Oued Noun
+objet = Prise en charge (restauration et hébergement) des agriculteurs et techniciens au SIAM de Meknès
+procedure = AOOI
+categorie = services
+lieu = Meknès
+publication = 2026-02-20
+ouverture = 2026-03-16
+achevement = 2026-03-17
+base = TTC
+critere = offre économiquement plus avantageuse
+doute = 1 | TAKRAN TRAVAUX | 1 146 151,00 avant et 1 146 651,00 après vérification : rectification ou faute de frappe
+1 | API EQUIPE | N | 1350965.00 | =
+1 | ADV MAROC | N | 1147223.55 | =
+1 | AGROMATEL | N | 1350965.00 | =
+1 | AGENCE ALBICHR DE VOYAGE ET DE TOURISME SARL | N | 1123265.00 | =
+1 | TAKRAN TRAVAUX | N | 1146151.00 | 1146651.00
+1 | SOTAVE INVEST | N | 1350965.00 | =
+1 | MALKMER PROJECTS | N | 1149984.00 | =
+1 | GREEN INVEST CONSULTING | N | 1142432.50 | =
+1 | APPARENT SARL AU | N | 1350965.00 | =
+1 | EV EVENTS | N | 1095864.00 | =
+1 | EVENEMENT VOYAGE | N | 1118524.00 | =
+1 | BRIGHT SIDE | N | 1350965.00 | =
+1 | ASSISTANCE INGENIERIE DEVELOPPEMENT SARL AU | N | 1150050.00 | =
+1 | NOURIM MAROC | N | 1155836.00 | =
+1 | PROPTIMIS SARL AU | R | 1164911.00 | =
+1 | M2A TRAVEL & EVENT | N | 1169696.00 | =
+1 | NAGHITA MAROC | N | 1143296.00 | =
+1 | SUCCESS AGRO | N | 1350965.00 | =
+1 | AYDO ENG | N | 1160924.60 | =

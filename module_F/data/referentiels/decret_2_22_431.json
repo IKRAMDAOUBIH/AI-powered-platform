@@ -1,0 +1,10 @@
+{
+  "version": "2023-04-06",
+  "texte": "Décret n° 2-22-431 relatif aux marchés publics, Bulletin officiel n° 7184 du 6 avril 2023",
+  "source": "https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7184_Fr.pdf",
+  "article_44": {
+    "offre_excessive_au_dessus_de_l_estimation": 0.20,
+    "offre_anormalement_basse_sous_l_estimation": {"travaux": 0.20, "fournitures": 0.25, "services": 0.25}
+  },
+  "remarque": "Lu dans la version de 2023. Aucune modification des articles 43 et 44 trouvée. À revoir si le texte change ; le code lit ce fichier."
+}
